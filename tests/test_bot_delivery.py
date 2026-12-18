@@ -1,4 +1,4 @@
-"""Regression tests for the imported consultation and delivery behavior."""
+"""Regression tests for consultation and message delivery."""
 from __future__ import annotations
 
 import asyncio

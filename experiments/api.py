@@ -1,0 +1,209 @@
+"""Operator API and local delivery of the built Vue dashboard."""
+
+import hmac
+import os
+import secrets
+from contextlib import asynccontextmanager
+from ipaddress import ip_address
+from pathlib import Path
+from typing import Annotated, Literal
+from urllib.parse import urlsplit
+
+from dotenv import dotenv_values
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from experiments.stats import METRICS
+from experiments.store import Conflict, ExperimentStore, NotFound
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB_DIST = ROOT / "web" / "dist"
+
+
+class Payload(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Variant(Payload):
+    id: Literal["a", "b"]
+    name: str = Field(min_length=1, max_length=80)
+    weight: Annotated[int, Field(strict=True, ge=1, le=99)]
+    mode: Literal["ai", "human"]
+    delay_seconds: Annotated[int, Field(strict=True, ge=0, le=3600)]
+
+
+class Experiment(Payload):
+    name: str = Field(min_length=1, max_length=120)
+    hypothesis: str = Field(default="", max_length=1000)
+    variants: list[Variant] = Field(min_length=2, max_length=2)
+    metrics: list[str] = Field(min_length=1, max_length=len(METRICS))
+    primary_metric: str
+
+    @model_validator(mode="after")
+    def validate_experiment(self):
+        if {v.id for v in self.variants} != {"a", "b"}:
+            raise ValueError("Добавьте варианты A и B")
+        if sum(v.weight for v in self.variants) != 100:
+            raise ValueError("Сумма долей групп должна быть 100%")
+        selected = set(self.metrics)
+        if selected - METRICS.keys() or len(selected) != len(self.metrics):
+            raise ValueError("Выберите неповторяющиеся метрики из списка")
+        if self.primary_metric not in selected:
+            raise ValueError("Основная метрика должна входить в выбранные")
+        return self
+
+
+class Status(Payload):
+    status: Literal["running", "paused", "completed"]
+
+
+class Simulation(Payload):
+    count: Annotated[int, Field(strict=True, ge=1, le=2000)] = 100
+
+
+class Outcome(Payload):
+    subject: str = Field(pattern=r"^telegram:[1-9]\d{0,18}$")
+    key: str = Field(min_length=1, max_length=200)
+
+
+def _is_loopback(host: str | None) -> bool:
+    if not host:
+        return False
+    if host.lower() == "localhost":
+        return True
+    try:
+        return ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _config_value(settings: dict, key: str) -> str:
+    return (settings.get(key) or "").strip()
+
+
+def create_app(store: ExperimentStore | None = None, *, token: str | None = None) -> FastAPI:
+    settings = {**dotenv_values(ROOT / ".env"), **os.environ}
+    path = ROOT / (_config_value(settings, "EXPERIMENTS_DB_PATH") or "data/experiments.sqlite3")
+    secret = _config_value(settings, "EXPERIMENTS_SECRET")
+    access_token = _config_value(settings, "EXPERIMENTS_API_TOKEN") if token is None else token
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.store = store if store is not None else ExperimentStore(path, secret or secrets.token_hex(32))
+        yield
+
+    app = FastAPI(
+        title="Эксперименты Evrika", lifespan=lifespan,
+        docs_url=None, redoc_url=None, openapi_url=None,
+    )
+
+    @app.exception_handler(NotFound)
+    async def missing(_request: Request, exc: NotFound):
+        return JSONResponse({"detail": str(exc)}, status_code=404)
+
+    @app.exception_handler(Conflict)
+    async def conflict(_request: Request, exc: Conflict):
+        return JSONResponse({"detail": str(exc)}, status_code=409)
+
+    def authorize(request: Request) -> None:
+        if access_token:
+            supplied = request.headers.get("authorization", "")
+            if not hmac.compare_digest(supplied.encode(), f"Bearer {access_token}".encode()):
+                raise HTTPException(401, "Укажите токен доступа", headers={"WWW-Authenticate": "Bearer"})
+        elif not _is_loopback(request.url.hostname) or not _is_loopback(
+            request.client.host if request.client else None
+        ):
+            raise HTTPException(403, "Для удалённого доступа требуется токен")
+
+        if request.method in {"POST", "PUT"}:
+            if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+                raise HTTPException(415, "Ожидается application/json")
+            origin = request.headers.get("origin")
+            if origin:
+                try:
+                    source = urlsplit(origin)
+                    same_host = source.netloc == request.url.netloc
+                    local_source = _is_loopback(source.hostname) and _is_loopback(request.url.hostname)
+                except ValueError:
+                    raise HTTPException(403, "Недопустимый источник запроса") from None
+                if source.scheme not in {"http", "https"} or not (same_host or local_source):
+                    raise HTTPException(403, "Недопустимый источник запроса")
+
+    router = APIRouter(prefix="/api", dependencies=[Depends(authorize)])
+
+    def repository(request: Request) -> ExperimentStore:
+        return request.app.state.store
+
+    Repo = Annotated[ExperimentStore, Depends(repository)]
+
+    @app.get("/api/health")
+    def health():
+        return {"status": "ok"}
+
+    @router.get("/metrics")
+    def list_metrics():
+        return [{"id": metric, **definition} for metric, definition in METRICS.items()]
+
+    @router.get("/experiments")
+    def list_experiments(repo: Repo):
+        return repo.list()
+
+    @router.post("/experiments", status_code=201)
+    def create_experiment(experiment: Experiment, repo: Repo):
+        return repo.create(experiment.model_dump())
+
+    @router.get("/experiments/{experiment_id}")
+    def get_experiment(experiment_id: str, repo: Repo):
+        return repo.get(experiment_id)
+
+    @router.put("/experiments/{experiment_id}")
+    def update_experiment(experiment_id: str, experiment: Experiment, repo: Repo):
+        return repo.update(experiment_id, experiment.model_dump())
+
+    @router.post("/experiments/{experiment_id}/status")
+    def change_status(experiment_id: str, body: Status, repo: Repo):
+        return repo.set_status(experiment_id, body.status)
+
+    @router.get("/experiments/{experiment_id}/results")
+    def results(experiment_id: str, repo: Repo, data: Literal["live", "demo"] = "live"):
+        return repo.results(experiment_id, data)
+
+    @router.post("/experiments/{experiment_id}/simulate")
+    def simulate(experiment_id: str, body: Simulation, repo: Repo):
+        return {"created": repo.simulate(experiment_id, body.count), "data": "demo"}
+
+    def outcome(experiment_id: str, body: Outcome, repo: ExperimentStore, event: str) -> dict:
+        if not (store or secret):
+            raise HTTPException(503, "Для учёта реальных результатов задайте EXPERIMENTS_SECRET")
+        recorded = repo.record_for_subject(experiment_id, body.subject, event, key=body.key)
+        return {"recorded": recorded}
+
+    @router.post("/experiments/{experiment_id}/lead")
+    def lead(experiment_id: str, body: Outcome, repo: Repo):
+        return outcome(experiment_id, body, repo, "lead")
+
+    @router.post("/experiments/{experiment_id}/conversion")
+    def conversion(experiment_id: str, body: Outcome, repo: Repo):
+        return outcome(experiment_id, body, repo, "conversion")
+
+    @app.get("/", include_in_schema=False)
+    def dashboard():
+        homepage = WEB_DIST / "index.html"
+        if not homepage.is_file():
+            return {"status": "ok", "detail": "Соберите Vue-интерфейс в каталоге web"}
+        return FileResponse(homepage)
+
+    @app.get("/assets/{name:path}", include_in_schema=False)
+    def dashboard_asset(name: str):
+        assets = (WEB_DIST / "assets").resolve()
+        asset = (assets / name).resolve()
+        if not asset.is_relative_to(assets) or not asset.is_file():
+            raise HTTPException(404, "Файл не найден")
+        return FileResponse(asset)
+
+    app.include_router(router)
+    return app
+
+
+app = create_app()

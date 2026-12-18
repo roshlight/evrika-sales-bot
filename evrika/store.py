@@ -85,6 +85,14 @@ class Store:
     def latest_pending(self) -> int | None:
         return self.conn.execute("SELECT max(message_id) FROM pending_messages").fetchone()[0]
 
+    def pending_origin(self) -> tuple[int, str] | None:
+        row = self.conn.execute(
+            """SELECT messages.telegram_message_id, messages.created_at
+               FROM pending_messages JOIN messages ON messages.id=pending_messages.message_id
+               ORDER BY pending_messages.message_id LIMIT 1"""
+        ).fetchone()
+        return (int(row["telegram_message_id"]), row["created_at"]) if row else None
+
     def consume_pending(self, through: int) -> None:
         with self.conn:
             self.conn.execute("DELETE FROM pending_messages WHERE message_id<=?", (through,))

@@ -84,6 +84,9 @@ class Settings:
     typing_max_seconds: float
     followup_timeout_seconds: float
     log_level: str
+    experiments_enabled: bool = False
+    experiments_db_path: str = 'data/experiments.sqlite3'
+    experiments_secret: str = ''
 
     @classmethod
     def from_env(cls, telegram_required: bool = True) -> "Settings":
@@ -112,6 +115,10 @@ class Settings:
             admin_chat_id = int(admin_raw)
         except ValueError:
             admin_chat_id = 0
+        experiments_enabled = _bool('EXPERIMENTS_ENABLED')
+        experiments_secret = os.getenv('EXPERIMENTS_SECRET', '').strip()
+        if telegram_required and experiments_enabled and not experiments_secret:
+            raise ValueError('Set EXPERIMENTS_SECRET to the same value as the experiments API')
         return cls(
             api_id=api_id, api_hash=api_hash,
             target_usernames=names, target_user_ids=ids,
@@ -130,4 +137,7 @@ class Settings:
             typing_min_seconds=typing_min, typing_max_seconds=typing_max,
             followup_timeout_seconds=_float('FOLLOWUP_TIMEOUT_SECONDS', 900.0, 60, 3600),
             log_level=os.getenv('LOG_LEVEL', 'INFO').upper(),
+            experiments_enabled=experiments_enabled,
+            experiments_db_path=os.getenv('EXPERIMENTS_DB_PATH', '').strip() or 'data/experiments.sqlite3',
+            experiments_secret=experiments_secret,
         )

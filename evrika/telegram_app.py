@@ -4,12 +4,15 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from dataclasses import dataclass, field
+import time
+from collections import deque
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
 from evrika.bedrock import Bedrock, is_transient_error
+from evrika.experiment_routing import ExperimentTurn, resolve_turn
 from evrika.humanizer import (
     parse_response, pre_message_pause, sanitize_unconfirmed_handoff_reply, typing_seconds,
 )
@@ -169,6 +172,8 @@ class ChatContext:
     revision: int = 0
     worker_task: asyncio.Task | None = None
     followup_task: asyncio.Task | None = None
+    sending_automatically: int = 0
+    automated_message_ids: deque[int] = field(default_factory=lambda: deque(maxlen=32))
 
 
 def chat_database_file(user_id: int) -> Path:
@@ -204,11 +209,27 @@ def _message_text(event) -> str:
 async def serve(config: Settings) -> None:
     from telethon import TelegramClient, errors, events
 
+    experiments = None
+    if config.experiments_enabled:
+        from experiments.store import ExperimentStore
+
+        experiments = ExperimentStore(ROOT / config.experiments_db_path, config.experiments_secret)
+
     DATA.mkdir(parents=True, exist_ok=True)
     usage_store = Store(DATA / 'usage.sqlite3')
     model = Bedrock(config.aws_region, config.model_id)
     telegram = TelegramClient(str(DATA / 'roberta_user'), config.api_id, config.api_hash)
     chats: dict[int, ChatContext] = {}
+
+    async def send_customer(chat: ChatContext, text: str, **kwargs) -> None:
+        chat.sending_automatically += 1
+        try:
+            written = await telegram.send_message(chat.user_id, text, **kwargs)
+            message_id = getattr(written, "id", None)
+            if isinstance(message_id, int):
+                chat.automated_message_ids.append(message_id)
+        finally:
+            chat.sending_automatically -= 1
 
     # ── Handoff / CRM notification ────────────────────────────
 
@@ -282,6 +303,8 @@ async def serve(config: Settings) -> None:
             try:
                 if store.get_flag('paused', '0') == '1':
                     continue
+                if experiments is not None and store.get_flag("experiment_last_mode") == "human":
+                    continue
                 if store.was_followup_sent(user_id) or store.latest_pending() is not None:
                     continue
                 if store.was_handoff_sent(user_id):
@@ -317,7 +340,7 @@ async def serve(config: Settings) -> None:
                     "напишите, и я помогу разобраться."
                 )
                 try:
-                    await telegram.send_message(user_id, followup_text, parse_mode='html')
+                    await send_customer(chat, followup_text, parse_mode='html')
                     store.add_assistant(followup_text)
                     store.mark_followup_sent(user_id)
                     LOG.info("Follow-up sent to silent user %s after %.0f sec", user_id, elapsed)
@@ -357,6 +380,32 @@ async def serve(config: Settings) -> None:
 
     # ── Per-chat worker ───────────────────────────────────────
 
+    async def notify_seller(chat: ChatContext, turn: ExperimentTurn) -> None:
+        if turn.notification_attempted:
+            return
+        if not config.admin_chat_id:
+            LOG.error("Human experiment arm requires ADMIN_CHAT_ID; request remains pending")
+            return
+        customer = f"@{escape(chat.username)}" if chat.username else f"Telegram ID {chat.user_id}"
+        note = (
+            f'Новый запрос для продавца. <a href="tg://user?id={chat.user_id}">{customer}</a>.\n'
+            "Откройте диалог клиента и ответьте с Telegram-аккаунта, на котором работает Эврика."
+        )
+        # A lost Telegram acknowledgement does not justify a duplicate alert.
+        replace(turn, notification_attempted=True).save(chat.store)
+        try:
+            await telegram.send_message(config.admin_chat_id, note, parse_mode='html')
+        except errors.RPCError as exc:
+            current = ExperimentTurn.load(chat.store)
+            if exc.code in {400, 403, 420} and current and current.first_message_id == turn.first_message_id:
+                turn.save(chat.store)
+            LOG.error("Failed to notify experiment seller: %s", type(exc).__name__)
+            return
+        except Exception as exc:
+            LOG.error("Unconfirmed delivery to experiment seller: %s", type(exc).__name__)
+            return
+        turn.record(experiments, "handoff")
+
     async def chat_worker(chat: ChatContext) -> None:
         store, engine, user_id = chat.store, chat.engine, chat.user_id
         loop = asyncio.get_running_loop()
@@ -387,6 +436,13 @@ async def serve(config: Settings) -> None:
                 )
 
             try:
+                turn = resolve_turn(experiments, store, user_id) if experiments is not None else None
+                if turn and (not await turn.hold(chat.wake) or not is_current()):
+                    continue
+                if turn and turn.mode == "human":
+                    await notify_seller(chat, turn)
+                    continue
+
                 started = loop.time()
                 try:
                     response = await engine.make_reply()
@@ -411,12 +467,18 @@ async def serve(config: Settings) -> None:
                     continue
 
                 bubbles, crm_state = parse_response(response, config.max_reply_bubbles)
+                if turn and crm_state and crm_state.get("lead_category") in ("HOT", "WARM"):
+                    turn.record(experiments, "lead")
                 if await process_crm_state(crm_state, chat):
+                    if turn:
+                        turn.record(experiments, "handoff")
                     if store.get_flag('memory_epoch', '0') == epoch:
                         store.consume_pending(pending)
                         store.set_flag('paused', '1')
                         confirmation = 'Я передала ваш вопрос менеджеру EdPalm.'
-                        await telegram.send_message(user_id, confirmation)
+                        await send_customer(chat, confirmation)
+                        if turn:
+                            turn.record(experiments, "response")
                         store.add_assistant(confirmation)
                     continue
                 if not is_current():
@@ -442,7 +504,9 @@ async def serve(config: Settings) -> None:
                         # Keep pending work through generation. Once delivery is attempted,
                         # a lost Telegram acknowledgement must not cause a duplicate.
                         store.consume_pending(pending)
-                    await telegram.send_message(user_id, bubble, parse_mode='html')
+                    await send_customer(chat, bubble, parse_mode='html')
+                    if not sent and turn:
+                        turn.record(experiments, "response")
                     store.add_assistant(bubble)
                     sent += 1
                 if sent and is_current():
@@ -526,32 +590,71 @@ async def serve(config: Settings) -> None:
             if cmd in ('/stop', '/pause'):
                 chat.revision += 1
                 store.set_flag('paused', '1')
-                await event.respond('Хорошо, я на паузе. Напишите /start, когда будете готовы продолжить 🙂', parse_mode='html')
+                turn = ExperimentTurn.load(store) if experiments is not None else None
+                if turn and turn.mode == "human" and (pending := store.latest_pending()) is not None:
+                    store.consume_pending(pending)
+                    ExperimentTurn.clear(store)
+                chat.wake.set()
+                await send_customer(
+                    chat, 'Хорошо, я на паузе. Напишите /start, когда будете готовы продолжить 🙂',
+                    parse_mode='html',
+                )
                 return
             if cmd in ('/forget', '/reset'):
                 chat.revision += 1
                 store.clear_chat()
-                await event.respond('Память нашего диалога очищена. Начнём сначала!', parse_mode='html')
+                ExperimentTurn.clear(store)
+                chat.wake.set()
+                await send_customer(chat, 'Память нашего диалога очищена. Начнём сначала!', parse_mode='html')
                 return
             if cmd == '/start':
                 store.set_flag('paused', '0')
-                await event.respond(
-                    'Здравствуйте! Я <b>Эврика</b> — консультант онлайн-школы EdPalm. '
-                    'Помогу подобрать программу обучения для вашего ребёнка с 1 по 11 класс. '
-                    'Расскажите, что вас интересует?',
-                    parse_mode='html'
-                )
+                if experiments is None:
+                    await send_customer(
+                        chat, 'Здравствуйте! Я <b>Эврика</b> — консультант онлайн-школы EdPalm. '
+                        'Помогу подобрать программу обучения для вашего ребёнка с 1 по 11 класс. '
+                        'Расскажите, что вас интересует?', parse_mode='html',
+                    )
+                elif not (turn := ExperimentTurn.load(store)) or turn.mode != "human":
+                    await send_customer(chat, 'Здравствуйте! Напишите ваш вопрос об обучении в EdPalm.')
                 if store.latest_pending() is not None:
                     chat.wake.set()
                 return
             if store.get_flag('paused', '0') == '1':
                 return
 
+            observed = time.time()
             if not store.add_user(event.id, txt, pending=True):
                 return
+            if experiments is not None:
+                try:
+                    resolve_turn(experiments, store, user_id, (event.id, observed))
+                except Exception as exc:
+                    LOG.error("Experiment assignment deferred: %s", type(exc).__name__)
             store.set_flag(f"followup_sent_{user_id}", "0")
             chat.revision += 1
             chat.wake.set()
+
+        if experiments is not None:
+            @telegram.on(events.NewMessage(outgoing=True))
+            async def on_seller_reply(event) -> None:
+                if not event.is_private or not (chat := chats.get(event.chat_id)):
+                    return
+                if chat.sending_automatically or event.id in chat.automated_message_ids:
+                    return
+                store = chat.store
+                if store.get_flag('paused', '0') == '1':
+                    return
+                turn = ExperimentTurn.load(store)
+                if not turn or turn.mode != "human" or event.id <= turn.first_message_id:
+                    return
+                if not (body := _message_text(event)) or (pending := store.latest_pending()) is None:
+                    return
+                store.add_assistant(body)
+                store.consume_pending(pending)
+                chat.revision += 1
+                chat.wake.set()
+                turn.record(experiments, "response")
 
         await telegram.run_until_disconnected()
     finally:
@@ -570,4 +673,3 @@ async def serve(config: Settings) -> None:
             chat.store.close()
         usage_store.close()
         await telegram.disconnect()
-        usage_store.close()

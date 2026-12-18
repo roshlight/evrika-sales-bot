@@ -1,4 +1,4 @@
-"""Local retrieval of EdPalm consultation notes imported from Roberta."""
+"""Local retrieval of EdPalm consultation notes."""
 from __future__ import annotations
 
 import json
