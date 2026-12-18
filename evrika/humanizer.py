@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from typing import Any
 
 
@@ -101,3 +102,72 @@ def typing_seconds(
 def pre_message_pause(index: int) -> float:
     """Short thinking pause or an even shorter gap between message bubbles."""
     return random.uniform(0.5, 1.6) if index == 0 else random.uniform(0.4, 1.4)
+
+
+_PERSON = r'(?:менеджер|специалист|консультант|сотрудник)\w*'
+_CLAIM = re.compile(
+    rf'\b(?:подключаю|подключил\w*|передаю|передал\w*|уведомил\w*|отправил\w*|связал\w*)\b[^.!?\n]*{_PERSON}'
+    rf'|\b{_PERSON}\b[^.!?\n]*(?:подключ[её]н\w*|уведомл[её]н\w*|скоро\s+напишет|ответит\s+вам)'
+    rf'|\b(?:запрос|вопрос|заявка)\b[^.!?\n]*(?:передан\w*|отправлен\w*)[^.!?\n]*{_PERSON}'
+    r'|\b(?:поговорите|обсудите)\s+с\s+ним\s+здесь'
+    r'|\bон\s+ответит\s+вам\s+в\s+этом\s+чате', re.I,
+)
+_FUTURE = re.compile(rf'\b(?:подключу|передам|уведомлю|отправлю)\b[^.!?\n]*{_PERSON}', re.I)
+_OFFER = re.compile(r'\b(?:могу|можем|хотите|если|при\s+согласии)\b', re.I)
+_FALLBACK = 'Продолжу помогать здесь; если нужно подключить менеджера, подтвердите, пожалуйста.'
+
+
+def sanitize_unconfirmed_handoff_reply(text: str) -> str:
+    """Discard affirmative transfer claims while keeping the original text intact.
+
+    When nothing matches, the input is returned byte-for-byte (no resplitting,
+    no re-joining, no whitespace loss). When a claim is found, only the
+    matching sentence spans are removed; all original spacing, paragraphs and
+    double newlines outside those spans stay untouched.
+    """
+    if not text:
+        return text
+    pending = _CLAIM.finditer(text)
+    matches = []
+    for m in pending:
+        # A refusal such as "не передала" is not a successful transfer claim.
+        if re.search(r'\bне\s+$', text[max(0, m.start() - 12):m.start()], re.I):
+            continue
+        matches.append(m)
+    for m in _FUTURE.finditer(text):
+        if _OFFER.search(text[max(0, m.start() - 40):m.start() + 120]):
+            continue
+        # Only future claims without a conditional offer are removed.
+        matches.append(m)
+    if not matches:
+        return text
+    # Expand each match to the full sentence span without touching other text.
+    spans = []
+    for m in matches:
+        start = m.start()
+        end = m.end()
+        # Grow to sentence boundaries but never across a paragraph break.
+        while start > 0 and text[start - 1] not in '.!?\n':
+            start -= 1
+        while end < len(text) and text[end] not in '.!?\n':
+            end += 1
+        # Include the trailing terminator if present.
+        if end < len(text) and text[end] in '.!?':
+            end += 1
+        spans.append((max(0, start), min(len(text), end)))
+    spans.sort()
+    merged = []
+    for s, e in spans:
+        if merged and s <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+        else:
+            merged.append((s, e))
+    # Build result by removing merged spans.
+    pieces = []
+    prev = 0
+    for s, e in merged:
+        pieces.append(text[prev:s])
+        prev = e
+    pieces.append(text[prev:])
+    result = ''.join(pieces).strip()
+    return result or _FALLBACK

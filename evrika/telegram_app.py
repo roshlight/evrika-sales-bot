@@ -4,14 +4,18 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from html import escape
 from pathlib import Path
 
-from evrika.bedrock import Bedrock
-from evrika.humanizer import parse_response, pre_message_pause, typing_seconds
+from evrika.bedrock import Bedrock, is_transient_error
+from evrika.humanizer import (
+    parse_response, pre_message_pause, sanitize_unconfirmed_handoff_reply, typing_seconds,
+)
 from evrika.memory import MEMORY_SYSTEM, build_summary_request, choose_summary_plan, parse_memory_answer
 from evrika.prompts import build_prompt, load_persona, load_knowledge_base, to_bedrock_messages
+from evrika.reference import find_reference_notes
 from evrika.settings import Settings
 from evrika.store import Store
 
@@ -26,19 +30,19 @@ BITRIX_OUTBOX = DATA / "bitrix24_leads_outbox.jsonl"
 
 def _build_admin_card(user_id: int, crm_state: dict, username: str | None = None) -> str:
     """Format a rich text card for the admin chat (HTML)."""
-    cd = crm_state.get("client_data") or {}
-    sd = crm_state.get("sales_data") or {}
+    cd = {key: escape(str(value)) for key, value in crm_state["client_data"].items() if value is not None}
+    sd = {key: escape(str(value)) for key, value in crm_state["sales_data"].items() if value is not None}
     lines = [
         f"🔔 <b>Новая заявка от клиента</b>",
         f"",
         f"<b>Telegram ID:</b> {user_id}",
     ]
     if username:
-        lines.append(f"<b>Username:</b> @{username}")
-    lines.append(f"<b>Категория лида:</b> {crm_state.get('lead_category', '—')}")
-    lines.append(f"<b>Этап воронки:</b> {crm_state.get('funnel_stage', '—')}")
-    lines.append(f"<b>SLA:</b> {crm_state.get('sla_target', '—')}")
-    lines.append(f"<b>Причина передачи:</b> {crm_state.get('handoff_trigger_reason', '—')}")
+        lines.append(f"<b>Username:</b> @{escape(username)}")
+    lines.append(f"<b>Категория лида:</b> {escape(crm_state.get('lead_category') or '—')}")
+    lines.append(f"<b>Этап воронки:</b> {escape(crm_state.get('funnel_stage') or '—')}")
+    lines.append(f"<b>SLA:</b> {escape(crm_state.get('sla_target') or '—')}")
+    lines.append(f"<b>Причина передачи:</b> {escape(crm_state.get('handoff_trigger_reason') or '—')}")
     lines.append("")
     lines.append("📋 <b>Контакт:</b>")
     lines.append(f"  Имя: {cd.get('name') or '—'}")
@@ -125,11 +129,12 @@ class Engine:
         persona = load_persona(self.persona_file)
         knowledge_base = load_knowledge_base(self.kb_file)
         memory, _ = self.store.load_memory()
-        system = build_prompt(persona, knowledge_base, memory)
         turns = self.store.recent_messages(self.config.recent_context)
         messages = to_bedrock_messages([(role, text) for _, role, text in turns])
         if not messages:
             return None
+        question = messages[-1]["content"][0]["text"] if messages[-1]["role"] == "user" else ""
+        system = build_prompt(persona, knowledge_base, memory, reference_notes=find_reference_notes(question))
         return await self.ask(system, messages, "reply", self.config.max_output_tokens, 0.82)
 
     async def update_memory_if_needed(self, epoch: str) -> bool:
@@ -158,9 +163,10 @@ class ChatContext:
     """Every peer has independent conversation, summary and opt-out state."""
     store: Store
     engine: Engine
-    queue: asyncio.Queue
     user_id: int
     username: str | None = None
+    wake: asyncio.Event = field(default_factory=asyncio.Event)
+    revision: int = 0
     worker_task: asyncio.Task | None = None
     followup_task: asyncio.Task | None = None
 
@@ -171,10 +177,32 @@ def chat_database_file(user_id: int) -> Path:
     return DATA / f'chat_{user_id}.sqlite3'
 
 
+_MEDIA_LABELS = {
+    "voice": "голосовое сообщение",
+    "video_note": "видеосообщение",
+    "photo": "фото",
+    "sticker": "стикер",
+    "gif": "GIF",
+    "video": "видео",
+    "document": "документ",
+}
+
+
+def _message_text(event) -> str:
+    if getattr(event, "action", None) is not None:
+        return ""
+    caption = (event.raw_text or "").strip()
+    if not getattr(event, "media", None) or getattr(event, "web_preview", None):
+        return caption
+    label = next((label for kind, label in _MEDIA_LABELS.items() if getattr(event, kind, None)),
+                 "вложение")
+    return f"[Клиент отправил: {label}]\n{caption}".strip()
+
+
 # ── Main serve loop ───────────────────────────────────────────
 
 async def serve(config: Settings) -> None:
-    from telethon import TelegramClient, events
+    from telethon import TelegramClient, errors, events
 
     DATA.mkdir(parents=True, exist_ok=True)
     usage_store = Store(DATA / 'usage.sqlite3')
@@ -184,17 +212,22 @@ async def serve(config: Settings) -> None:
 
     # ── Handoff / CRM notification ────────────────────────────
 
-    async def process_crm_state(user_id: int, crm_state: dict | None, chat: ChatContext) -> None:
+    async def process_crm_state(crm_state: dict | None, chat: ChatContext) -> bool:
         if crm_state is None:
-            return
-        store = chat.store
+            return False
+        store, user_id = chat.store, chat.user_id
+        for key in ("lead_category", "funnel_stage", "sla_target", "handoff_trigger_reason"):
+            if not isinstance(crm_state.get(key), str):
+                crm_state[key] = None
+        for key in ("client_data", "sales_data"):
+            if not isinstance(crm_state.get(key), dict):
+                crm_state[key] = {}
         # Read the previous state before overwriting it, to detect new contacts.
         lead_row = store.get_lead(user_id)
         store.upsert_lead(user_id, crm_state)
 
-        handoff_requested = crm_state.get("handoff_to_manager", False)
-        if not handoff_requested:
-            return
+        if crm_state.get("handoff_to_manager") is not True:
+            return False
 
         already_sent = store.was_handoff_sent(user_id)
         # Re-send if new phone/email appeared
@@ -207,25 +240,35 @@ async def serve(config: Settings) -> None:
         )
 
         if already_sent and not contact_updated:
-            return
+            return False
+
+        if contact_updated or store.get_flag("handoff_outbox_saved") != "1":
+            payload = _build_bitrix_payload(user_id, crm_state, username=chat.username)
+            try:
+                _append_bitrix_outbox(payload)
+                store.set_flag("handoff_outbox_saved", "1")
+            except OSError as exc:
+                LOG.error("Failed to write Bitrix outbox: %s", type(exc).__name__)
+
+        if not config.admin_chat_id or store.get_flag("manager_delivery_pending") == "1":
+            return False
 
         card = _build_admin_card(user_id, crm_state, username=chat.username)
-        payload = _build_bitrix_payload(user_id, crm_state, username=chat.username)
-
-        if config.admin_chat_id:
-            try:
-                await telegram.send_message(config.admin_chat_id, card, parse_mode='html')
-                LOG.info("Handoff card sent to admin chat for user %s", user_id)
-            except Exception as exc:
-                LOG.error("Failed to send handoff card to admin: %s", exc)
-
+        store.set_flag("manager_delivery_pending", "1")
         try:
-            _append_bitrix_outbox(payload)
-            LOG.info("Bitrix24 payload appended for user %s", user_id)
+            await telegram.send_message(config.admin_chat_id, card, parse_mode='html')
+        except errors.RPCError as exc:
+            if exc.code in {400, 403, 420}:
+                store.set_flag("manager_delivery_pending", "0")
+            LOG.error("Failed to send handoff card to admin: %s", type(exc).__name__)
+            return False
         except Exception as exc:
-            LOG.error("Failed to write Bitrix outbox: %s", exc)
+            LOG.error("Unconfirmed delivery of handoff card: %s", type(exc).__name__)
+            return False
 
         store.mark_handoff_sent(user_id)
+        store.set_flag("manager_delivery_pending", "0")
+        return True
 
     # ── Follow-up for silent clients ──────────────────────────
 
@@ -239,7 +282,7 @@ async def serve(config: Settings) -> None:
             try:
                 if store.get_flag('paused', '0') == '1':
                     continue
-                if store.was_followup_sent(user_id):
+                if store.was_followup_sent(user_id) or store.latest_pending() is not None:
                     continue
                 if store.was_handoff_sent(user_id):
                     continue
@@ -270,11 +313,8 @@ async def serve(config: Settings) -> None:
 
                 # Send follow-up
                 followup_text = (
-                    "Я на связи! 😊 Если хотите, могу прямо сейчас открыть вам "
-                    "<b>бесплатный гостевой доступ</b> к платформе EdPalm, чтобы вы с ребёнком "
-                    "посмотрели уроки изнутри. Или, если удобнее, передам ваш вопрос нашему "
-                    "старшему консультанту по образованию — он свяжется в удобное для вас время. "
-                    "Что вам ближе?"
+                    "Я на связи 😊 Если остались вопросы об обучении или гостевом доступе, "
+                    "напишите, и я помогу разобраться."
                 )
                 try:
                     await telegram.send_message(user_id, followup_text, parse_mode='html')
@@ -317,94 +357,110 @@ async def serve(config: Settings) -> None:
 
     # ── Per-chat worker ───────────────────────────────────────
 
-    async def chat_worker(user_id: int, chat: ChatContext) -> None:
-        store, engine, queue = chat.store, chat.engine, chat.queue
-        carry = None
+    async def chat_worker(chat: ChatContext) -> None:
+        store, engine, user_id = chat.store, chat.engine, chat.user_id
+        loop = asyncio.get_running_loop()
         while True:
-            if carry is None:
-                last_event, message, epoch = await queue.get()
-            else:
-                last_event, message, epoch = carry
-                carry = None
-            batch = [(last_event, message)]
+            await chat.wake.wait()
+            deadline = loop.time() + max(10.0, config.debounce_seconds)
             while True:
+                chat.wake.clear()
+                remaining = min(config.debounce_seconds, deadline - loop.time())
+                if remaining <= 0:
+                    break
                 try:
-                    event, text, incoming_epoch = await asyncio.wait_for(
-                        queue.get(), timeout=config.debounce_seconds
-                    )
-                    if incoming_epoch != epoch:
-                        carry = (event, text, incoming_epoch)
-                        break
-                    batch.append((event, text))
-                    last_event = event
+                    await asyncio.wait_for(chat.wake.wait(), timeout=remaining)
                 except asyncio.TimeoutError:
                     break
-            if store.get_flag('paused', '0') == '1':
+
+            pending = store.latest_pending()
+            if pending is None or store.get_flag('paused', '0') == '1':
                 continue
-            if epoch != store.get_flag('memory_epoch', '0'):
-                continue
-            added = sum(bool(store.add_user(ev.id, value)) for ev, value in batch)
-            if not added:
-                continue
+            epoch = store.get_flag('memory_epoch', '0')
+            revision = chat.revision
+
+            def is_current() -> bool:
+                return (
+                    chat.revision == revision
+                    and store.get_flag('memory_epoch', '0') == epoch
+                    and store.get_flag('paused', '0') != '1'
+                )
+
             try:
-                async with telegram.action(last_event.chat_id, 'typing'):
+                started = loop.time()
+                try:
                     response = await engine.make_reply()
-                if epoch != store.get_flag('memory_epoch', '0'):
-                    continue
-                if store.get_flag('paused', '0') == '1':
+                except Exception as exc:
+                    if not is_transient_error(exc):
+                        raise
+                    if not is_current():
+                        continue
+                    try:
+                        await asyncio.wait_for(chat.wake.wait(), timeout=2.0)
+                    except asyncio.TimeoutError:
+                        if not is_current():
+                            continue
+                        response = await engine.make_reply()
+                    else:
+                        continue
+                elapsed = loop.time() - started
+                if not is_current():
                     continue
                 if response is None:
-                    await last_event.respond(
-                        'Одну секунду, я уточню информацию и вернусь к вам!',
-                        parse_mode='html'
-                    )
+                    LOG.warning('Reply deferred for chat %s', user_id)
                     continue
 
                 bubbles, crm_state = parse_response(response, config.max_reply_bubbles)
-
-                # Process CRM state
-                await process_crm_state(user_id, crm_state, chat)
-
-                if not queue.empty():
-                    LOG.info('New incoming text from %s: waiting for fresh reply', user_id)
+                if await process_crm_state(crm_state, chat):
+                    if store.get_flag('memory_epoch', '0') == epoch:
+                        store.consume_pending(pending)
+                        store.set_flag('paused', '1')
+                        confirmation = 'Я передала ваш вопрос менеджеру EdPalm.'
+                        await telegram.send_message(user_id, confirmation)
+                        store.add_assistant(confirmation)
+                    continue
+                if not is_current():
                     continue
 
                 sent = 0
                 for index, bubble in enumerate(bubbles):
-                    if (not queue.empty() or epoch != store.get_flag('memory_epoch', '0')
-                            or store.get_flag('paused', '0') == '1'):
-                        break
-                    await asyncio.sleep(pre_message_pause(index))
-                    if (not queue.empty() or epoch != store.get_flag('memory_epoch', '0')
-                            or store.get_flag('paused', '0') == '1'):
-                        break
-                    async with telegram.action(last_event.chat_id, 'typing'):
-                        await asyncio.sleep(typing_seconds(
-                            bubble,
-                            chars_per_second=config.typing_chars_per_second,
-                            min_seconds=config.typing_min_seconds,
-                            max_seconds=config.typing_max_seconds,
-                        ))
-                        if (not queue.empty() or epoch != store.get_flag('memory_epoch', '0')
-                                or store.get_flag('paused', '0') == '1'):
+                    bubble = sanitize_unconfirmed_handoff_reply(bubble)
+                    if elapsed < 5:
+                        await asyncio.sleep(pre_message_pause(index))
+                        if not is_current():
                             break
-                        await last_event.respond(bubble, parse_mode='html')
-                        store.add_assistant(bubble)
-                        sent += 1
-                if sent and queue.empty() and epoch == store.get_flag('memory_epoch', '0'):
+                        async with telegram.action(user_id, 'typing'):
+                            await asyncio.sleep(typing_seconds(
+                                bubble,
+                                chars_per_second=config.typing_chars_per_second,
+                                min_seconds=config.typing_min_seconds,
+                                max_seconds=config.typing_max_seconds,
+                            ))
+                    if not is_current():
+                        break
+                    if not sent:
+                        # Keep pending work through generation. Once delivery is attempted,
+                        # a lost Telegram acknowledgement must not cause a duplicate.
+                        store.consume_pending(pending)
+                    await telegram.send_message(user_id, bubble, parse_mode='html')
+                    store.add_assistant(bubble)
+                    sent += 1
+                if sent and is_current():
                     try:
                         await engine.update_memory_if_needed(epoch)
                     except Exception as exc:
                         LOG.warning('Memory compaction skipped for %s: %s', user_id, type(exc).__name__)
             except Exception as exc:
-                LOG.exception('Processing error in chat %s: %s', user_id, type(exc).__name__)
-                if epoch == store.get_flag('memory_epoch', '0') and store.get_flag('paused', '0') != '1':
-                    await last_event.respond(
-                        'Прошу прощения, произошла небольшая техническая заминка. Напишите ещё раз, я на связи!',
-                        parse_mode='html'
-                    )
+                LOG.error('Processing error in chat %s: %s', user_id, type(exc).__name__)
 
     # ── Telegram event loop ───────────────────────────────────
+
+    def open_chat(user_id: int, store: Store, username: str | None = None) -> ChatContext:
+        chat = ChatContext(store, Engine(config, store, model, budget_store=usage_store), user_id, username)
+        chats[user_id] = chat
+        chat.worker_task = asyncio.create_task(chat_worker(chat))
+        chat.followup_task = asyncio.create_task(followup_watcher(user_id, chat))
+        return chat
 
     try:
         await telegram.start()
@@ -424,36 +480,41 @@ async def serve(config: Settings) -> None:
             LOG.info('Private-chat allowlist: %s', ', '.join(map(str, sorted(allowed_ids))))
         LOG.info('EdPalm AI consultant Эврика is online. Waiting for incoming messages.')
 
+        def chat_is_allowed(user_id: int) -> bool:
+            return (
+                user_id not in {my_id, config.admin_chat_id}
+                and (config.allow_all_private_chats or user_id in allowed_ids)
+            )
+
+        for path in DATA.glob('chat_*.sqlite3'):
+            raw_id = path.stem.removeprefix('chat_')
+            if not raw_id.isdecimal() or not chat_is_allowed(int(raw_id)):
+                continue
+            store = Store(path)
+            if store.latest_pending() is None:
+                store.close()
+                continue
+            chat = open_chat(int(raw_id), store)
+            chat.wake.set()
+
         @telegram.on(events.NewMessage(incoming=True))
         async def on_incoming(event) -> None:
             if not event.is_private or event.sender_id is None:
                 return
             user_id = int(event.sender_id)
-            if user_id == my_id:
-                return
-            if not config.allow_all_private_chats and user_id not in allowed_ids:
+            if not chat_is_allowed(user_id):
                 return
             sender = await event.get_sender()
             if sender is not None and getattr(sender, 'bot', False):
                 return
-            txt = (event.raw_text or '').strip()
+            txt = _message_text(event)
             if not txt:
                 return
 
             chat = chats.get(user_id)
             if chat is None:
-                store = Store(chat_database_file(user_id))
                 uname = getattr(sender, 'username', None) if sender else None
-                chat = ChatContext(
-                    store=store,
-                    engine=Engine(config, store, model, budget_store=usage_store),
-                    queue=asyncio.Queue(),
-                    user_id=user_id,
-                    username=uname,
-                )
-                chats[user_id] = chat
-                chat.worker_task = asyncio.create_task(chat_worker(user_id, chat))
-                chat.followup_task = asyncio.create_task(followup_watcher(user_id, chat))
+                chat = open_chat(user_id, Store(chat_database_file(user_id)), uname)
             else:
                 # Update username if it changed
                 uname = getattr(sender, 'username', None) if sender else None
@@ -463,10 +524,12 @@ async def serve(config: Settings) -> None:
             store = chat.store
             cmd = txt.lower().split(maxsplit=1)[0]
             if cmd in ('/stop', '/pause'):
+                chat.revision += 1
                 store.set_flag('paused', '1')
                 await event.respond('Хорошо, я на паузе. Напишите /start, когда будете готовы продолжить 🙂', parse_mode='html')
                 return
             if cmd in ('/forget', '/reset'):
+                chat.revision += 1
                 store.clear_chat()
                 await event.respond('Память нашего диалога очищена. Начнём сначала!', parse_mode='html')
                 return
@@ -478,14 +541,17 @@ async def serve(config: Settings) -> None:
                     'Расскажите, что вас интересует?',
                     parse_mode='html'
                 )
+                if store.latest_pending() is not None:
+                    chat.wake.set()
                 return
             if store.get_flag('paused', '0') == '1':
                 return
 
-            # Reset followup flag on new user message
+            if not store.add_user(event.id, txt, pending=True):
+                return
             store.set_flag(f"followup_sent_{user_id}", "0")
-
-            chat.queue.put_nowait((event, txt[:4000], store.get_flag('memory_epoch', '0')))
+            chat.revision += 1
+            chat.wake.set()
 
         await telegram.run_until_disconnected()
     finally:
@@ -502,5 +568,6 @@ async def serve(config: Settings) -> None:
                     except asyncio.CancelledError:
                         pass
             chat.store.close()
+        usage_store.close()
         await telegram.disconnect()
         usage_store.close()

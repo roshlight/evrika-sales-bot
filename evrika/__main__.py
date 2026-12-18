@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from evrika.bedrock import Bedrock
 from evrika.humanizer import parse_bubbles
 from evrika.prompts import build_prompt, load_persona, load_knowledge_base
+from evrika.reference import find_reference_notes
 from evrika.settings import Settings
 from evrika.store import Store
 
@@ -89,7 +90,7 @@ def main() -> None:
         kb = load_knowledge_base(ROOT / "knowledge_base.json")
         model_obj = Bedrock(config.aws_region, config.model_id)
         text, usage = model_obj.generate(
-            build_prompt(persona, kb),
+            build_prompt(persona, kb, reference_notes=find_reference_notes(args.simulate)),
             [{"role": "user", "content": [{"text": args.simulate[:4000]}]}],
             config.max_output_tokens, 0.82,
         )

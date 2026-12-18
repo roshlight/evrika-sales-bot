@@ -28,6 +28,9 @@ class Store:
         CREATE TABLE IF NOT EXISTS seen_telegram (
             telegram_message_id INTEGER PRIMARY KEY
         );
+        CREATE TABLE IF NOT EXISTS pending_messages (
+            message_id INTEGER PRIMARY KEY
+        );
         CREATE TABLE IF NOT EXISTS memory (
             id INTEGER PRIMARY KEY CHECK (id = 1),
             summary_json TEXT NOT NULL,
@@ -61,7 +64,7 @@ class Store:
 
     # ── Messages ──────────────────────────────────────────────
 
-    def add_user(self, telegram_message_id: int, text: str) -> bool:
+    def add_user(self, telegram_message_id: int, text: str, *, pending: bool = False) -> bool:
         with self.conn:
             seen = self.conn.execute(
                 "INSERT OR IGNORE INTO seen_telegram(telegram_message_id) VALUES (?)",
@@ -69,11 +72,22 @@ class Store:
             )
             if seen.rowcount == 0:
                 return False
-            self.conn.execute(
+            inserted = self.conn.execute(
                 "INSERT INTO messages(role,text,telegram_message_id) VALUES ('user',?,?)",
                 (text[:4000], telegram_message_id),
             )
+            if pending:
+                self.conn.execute(
+                    "INSERT INTO pending_messages(message_id) VALUES (?)", (inserted.lastrowid,)
+                )
         return True
+
+    def latest_pending(self) -> int | None:
+        return self.conn.execute("SELECT max(message_id) FROM pending_messages").fetchone()[0]
+
+    def consume_pending(self, through: int) -> None:
+        with self.conn:
+            self.conn.execute("DELETE FROM pending_messages WHERE message_id<=?", (through,))
 
     def add_assistant(self, text: str) -> None:
         self.conn.execute("INSERT INTO messages(role,text) VALUES ('assistant',?)", (text[:4096],))
@@ -127,6 +141,7 @@ class Store:
         with self.conn:
             self.conn.execute("DELETE FROM messages")
             self.conn.execute("DELETE FROM seen_telegram")
+            self.conn.execute("DELETE FROM pending_messages")
             self.conn.execute("UPDATE memory SET summary_json=?,summarized_until=0 WHERE id=1",
                               (json.dumps(EMPTY_MEMORY),))
         self.set_flag("memory_epoch", str(int(self.get_flag("memory_epoch", "0")) + 1))
@@ -178,18 +193,16 @@ class Store:
         """Insert or update the CRM lead record for a user."""
         lead_category = crm_state.get("lead_category")
         funnel_stage = crm_state.get("funnel_stage")
-        handoff = 1 if crm_state.get("handoff_to_manager") else 0
         crm_json = json.dumps(crm_state, ensure_ascii=False)
         self.conn.execute(
             """INSERT INTO leads(user_id, lead_category, funnel_stage, handoff_triggered, crm_json, updated_at)
-               VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+               VALUES (?, ?, ?, 0, ?, CURRENT_TIMESTAMP)
                ON CONFLICT(user_id) DO UPDATE SET
                    lead_category=excluded.lead_category,
                    funnel_stage=excluded.funnel_stage,
-                   handoff_triggered=MAX(leads.handoff_triggered, excluded.handoff_triggered),
                    crm_json=excluded.crm_json,
                    updated_at=CURRENT_TIMESTAMP""",
-            (user_id, lead_category, funnel_stage, handoff, crm_json),
+            (user_id, lead_category, funnel_stage, crm_json),
         )
         self.conn.commit()
 
