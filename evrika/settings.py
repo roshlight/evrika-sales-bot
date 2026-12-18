@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 
 
@@ -34,6 +35,17 @@ def _bool(name: str, default: bool = False) -> bool:
     if raw in ('false', '0', 'no', 'off', ''):
         return False
     raise ValueError(f"{name} must be true or false")
+
+
+def parse_status_bot_username(value: str) -> str:
+    configured = value.strip()
+    username = configured.removeprefix('@')
+    if configured and (
+        not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{4,31}", username)
+        or not username.casefold().endswith("bot")
+    ):
+        raise ValueError("APPLICATION_STATUS_BOT_USERNAME must be a Telegram bot username")
+    return username
 
 
 def parse_targets(usernames: str, ids: str) -> tuple[tuple[str, ...], tuple[int, ...]]:
@@ -87,6 +99,7 @@ class Settings:
     experiments_enabled: bool = False
     experiments_db_path: str = 'data/experiments.sqlite3'
     experiments_secret: str = ''
+    application_status_bot_username: str = ''
 
     @classmethod
     def from_env(cls, telegram_required: bool = True) -> "Settings":
@@ -140,4 +153,7 @@ class Settings:
             experiments_enabled=experiments_enabled,
             experiments_db_path=os.getenv('EXPERIMENTS_DB_PATH', '').strip() or 'data/experiments.sqlite3',
             experiments_secret=experiments_secret,
+            application_status_bot_username=(
+                parse_status_bot_username(os.getenv('APPLICATION_STATUS_BOT_USERNAME', '')) if telegram_required else ''
+            ),
         )

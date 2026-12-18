@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
+from applications.store import ApplicationStore
 from evrika.bedrock import Bedrock, is_transient_error
 from evrika.experiment_routing import ExperimentTurn, resolve_turn
 from evrika.humanizer import (
@@ -209,17 +210,31 @@ def _message_text(event) -> str:
 async def serve(config: Settings) -> None:
     from telethon import TelegramClient, errors, events
 
+    db_path = ROOT / config.experiments_db_path
+    if config.experiments_db_path == 'data/experiments.sqlite3':
+        db_path = DATA / 'experiments.sqlite3'
     experiments = None
     if config.experiments_enabled:
         from experiments.store import ExperimentStore
 
-        experiments = ExperimentStore(ROOT / config.experiments_db_path, config.experiments_secret)
+        experiments = ExperimentStore(db_path, config.experiments_secret)
+    applications = None
 
     DATA.mkdir(parents=True, exist_ok=True)
     usage_store = Store(DATA / 'usage.sqlite3')
     model = Bedrock(config.aws_region, config.model_id)
     telegram = TelegramClient(str(DATA / 'roberta_user'), config.api_id, config.api_hash)
     chats: dict[int, ChatContext] = {}
+
+    def open_application(user_id: int, source: str) -> str | None:
+        nonlocal applications
+        try:
+            if applications is None:
+                applications = ApplicationStore(db_path)
+            return applications.ensure_open(user_id, source=source)["number"]
+        except Exception as exc:
+            LOG.error("Failed to register application: %s", type(exc).__name__)
+            return None
 
     async def send_customer(chat: ChatContext, text: str, **kwargs) -> None:
         chat.sending_automatically += 1
@@ -233,9 +248,9 @@ async def serve(config: Settings) -> None:
 
     # ── Handoff / CRM notification ────────────────────────────
 
-    async def process_crm_state(crm_state: dict | None, chat: ChatContext) -> bool:
+    async def process_crm_state(crm_state: dict | None, chat: ChatContext) -> tuple[bool, str | None]:
         if crm_state is None:
-            return False
+            return False, None
         store, user_id = chat.store, chat.user_id
         for key in ("lead_category", "funnel_stage", "sla_target", "handoff_trigger_reason"):
             if not isinstance(crm_state.get(key), str):
@@ -248,7 +263,7 @@ async def serve(config: Settings) -> None:
         store.upsert_lead(user_id, crm_state)
 
         if crm_state.get("handoff_to_manager") is not True:
-            return False
+            return False, None
 
         already_sent = store.was_handoff_sent(user_id)
         # Re-send if new phone/email appeared
@@ -261,8 +276,9 @@ async def serve(config: Settings) -> None:
         )
 
         if already_sent and not contact_updated:
-            return False
+            return False, None
 
+        application_number = open_application(user_id, "consultation")
         if contact_updated or store.get_flag("handoff_outbox_saved") != "1":
             payload = _build_bitrix_payload(user_id, crm_state, username=chat.username)
             try:
@@ -272,9 +288,11 @@ async def serve(config: Settings) -> None:
                 LOG.error("Failed to write Bitrix outbox: %s", type(exc).__name__)
 
         if not config.admin_chat_id or store.get_flag("manager_delivery_pending") == "1":
-            return False
+            return False, application_number
 
         card = _build_admin_card(user_id, crm_state, username=chat.username)
+        if application_number:
+            card = f"<b>Заявка {escape(application_number)}</b>\n\n{card}"
         store.set_flag("manager_delivery_pending", "1")
         try:
             await telegram.send_message(config.admin_chat_id, card, parse_mode='html')
@@ -282,14 +300,14 @@ async def serve(config: Settings) -> None:
             if exc.code in {400, 403, 420}:
                 store.set_flag("manager_delivery_pending", "0")
             LOG.error("Failed to send handoff card to admin: %s", type(exc).__name__)
-            return False
+            return False, application_number
         except Exception as exc:
             LOG.error("Unconfirmed delivery of handoff card: %s", type(exc).__name__)
-            return False
+            return False, application_number
 
         store.mark_handoff_sent(user_id)
         store.set_flag("manager_delivery_pending", "0")
-        return True
+        return True, application_number
 
     # ── Follow-up for silent clients ──────────────────────────
 
@@ -383,6 +401,7 @@ async def serve(config: Settings) -> None:
     async def notify_seller(chat: ChatContext, turn: ExperimentTurn) -> None:
         if turn.notification_attempted:
             return
+        application_number = open_application(chat.user_id, "sales_experiment")
         if not config.admin_chat_id:
             LOG.error("Human experiment arm requires ADMIN_CHAT_ID; request remains pending")
             return
@@ -391,6 +410,8 @@ async def serve(config: Settings) -> None:
             f'Новый запрос для продавца. <a href="tg://user?id={chat.user_id}">{customer}</a>.\n'
             "Откройте диалог клиента и ответьте с Telegram-аккаунта, на котором работает Эврика."
         )
+        if application_number:
+            note = f"<b>Заявка {escape(application_number)}</b>\n\n{note}"
         # A lost Telegram acknowledgement does not justify a duplicate alert.
         replace(turn, notification_attempted=True).save(chat.store)
         try:
@@ -469,14 +490,20 @@ async def serve(config: Settings) -> None:
                 bubbles, crm_state = parse_response(response, config.max_reply_bubbles)
                 if turn and crm_state and crm_state.get("lead_category") in ("HOT", "WARM"):
                     turn.record(experiments, "lead")
-                if await process_crm_state(crm_state, chat):
+                handed_off, application_number = await process_crm_state(crm_state, chat)
+                if handed_off:
                     if turn:
                         turn.record(experiments, "handoff")
                     if store.get_flag('memory_epoch', '0') == epoch:
                         store.consume_pending(pending)
                         store.set_flag('paused', '1')
                         confirmation = 'Я передала ваш вопрос менеджеру EdPalm.'
-                        await send_customer(chat, confirmation)
+                        if application_number and config.application_status_bot_username:
+                            confirmation += (
+                                f"\nЗаявка {application_number}. Проверить статус можно в боте командой /status.\n"
+                                f"https://t.me/{config.application_status_bot_username}"
+                            )
+                        await send_customer(chat, confirmation, parse_mode=None, link_preview=False)
                         if turn:
                             turn.record(experiments, "response")
                         store.add_assistant(confirmation)

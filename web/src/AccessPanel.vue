@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { Check, Copy, KeyRound, ShieldCheck, UserRound } from '@lucide/vue'
 import { date } from './display.js'
+import { accessRoles } from './accessRoles.js'
 
 const props = defineProps({
   entries: { type: Array, required: true },
@@ -54,13 +55,12 @@ function revoke(id) {
       </div>
       <form class="access-form" @submit.prevent="emit('issue', { name: accessName.trim(), role: accessRole })">
         <label class="field-label" for="access-name">Имя участника</label>
-        <input id="access-name" v-model="accessName" required maxlength="120" placeholder="Например, руководитель смены">
+        <input id="access-name" v-model="accessName" required maxlength="100" placeholder="Например, руководитель смены">
         <label class="field-label" for="access-role">Роль</label>
         <select id="access-role" v-model="accessRole">
-          <option value="viewer">Наблюдатель</option>
-          <option value="admin">Администратор</option>
+          <option v-for="(role, id) in accessRoles" :key="id" :value="id">{{ role.label }}</option>
         </select>
-        <p class="field-help">{{ accessRole === 'admin' ? 'Управляет экспериментами, событиями и доступом команды.' : 'Просматривает эксперименты, результаты и справочник метрик.' }}</p>
+        <p class="field-help">{{ accessRoles[accessRole].description }}</p>
         <button type="submit" class="button button-primary" :disabled="busy || !accessName.trim()">Сгенерировать код</button>
       </form>
     </article>
@@ -91,7 +91,7 @@ function revoke(id) {
         <tbody>
           <tr v-for="entry in entries" :key="entry.id">
             <th scope="row"><UserRound :size="16" aria-hidden="true" /> {{ entry.name }}</th>
-            <td>{{ entry.role === 'admin' ? 'Администратор' : 'Наблюдатель' }}</td>
+            <td>{{ accessRoles[entry.role]?.label || entry.role }}</td>
             <td class="muted">{{ date(entry.created_at) }}</td>
             <td>
               <span class="status-pill" :class="entry.revoked_at ? 'status-completed' : 'status-running'">{{ entry.revoked_at ? 'Отозван' : 'Активен' }}</span>

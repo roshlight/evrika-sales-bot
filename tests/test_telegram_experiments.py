@@ -13,6 +13,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import test_bot_delivery as fixtures
+from applications.store import ApplicationStore
 from evrika.settings import Settings
 from evrika.store import Store
 from evrika.telegram_app import serve
@@ -113,6 +114,10 @@ class ExperimentDeliveryTests(unittest.IsolatedAsyncioTestCase):
         await self.run_bot(telegram, generate)
         self.assertEqual([chat_id for chat_id, _ in telegram.sent], [fixtures.MANAGER_ID])
         self.assertNotIn("Приватный вопрос", telegram.sent[0][1])
+        applications = ApplicationStore(self.path)
+        ticket = applications.for_customer(fixtures.CUSTOMER_ID)[0]
+        self.assertIn(ticket["number"], telegram.sent[0][1])
+        self.assertEqual(applications.get(ticket["number"])["source"], "sales_experiment")
         self.assertEqual(self.metrics(experiment_id)["reply_rate"]["value"], 1)
         with sqlite3.connect(self.path) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM events WHERE event='response'").fetchone()[0], 1)

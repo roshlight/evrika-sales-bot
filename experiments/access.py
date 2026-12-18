@@ -11,9 +11,23 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from experiments.store import NotFound
+
+PanelRole = Literal["admin", "operator", "developer", "viewer"]
+
+_CREATE_ACCESS = """
+CREATE TABLE panel_access (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (role IN ('admin', 'operator', 'developer', 'viewer')),
+    token_digest TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL,
+    revoked_at TEXT
+)
+"""
 
 
 def owner_token_path(database: Path) -> Path:
@@ -72,7 +86,7 @@ def _timestamp() -> str:
 
 @dataclass(frozen=True)
 class Identity:
-    role: str
+    role: PanelRole
     name: str
     credential_id: str | None = None
 
@@ -81,19 +95,24 @@ class PanelAccess:
     def __init__(self, path: Path, owner_token: str | None = None):
         self.path = path
         self._owner_digest = _digest(owner_token or _load_owner_token(owner_token_path(path)))
-        with closing(self._connect()) as db:
-            db.execute(
-                """
-                CREATE TABLE IF NOT EXISTS panel_access (
-                    id TEXT PRIMARY KEY,
-                    name TEXT NOT NULL,
-                    role TEXT NOT NULL CHECK (role IN ('admin', 'viewer')),
-                    token_digest TEXT NOT NULL UNIQUE,
-                    created_at TEXT NOT NULL,
-                    revoked_at TEXT
+        with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            schema = db.execute(
+                "SELECT sql FROM sqlite_master WHERE type='table' AND name='panel_access'"
+            ).fetchone()
+            if schema is None:
+                db.execute(_CREATE_ACCESS)
+            elif any(role not in schema["sql"] for role in ("'operator'", "'developer'")):
+                db.execute("ALTER TABLE panel_access RENAME TO panel_access_legacy")
+                db.execute(_CREATE_ACCESS)
+                db.execute(
+                    """
+                    INSERT INTO panel_access (id, name, role, token_digest, created_at, revoked_at)
+                    SELECT id, name, role, token_digest, created_at, revoked_at
+                    FROM panel_access_legacy ORDER BY rowid
+                    """
                 )
-                """
-            )
+                db.execute("DROP TABLE panel_access_legacy")
 
     def _connect(self):
         db = sqlite3.connect(self.path, timeout=5)
@@ -117,7 +136,7 @@ class PanelAccess:
                 "SELECT id, name, role, created_at, revoked_at FROM panel_access ORDER BY created_at DESC, rowid DESC"
             )]
 
-    def issue(self, name: str, role: str) -> dict:
+    def issue(self, name: str, role: PanelRole) -> dict:
         token = secrets.token_urlsafe(32)
         record = {"id": uuid4().hex, "name": name, "role": role, "created_at": _timestamp(), "revoked_at": None}
         with closing(self._connect()) as db, db:

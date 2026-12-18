@@ -9,11 +9,12 @@ from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from dotenv import dotenv_values
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from experiments.access import Identity, PanelAccess
+from applications.store import ApplicationConflict, ApplicationNotFound, ApplicationStatus, ApplicationStore
+from experiments.access import Identity, PanelAccess, PanelRole
 from experiments.stats import METRICS
 from experiments.store import Conflict, ExperimentStore, NotFound
 
@@ -69,7 +70,14 @@ class Outcome(Payload):
 
 class Invite(Payload):
     name: str = Field(min_length=1, max_length=100)
-    role: Literal["admin", "viewer"]
+    role: PanelRole
+
+
+class ApplicationUpdate(Payload):
+    status: ApplicationStatus
+    version: Annotated[int, Field(strict=True, ge=1)]
+    customer_message: str | None = Field(default=None, max_length=1000)
+    internal_note: str | None = Field(default=None, max_length=2000)
 
 
 def _is_loopback(host: str | None) -> bool:
@@ -97,19 +105,22 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
     async def lifespan(app: FastAPI):
         app.state.store = store if store is not None else ExperimentStore(path, secret or secrets.token_hex(32))
         app.state.panel_access = PanelAccess(app.state.store.path, access_token)
+        app.state.applications = ApplicationStore(app.state.store.path)
         yield
 
     app = FastAPI(
-        title="Эксперименты Evrika", lifespan=lifespan,
+        title="Рабочее пространство Evrika", lifespan=lifespan,
         docs_url=None, redoc_url=None, openapi_url=None,
     )
 
     @app.exception_handler(NotFound)
-    async def missing(_request: Request, exc: NotFound):
+    @app.exception_handler(ApplicationNotFound)
+    async def missing(_request: Request, exc: NotFound | ApplicationNotFound):
         return JSONResponse({"detail": str(exc)}, status_code=404)
 
     @app.exception_handler(Conflict)
-    async def conflict(_request: Request, exc: Conflict):
+    @app.exception_handler(ApplicationConflict)
+    async def conflict(_request: Request, exc: Conflict | ApplicationConflict):
         return JSONResponse({"detail": str(exc)}, status_code=409)
 
     @app.middleware("http")
@@ -130,9 +141,7 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
             raise HTTPException(403, "Удалённый доступ требует настройки владельца")
 
         if request.method not in {"GET", "HEAD", "OPTIONS"}:
-            if actor.role != "admin":
-                raise HTTPException(403, "Для изменения данных нужен доступ администратора")
-            if request.method in {"POST", "PUT"}:
+            if request.method in {"POST", "PUT", "PATCH"}:
                 content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
                 if content_type != "application/json":
                     raise HTTPException(415, "Ожидается application/json")
@@ -158,10 +167,33 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
 
     Admin = Annotated[Identity, Depends(administrator)]
 
+    def experiment_user(actor: Actor, request: Request) -> None:
+        if actor.role == "admin" or (actor.role == "viewer" and request.method in {"GET", "HEAD"}):
+            return
+        raise HTTPException(403, "Недостаточно прав для работы с экспериментами")
+
+    def application_user(actor: Actor) -> Identity:
+        if actor.role not in {"admin", "operator"}:
+            raise HTTPException(403, "Для работы с заявками нужны права оператора")
+        return actor
+
+    def diagnostics_user(actor: Actor) -> None:
+        if actor.role not in {"admin", "developer"}:
+            raise HTTPException(403, "Для просмотра диагностики нужны права разработчика")
+
+    experiment_router = APIRouter(dependencies=[Depends(experiment_user)])
+    application_router = APIRouter(dependencies=[Depends(application_user)])
+    ApplicationActor = Annotated[Identity, Depends(application_user)]
+
     def repository(request: Request) -> ExperimentStore:
         return request.app.state.store
 
     Repo = Annotated[ExperimentStore, Depends(repository)]
+
+    def application_repository(request: Request) -> ApplicationStore:
+        return request.app.state.applications
+
+    Applications = Annotated[ApplicationStore, Depends(application_repository)]
 
     @router.get("/health")
     def health():
@@ -185,35 +217,35 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
             raise HTTPException(409, "Нельзя отозвать свой текущий токен")
         return request.app.state.panel_access.revoke(credential_id)
 
-    @router.get("/metrics")
+    @experiment_router.get("/metrics")
     def list_metrics():
         return [{"id": metric, **definition} for metric, definition in METRICS.items()]
 
-    @router.get("/experiments")
+    @experiment_router.get("/experiments")
     def list_experiments(repo: Repo):
         return repo.list()
 
-    @router.post("/experiments", status_code=201)
+    @experiment_router.post("/experiments", status_code=201)
     def create_experiment(experiment: Experiment, repo: Repo):
         return repo.create(experiment.model_dump())
 
-    @router.get("/experiments/{experiment_id}")
+    @experiment_router.get("/experiments/{experiment_id}")
     def get_experiment(experiment_id: str, repo: Repo):
         return repo.get(experiment_id)
 
-    @router.put("/experiments/{experiment_id}")
+    @experiment_router.put("/experiments/{experiment_id}")
     def update_experiment(experiment_id: str, experiment: Experiment, repo: Repo):
         return repo.update(experiment_id, experiment.model_dump())
 
-    @router.post("/experiments/{experiment_id}/status")
+    @experiment_router.post("/experiments/{experiment_id}/status")
     def change_status(experiment_id: str, body: Status, repo: Repo):
         return repo.set_status(experiment_id, body.status)
 
-    @router.get("/experiments/{experiment_id}/results")
+    @experiment_router.get("/experiments/{experiment_id}/results")
     def results(experiment_id: str, repo: Repo, data: Literal["live", "demo"] = "live"):
         return repo.results(experiment_id, data)
 
-    @router.post("/experiments/{experiment_id}/simulate")
+    @experiment_router.post("/experiments/{experiment_id}/simulate")
     def simulate(experiment_id: str, body: Simulation, repo: Repo):
         return {"created": repo.simulate(experiment_id, body.count), "data": "demo"}
 
@@ -223,13 +255,44 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
         recorded = repo.record_for_subject(experiment_id, body.subject, event, key=body.key)
         return {"recorded": recorded}
 
-    @router.post("/experiments/{experiment_id}/lead")
+    @experiment_router.post("/experiments/{experiment_id}/lead")
     def lead(experiment_id: str, body: Outcome, repo: Repo):
         return outcome(experiment_id, body, repo, "lead")
 
-    @router.post("/experiments/{experiment_id}/conversion")
+    @experiment_router.post("/experiments/{experiment_id}/conversion")
     def conversion(experiment_id: str, body: Outcome, repo: Repo):
         return outcome(experiment_id, body, repo, "conversion")
+
+    @application_router.get("/applications")
+    def list_applications(
+        applications: Applications,
+        status: ApplicationStatus | None = None,
+        query: Annotated[str, Query(max_length=100)] = "",
+    ):
+        return applications.list(status=status, query=query)
+
+    @application_router.get("/applications/{number}")
+    def get_application(number: str, applications: Applications):
+        return applications.get(number)
+
+    @application_router.patch("/applications/{number}")
+    def update_application(number: str, body: ApplicationUpdate, applications: Applications, actor: ApplicationActor):
+        return applications.update(
+            number, status=body.status, version=body.version, actor=actor.name,
+            actor_id=actor.credential_id or "owner", customer_message=body.customer_message,
+            internal_note=body.internal_note,
+        )
+
+    @router.get("/developer/diagnostics", dependencies=[Depends(diagnostics_user)])
+    def diagnostics(applications: Applications, experiments: Repo):
+        counts = applications.counts()
+        tests = experiments.list()
+        return {
+            "storage": "ok",
+            "applications": {"total": sum(counts.values()), "counts": counts},
+            "experiments": {"total": len(tests), "running": sum(test["status"] == "running" for test in tests)},
+            "telegram_status": applications.telegram_health(),
+        }
 
     @app.get("/", include_in_schema=False)
     def dashboard():
@@ -246,6 +309,8 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
             raise HTTPException(404, "Файл не найден")
         return FileResponse(asset)
 
+    router.include_router(experiment_router)
+    router.include_router(application_router)
     app.include_router(router)
     return app
 

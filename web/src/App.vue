@@ -1,19 +1,24 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import {
-  BarChart3, Bot, ChevronRight, CircleAlert, FlaskConical, KeyRound, LayoutGrid,
+  BarChart3, Bot, ChevronRight, CircleAlert, ClipboardList, Code2, FlaskConical, KeyRound, LayoutGrid,
   LogOut, MessageCircle, Pause, Pencil, Play, Plus, Search, ShieldCheck, Square, Timer, X,
 } from '@lucide/vue'
 import AccessPanel from './AccessPanel.vue'
+import ApplicationsPanel from './ApplicationsPanel.vue'
+import DeveloperPanel from './DeveloperPanel.vue'
 import ExperimentForm from './ExperimentForm.vue'
 import ExperimentResults from './ExperimentResults.vue'
 import { date, modeLabels, number, statusLabels } from './display.js'
+import { accessRoles } from './accessRoles.js'
 
 const navigation = [
-  { id: 'experiments', label: 'Эксперименты', icon: FlaskConical },
-  { id: 'metrics', label: 'Метрики', icon: BarChart3 },
-  { id: 'telegram', label: 'Telegram', icon: MessageCircle, admin: true },
-  { id: 'access', label: 'Доступ', icon: ShieldCheck, admin: true },
+  { id: 'experiments', label: 'Эксперименты', icon: FlaskConical, roles: ['admin', 'viewer'] },
+  { id: 'metrics', label: 'Метрики', icon: BarChart3, roles: ['admin', 'viewer'] },
+  { id: 'applications', label: 'Заявки', icon: ClipboardList, roles: ['admin', 'operator'] },
+  { id: 'telegram', label: 'Telegram', icon: MessageCircle, roles: ['admin'] },
+  { id: 'developer', label: 'Разработчик', icon: Code2, roles: ['admin', 'developer'] },
+  { id: 'access', label: 'Доступ', icon: ShieldCheck, roles: ['admin'] },
 ]
 const templates = [
   {
@@ -85,8 +90,9 @@ let sessionVersion = 0
 let resultsRequest = 0
 
 const isAdmin = computed(() => session.value?.role === 'admin')
-const navigationItems = computed(() => navigation.filter((item) => !item.admin || isAdmin.value))
+const navigationItems = computed(() => navigation.filter((item) => item.roles.includes(session.value?.role)))
 const activePage = computed(() => navigation.find((item) => item.id === page.value))
+const allowed = (id) => navigationItems.value.some((item) => item.id === id)
 const selected = computed(() => experiments.value.find((test) => test.id === selectedId.value))
 const activeExperiment = computed(() => experiments.value.find((test) => test.status === 'running'))
 const visibleExperiments = computed(() => {
@@ -116,7 +122,7 @@ async function request(path, { method = 'GET', body } = {}) {
     }
     const detail = payload?.detail
     const message = typeof detail === 'string' ? detail : detail?.map?.(({ msg }) => msg).join('. ')
-    throw new Error(message || `Ошибка сервера (${response.status})`)
+    throw Object.assign(new Error(message || `Ошибка сервера (${response.status})`), { status: response.status })
   }
   return payload
 }
@@ -166,7 +172,7 @@ watch([selectedId, dataSource], () => {
 })
 
 function navigate(next) {
-  if (navigation.find((item) => item.id === next)?.admin && !isAdmin.value) return
+  if (!allowed(next)) return
   issued.value = null
   page.value = next
   selectedId.value = null
@@ -177,6 +183,7 @@ function navigate(next) {
 }
 
 function openTest(test, source = 'live') {
+  if (!allowed('experiments')) return
   issued.value = null
   page.value = 'experiments'
   dataSource.value = source
@@ -309,8 +316,9 @@ async function signIn() {
   loginError.value = ''
   try {
     session.value = await request('/session')
+    page.value = navigationItems.value[0]?.id || 'experiments'
     enteredToken.value = ''
-    await loadOverview()
+    if (allowed('experiments')) await loadOverview()
   } catch (cause) {
     accessToken.value = ''
     if (cause.name !== 'AbortError') loginError.value = messageOf(cause)
@@ -364,8 +372,8 @@ function retryRequest() {
         <div><strong>Эврика</strong></div>
       </div>
       <div class="login-brand-message">
-        <h1>Панель<br> экспериментов</h1>
-        <p>A/B-тесты сценариев продаж в Telegram.</p>
+        <h1>Панель<br> команды</h1>
+        <p>Заявки клиентов и эксперименты в Telegram.</p>
       </div>
     </aside>
     <div class="login-content">
@@ -384,11 +392,11 @@ function retryRequest() {
   </main>
   <div v-else class="app-shell">
     <aside class="sidebar" aria-label="Основная навигация">
-      <button type="button" class="brand" aria-label="Эврика, эксперименты" @click="navigate('experiments')">
+      <button type="button" class="brand" aria-label="Эврика, главная" @click="navigate(navigationItems[0]?.id)">
         <div class="brand-icon"><FlaskConical :size="23" aria-hidden="true" /></div>
-        <div><strong>Эврика</strong><small>Панель экспериментов</small></div>
+        <div><strong>Эврика</strong><small>Рабочее пространство</small></div>
       </button>
-      <nav class="side-nav">
+      <nav class="side-nav" :class="{ 'wide-nav': navigationItems.length > 4 }">
         <button v-for="item in navigationItems" :key="item.id" class="nav-button" type="button" :aria-label="item.label" :aria-current="page === item.id ? 'page' : undefined" @click="navigate(item.id)">
           <component :is="item.icon" :size="19" aria-hidden="true" />
           <span>{{ item.label }}</span>
@@ -409,7 +417,7 @@ function retryRequest() {
           </template>
         </nav>
         <div class="session-controls">
-          <div class="session-name"><strong>{{ session.name }}</strong><small>{{ isAdmin ? 'Администратор' : 'Наблюдатель' }}</small></div>
+          <div class="session-name"><strong>{{ session.name }}</strong><small>{{ accessRoles[session.role]?.label }}</small></div>
           <button type="button" class="icon-button bordered" aria-label="Выйти" title="Выйти" @click="signOut()"><LogOut :size="17" aria-hidden="true" /></button>
         </div>
       </header>
@@ -426,7 +434,7 @@ function retryRequest() {
             <button type="button" class="icon-button" aria-label="Закрыть сообщение" @click="statusMessage = ''"><X :size="17" /></button>
           </div>
 
-          <template v-if="page === 'experiments' && !selected">
+          <template v-if="page === 'experiments' && allowed('experiments') && !selected">
             <header class="page-header">
               <div>
                 <h1>Эксперименты</h1>
@@ -490,7 +498,7 @@ function retryRequest() {
             </section>
           </template>
 
-          <template v-else-if="page === 'experiments' && selected">
+          <template v-else-if="page === 'experiments' && allowed('experiments') && selected">
             <button class="text-button back-button" type="button" @click="navigate('experiments')"><LayoutGrid :size="17" /> Все эксперименты</button>
             <header class="page-header detail-header">
               <div>
@@ -541,7 +549,7 @@ function retryRequest() {
             />
           </template>
 
-          <template v-else-if="page === 'metrics'">
+          <template v-else-if="page === 'metrics' && allowed('metrics')">
             <header class="page-header">
               <div><h1>Метрики</h1><p>Показатели, которые можно добавить в эксперимент.</p></div>
             </header>
@@ -574,6 +582,8 @@ function retryRequest() {
               </dl>
             </div>
           </template>
+          <ApplicationsPanel v-else-if="page === 'applications' && allowed('applications')" :request="request" />
+          <DeveloperPanel v-else-if="page === 'developer' && allowed('developer')" :request="request" />
           <AccessPanel
             v-else-if="page === 'access' && isAdmin"
             :entries="accessEntries"
