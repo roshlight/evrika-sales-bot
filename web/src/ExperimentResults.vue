@@ -10,6 +10,7 @@ const props = defineProps({
   data: { type: String, required: true },
   loading: Boolean,
   busy: Boolean,
+  readOnly: Boolean,
 })
 const emit = defineEmits(['data', 'refresh', 'simulate', 'operator-event'])
 const count = ref(120)
@@ -84,7 +85,7 @@ function barWidth(group) {
           <p>Синтетические участники для проверки расчётов и интерфейса.</p>
         </div>
       </div>
-      <form class="inline-form demo-form" @submit.prevent="emit('simulate', count)">
+      <form v-if="!readOnly" class="inline-form demo-form" @submit.prevent="emit('simulate', count)">
         <input v-model.number="count" aria-label="Количество демонстрационных участников" type="number" min="1" max="2000" step="1" required>
         <button class="button button-outline" :disabled="busy" type="submit">Сгенерировать</button>
       </form>
@@ -102,7 +103,7 @@ function barWidth(group) {
     <div v-else-if="!people" class="panel empty-state">
       <div class="empty-icon"><ChartColumnIncreasing :size="24" aria-hidden="true" /></div>
       <h3>Пока нет участников</h3>
-      <p v-if="data === 'demo'">Сгенерируйте выборку, чтобы увидеть расчёт.</p>
+      <p v-if="data === 'demo'">{{ readOnly ? 'Для этого теста пока не сформирована демо-выборка.' : 'Сгенерируйте выборку, чтобы увидеть расчёт.' }}</p>
       <p v-else>Показатели появятся, когда бот распределит пользователей по группам.</p>
     </div>
 
@@ -185,7 +186,7 @@ function barWidth(group) {
       </article>
     </template>
 
-    <details v-if="data === 'live' && operatorEvents.length && experiment.started_at" class="panel conversion-panel">
+    <details v-if="!readOnly && data === 'live' && operatorEvents.length && experiment.started_at" class="panel conversion-panel">
       <summary><TicketCheck :size="18" aria-hidden="true" /> {{ operatorEvents.length > 1 ? 'Записать результат продажи' : operatorEvent === 'conversion' ? 'Записать подтверждённую продажу' : 'Записать квалифицированный лид' }}</summary>
       <form class="conversion-form" @submit.prevent="emit('operator-event', operatorEvent, { subject: 'telegram:' + subject.trim(), key: orderKey.trim() })">
         <p>Событие засчитывается участнику выбранного эксперимента.</p>

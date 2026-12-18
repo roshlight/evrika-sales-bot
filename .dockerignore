@@ -10,6 +10,7 @@ __pycache__/
 .pytest_cache/
 *.session
 *.session-journal
+*.token
 tdata/
 *.zip
 web/node_modules/

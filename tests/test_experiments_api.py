@@ -41,9 +41,10 @@ class ExperimentApiTests(unittest.TestCase):
         self.path = Path(scratch.name) / "experiments.sqlite3"
         self.store = ExperimentStore(self.path, "stable-local-test-secret")
         self.client = TestClient(
-            create_app(self.store, token=""),
+            create_app(self.store, token="test-owner-token"),
             base_url="http://localhost",
             client=("127.0.0.1", 12345),
+            headers={"Authorization": "Bearer test-owner-token"},
         )
         self.enterContext(self.client)
 

@@ -10,6 +10,7 @@ data/*
 *.session-journal
 *.sqlite*
 *.db
+*.token
 *.log
 log.txt
 # Runtime and Telegram Desktop

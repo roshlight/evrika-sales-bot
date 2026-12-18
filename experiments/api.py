@@ -1,6 +1,5 @@
 """Operator API and local delivery of the built Vue dashboard."""
 
-import hmac
 import os
 import secrets
 from contextlib import asynccontextmanager
@@ -14,6 +13,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from experiments.access import Identity, PanelAccess
 from experiments.stats import METRICS
 from experiments.store import Conflict, ExperimentStore, NotFound
 
@@ -67,6 +67,11 @@ class Outcome(Payload):
     key: str = Field(min_length=1, max_length=200)
 
 
+class Invite(Payload):
+    name: str = Field(min_length=1, max_length=100)
+    role: Literal["admin", "viewer"]
+
+
 def _is_loopback(host: str | None) -> bool:
     if not host:
         return False
@@ -91,6 +96,7 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = store if store is not None else ExperimentStore(path, secret or secrets.token_hex(32))
+        app.state.panel_access = PanelAccess(app.state.store.path, access_token)
         yield
 
     app = FastAPI(
@@ -106,19 +112,30 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
     async def conflict(_request: Request, exc: Conflict):
         return JSONResponse({"detail": str(exc)}, status_code=409)
 
-    def authorize(request: Request) -> None:
-        if access_token:
-            supplied = request.headers.get("authorization", "")
-            if not hmac.compare_digest(supplied.encode(), f"Bearer {access_token}".encode()):
-                raise HTTPException(401, "Укажите токен доступа", headers={"WWW-Authenticate": "Bearer"})
-        elif not _is_loopback(request.url.hostname) or not _is_loopback(
-            request.client.host if request.client else None
-        ):
-            raise HTTPException(403, "Для удалённого доступа требуется токен")
+    @app.middleware("http")
+    async def disable_api_cache(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
-        if request.method in {"POST", "PUT"}:
-            if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
-                raise HTTPException(415, "Ожидается application/json")
+    def authorize(request: Request) -> Identity:
+        scheme, _, supplied = request.headers.get("authorization", "").partition(" ")
+        actor = request.app.state.panel_access.verify(supplied) if scheme.lower() == "bearer" and supplied else None
+        if actor is None:
+            raise HTTPException(401, "Укажите действующий токен доступа", headers={"WWW-Authenticate": "Bearer"})
+        if not access_token and (not _is_loopback(request.url.hostname) or not _is_loopback(
+            request.client.host if request.client else None
+        )):
+            raise HTTPException(403, "Удалённый доступ требует настройки владельца")
+
+        if request.method not in {"GET", "HEAD", "OPTIONS"}:
+            if actor.role != "admin":
+                raise HTTPException(403, "Для изменения данных нужен доступ администратора")
+            if request.method in {"POST", "PUT"}:
+                content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+                if content_type != "application/json":
+                    raise HTTPException(415, "Ожидается application/json")
             origin = request.headers.get("origin")
             if origin:
                 try:
@@ -129,17 +146,44 @@ def create_app(store: ExperimentStore | None = None, *, token: str | None = None
                     raise HTTPException(403, "Недопустимый источник запроса") from None
                 if source.scheme not in {"http", "https"} or not (same_host or local_source):
                     raise HTTPException(403, "Недопустимый источник запроса")
+        return actor
 
     router = APIRouter(prefix="/api", dependencies=[Depends(authorize)])
+    Actor = Annotated[Identity, Depends(authorize)]
+
+    def administrator(actor: Actor) -> Identity:
+        if actor.role != "admin":
+            raise HTTPException(403, "Для управления доступом нужны права администратора")
+        return actor
+
+    Admin = Annotated[Identity, Depends(administrator)]
 
     def repository(request: Request) -> ExperimentStore:
         return request.app.state.store
 
     Repo = Annotated[ExperimentStore, Depends(repository)]
 
-    @app.get("/api/health")
+    @router.get("/health")
     def health():
         return {"status": "ok"}
+
+    @router.get("/session")
+    def session(actor: Actor):
+        return {"role": actor.role, "name": actor.name}
+
+    @router.get("/access")
+    def list_access(request: Request, _admin: Admin):
+        return request.app.state.panel_access.list()
+
+    @router.post("/access", status_code=201)
+    def issue_access(invite: Invite, request: Request, _admin: Admin):
+        return request.app.state.panel_access.issue(invite.name, invite.role)
+
+    @router.delete("/access/{credential_id}")
+    def revoke_access(credential_id: str, request: Request, admin: Admin):
+        if admin.credential_id == credential_id:
+            raise HTTPException(409, "Нельзя отозвать свой текущий токен")
+        return request.app.state.panel_access.revoke(credential_id)
 
     @router.get("/metrics")
     def list_metrics():

@@ -1,9 +1,10 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
-  BarChart3, Bot, ChevronRight, CircleAlert, FlaskConical, LayoutGrid,
-  MessageCircle, Pause, Pencil, Play, Plus, Search, Square, Timer, X,
+  BarChart3, Bot, ChevronRight, CircleAlert, FlaskConical, KeyRound, LayoutGrid,
+  LogOut, MessageCircle, Pause, Pencil, Play, Plus, Search, ShieldCheck, Square, Timer, X,
 } from '@lucide/vue'
+import AccessPanel from './AccessPanel.vue'
 import ExperimentForm from './ExperimentForm.vue'
 import ExperimentResults from './ExperimentResults.vue'
 import { date, modeLabels, number, statusLabels } from './display.js'
@@ -11,7 +12,8 @@ import { date, modeLabels, number, statusLabels } from './display.js'
 const navigation = [
   { id: 'experiments', label: 'Эксперименты', icon: FlaskConical },
   { id: 'metrics', label: 'Метрики', icon: BarChart3 },
-  { id: 'telegram', label: 'Telegram', icon: MessageCircle },
+  { id: 'telegram', label: 'Telegram', icon: MessageCircle, admin: true },
+  { id: 'access', label: 'Доступ', icon: ShieldCheck, admin: true },
 ]
 const templates = [
   {
@@ -22,19 +24,30 @@ const templates = [
       { id: 'a', name: 'ИИ-ассистент', mode: 'ai', weight: 50, delay_seconds: 0 },
       { id: 'b', name: 'Менеджер', mode: 'human', weight: 50, delay_seconds: 0 },
     ],
-    metrics: ['reply_rate', 'conversion_rate', 'mean_response_seconds', 'p50_response_seconds'],
+    metrics: ['reply_rate', 'reply_within_1m', 'reply_within_5m', 'conversion_rate', 'p50_response_seconds', 'p90_response_seconds'],
     primary_metric: 'reply_rate',
   },
   {
     id: 'delay', name: 'Время до ответа', icon: Timer, color: 'green',
     description: 'Сравните ответ без дополнительной задержки и обработку через 30 секунд.',
-    hypothesis: 'Дополнительная задержка изменит долю участников, получивших ответ.',
+    hypothesis: 'Дополнительная задержка изменит долю участников, получивших ответ за минуту.',
     variants: [
       { id: 'a', name: 'Сразу', mode: 'ai', weight: 50, delay_seconds: 0 },
       { id: 'b', name: 'Через 30 секунд', mode: 'ai', weight: 50, delay_seconds: 30 },
     ],
-    metrics: ['reply_rate', 'conversion_rate', 'mean_response_seconds', 'p50_response_seconds'],
-    primary_metric: 'reply_rate',
+    metrics: ['reply_within_1m', 'reply_within_5m', 'reply_rate', 'conversion_rate', 'p50_response_seconds', 'p90_response_seconds'],
+    primary_metric: 'reply_within_1m',
+  },
+  {
+    id: 'manager', name: 'Скорость менеджера', icon: MessageCircle, color: 'violet',
+    description: 'Проверьте, как задержка уведомления влияет на время первого ответа менеджера.',
+    hypothesis: 'При мгновенном уведомлении больше участников получат ответ за пять минут.',
+    variants: [
+      { id: 'a', name: 'Уведомление сразу', mode: 'human', weight: 50, delay_seconds: 0 },
+      { id: 'b', name: 'Уведомление через 2 минуты', mode: 'human', weight: 50, delay_seconds: 120 },
+    ],
+    metrics: ['reply_within_5m', 'reply_rate', 'p50_response_seconds', 'p90_response_seconds', 'conversion_rate'],
+    primary_metric: 'reply_within_5m',
   },
 ]
 const filters = [
@@ -60,11 +73,19 @@ const confirming = ref(false)
 const results = ref(null)
 const resultsLoading = ref(false)
 const dataSource = ref('live')
-const unauthorized = ref(false)
+const session = ref(null)
 const accessToken = ref('')
 const enteredToken = ref('')
+const signingIn = ref(false)
+const loginError = ref('')
+const accessEntries = ref([])
+const accessLoading = ref(false)
+const issued = ref(null)
+let sessionVersion = 0
 let resultsRequest = 0
 
+const isAdmin = computed(() => session.value?.role === 'admin')
+const navigationItems = computed(() => navigation.filter((item) => !item.admin || isAdmin.value))
 const activePage = computed(() => navigation.find((item) => item.id === page.value))
 const selected = computed(() => experiments.value.find((test) => test.id === selectedId.value))
 const activeExperiment = computed(() => experiments.value.find((test) => test.status === 'running'))
@@ -78,21 +99,26 @@ const visibleExperiments = computed(() => {
 })
 
 async function request(path, { method = 'GET', body } = {}) {
+  const version = sessionVersion
   const headers = { Accept: 'application/json' }
   if (accessToken.value) headers.Authorization = `Bearer ${accessToken.value}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const response = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+  const payload = await response.json().catch(() => null)
+  if (version !== sessionVersion) throw new DOMException('Сеанс завершён', 'AbortError')
   if (!response.ok) {
     if (response.status === 401) {
-      unauthorized.value = true
-      throw new Error('Для доступа к панели нужен токен API.')
+      if (session.value) {
+        signOut('Сеанс завершён. Введите действующий код доступа.')
+        throw new DOMException('Сеанс завершён', 'AbortError')
+      }
+      throw new Error('Код недействителен или доступ был отозван.')
     }
-    const payload = await response.json().catch(() => null)
     const detail = payload?.detail
     const message = typeof detail === 'string' ? detail : detail?.map?.(({ msg }) => msg).join('. ')
     throw new Error(message || `Ошибка сервера (${response.status})`)
   }
-  return response.json()
+  return payload
 }
 
 function messageOf(cause) {
@@ -106,10 +132,8 @@ async function loadOverview() {
     const [availableMetrics, savedExperiments] = await Promise.all([request('/metrics'), request('/experiments')])
     metrics.value = availableMetrics
     experiments.value = savedExperiments
-    unauthorized.value = false
-    enteredToken.value = ''
   } catch (cause) {
-    error.value = messageOf(cause)
+    if (cause.name !== 'AbortError') error.value = messageOf(cause)
   } finally {
     loading.value = false
   }
@@ -117,7 +141,7 @@ async function loadOverview() {
 
 async function loadResults() {
   const sequence = ++resultsRequest
-  if (!selectedId.value) {
+  if (!session.value || !selectedId.value) {
     results.value = null
     resultsLoading.value = false
     return
@@ -127,7 +151,7 @@ async function loadResults() {
     const data = await request(`/experiments/${selectedId.value}/results?data=${dataSource.value}`)
     if (sequence === resultsRequest) results.value = data
   } catch (cause) {
-    if (sequence === resultsRequest) {
+    if (sequence === resultsRequest && cause.name !== 'AbortError') {
       results.value = null
       error.value = messageOf(cause)
     }
@@ -136,20 +160,24 @@ async function loadResults() {
   }
 }
 
-onMounted(loadOverview)
 watch([selectedId, dataSource], () => {
   results.value = null
   loadResults()
 })
 
 function navigate(next) {
+  if (navigation.find((item) => item.id === next)?.admin && !isAdmin.value) return
+  issued.value = null
   page.value = next
   selectedId.value = null
   statusMessage.value = ''
   confirming.value = false
+  error.value = ''
+  if (next === 'access') loadAccess()
 }
 
 function openTest(test, source = 'live') {
+  issued.value = null
   page.value = 'experiments'
   dataSource.value = source
   selectedId.value = test.id
@@ -160,7 +188,8 @@ function openTest(test, source = 'live') {
 function newTest(template = null) {
   if (template) {
     const { name, hypothesis, variants, metrics: ids, primary_metric } = template
-    form.value = { name, hypothesis, variants, metrics: ids, primary_metric }
+    const available = ids.filter((id) => metrics.value.some((metric) => metric.id === id))
+    form.value = { name, hypothesis, variants, metrics: available, primary_metric: available.includes(primary_metric) ? primary_metric : available[0] }
   } else {
     form.value = {
       name: '', hypothesis: '',
@@ -198,7 +227,7 @@ async function saveTest(payload) {
     openTest(test)
     statusMessage.value = editId ? 'Настройки сохранены.' : 'Черновик создан.'
   } catch (cause) {
-    formError.value = messageOf(cause)
+    if (cause.name !== 'AbortError') formError.value = messageOf(cause)
   } finally {
     busy.value = false
   }
@@ -211,7 +240,7 @@ async function mutateTest(operation) {
   try {
     await operation()
   } catch (cause) {
-    error.value = messageOf(cause)
+    if (cause.name !== 'AbortError') error.value = messageOf(cause)
   } finally {
     busy.value = false
   }
@@ -246,29 +275,121 @@ function saveOperatorEvent(event, payload) {
   })
 }
 
-function signIn() {
-  accessToken.value = enteredToken.value.trim()
-  loadOverview().then(() => {
-    if (!unauthorized.value && selectedId.value) loadResults()
+function signOut(message = '') {
+  sessionVersion += 1
+  accessToken.value = ''
+  enteredToken.value = ''
+  session.value = null
+  page.value = 'experiments'
+  selectedId.value = null
+  dataSource.value = 'live'
+  filter.value = 'all'
+  search.value = ''
+  confirming.value = false
+  experiments.value = []
+  metrics.value = []
+  accessEntries.value = []
+  issued.value = null
+  results.value = null
+  form.value = null
+  busy.value = false
+  loading.value = false
+  accessLoading.value = false
+  resultsLoading.value = false
+  error.value = ''
+  statusMessage.value = ''
+  loginError.value = message
+}
+
+async function signIn() {
+  const token = enteredToken.value.trim()
+  if (!token || signingIn.value) return
+  accessToken.value = token
+  signingIn.value = true
+  loginError.value = ''
+  try {
+    session.value = await request('/session')
+    enteredToken.value = ''
+    await loadOverview()
+  } catch (cause) {
+    accessToken.value = ''
+    if (cause.name !== 'AbortError') loginError.value = messageOf(cause)
+  } finally {
+    signingIn.value = false
+  }
+}
+
+async function loadAccess() {
+  accessLoading.value = true
+  try {
+    accessEntries.value = await request('/access')
+  } catch (cause) {
+    if (cause.name !== 'AbortError') error.value = messageOf(cause)
+  } finally {
+    accessLoading.value = false
+  }
+}
+
+function issueAccess(payload) {
+  return mutateTest(async () => {
+    const { token, ...entry } = await request('/access', { method: 'POST', body: payload })
+    accessEntries.value = [entry, ...accessEntries.value]
+    if (page.value === 'access') issued.value = { ...entry, token }
+    statusMessage.value = 'Доступ выдан.'
+  })
+}
+
+function revokeAccess(id) {
+  return mutateTest(async () => {
+    const entry = await request(`/access/${id}`, { method: 'DELETE' })
+    accessEntries.value = accessEntries.value.map((row) => row.id === id ? entry : row)
+    if (issued.value?.id === id) issued.value = null
+    statusMessage.value = 'Доступ отозван.'
   })
 }
 
 function retryRequest() {
   error.value = ''
   if (selected.value) return loadResults()
+  if (page.value === 'access') return loadAccess()
   return loadOverview()
 }
 </script>
 
 <template>
-  <div class="app-shell">
+  <main v-if="!session" class="login-shell">
+    <aside class="login-brand-panel">
+      <div class="brand login-brand">
+        <div class="brand-icon"><FlaskConical :size="26" aria-hidden="true" /></div>
+        <div><strong>Эврика</strong></div>
+      </div>
+      <div class="login-brand-message">
+        <h1>Панель<br> экспериментов</h1>
+        <p>A/B-тесты сценариев продаж в Telegram.</p>
+      </div>
+    </aside>
+    <div class="login-content">
+      <form class="panel login-form" @submit.prevent="signIn">
+        <div class="template-icon accent-blue"><KeyRound :size="24" aria-hidden="true" /></div>
+        <h2>Вход в панель</h2>
+        <p>Введите персональный код доступа.</p>
+        <label class="field-label" for="api-token">Код доступа</label>
+        <input id="api-token" v-model="enteredToken" type="password" required autofocus autocomplete="off" spellcheck="false">
+        <p v-if="loginError" class="inline-error" role="alert">{{ loginError }}</p>
+        <button type="submit" class="button button-primary" :disabled="signingIn || !enteredToken.trim()">
+          {{ signingIn ? 'Проверяем код…' : 'Войти' }}
+        </button>
+      </form>
+    </div>
+  </main>
+  <div v-else class="app-shell">
     <aside class="sidebar" aria-label="Основная навигация">
       <button type="button" class="brand" aria-label="Эврика, эксперименты" @click="navigate('experiments')">
         <div class="brand-icon"><FlaskConical :size="23" aria-hidden="true" /></div>
         <div><strong>Эврика</strong><small>Панель экспериментов</small></div>
       </button>
       <nav class="side-nav">
-        <button v-for="item in navigation" :key="item.id" class="nav-button" type="button" :aria-label="item.label" :aria-current="page === item.id ? 'page' : undefined" @click="navigate(item.id)">
+        <button v-for="item in navigationItems" :key="item.id" class="nav-button" type="button" :aria-label="item.label" :aria-current="page === item.id ? 'page' : undefined" @click="navigate(item.id)">
           <component :is="item.icon" :size="19" aria-hidden="true" />
           <span>{{ item.label }}</span>
         </button>
@@ -287,19 +408,13 @@ function retryRequest() {
             <span aria-current="page">{{ selected.name }}</span>
           </template>
         </nav>
+        <div class="session-controls">
+          <div class="session-name"><strong>{{ session.name }}</strong><small>{{ isAdmin ? 'Администратор' : 'Наблюдатель' }}</small></div>
+          <button type="button" class="icon-button bordered" aria-label="Выйти" title="Выйти" @click="signOut()"><LogOut :size="17" aria-hidden="true" /></button>
+        </div>
       </header>
 
       <div class="main-content">
-        <form v-if="unauthorized" class="panel auth-panel" @submit.prevent="signIn">
-          <h1>Доступ к панели</h1>
-          <p>Введите токен, настроенный для Python API.</p>
-          <label class="field-label" for="api-token">Токен API</label>
-          <input id="api-token" v-model="enteredToken" type="password" required autofocus autocomplete="off">
-          <button type="submit" class="button button-primary" :disabled="loading">Открыть панель</button>
-          <p v-if="error" class="inline-error" role="alert">{{ error }}</p>
-        </form>
-
-        <template v-else>
           <div v-if="error" class="banner banner-error" role="alert">
             <CircleAlert :size="18" aria-hidden="true" />
             <span>{{ error }}</span>
@@ -317,12 +432,12 @@ function retryRequest() {
                 <h1>Эксперименты</h1>
                 <p>Сравнивайте сценарии продаж на группах пользователей Telegram.</p>
               </div>
-              <button type="button" class="button button-primary new-button" :disabled="!metrics.length" @click="newTest()">
+              <button v-if="isAdmin" type="button" class="button button-primary new-button" :disabled="!metrics.length" @click="newTest()">
                 <Plus :size="20" aria-hidden="true" /> Новый эксперимент
               </button>
             </header>
 
-            <section class="templates-section" aria-labelledby="template-heading">
+            <section v-if="isAdmin" class="templates-section" aria-labelledby="template-heading">
               <div class="section-header"><h2 id="template-heading">Начните с шаблона</h2></div>
               <div class="templates-grid">
                 <button v-for="template in templates" :key="template.id" class="panel template-card" type="button" :disabled="!metrics.length" @click="newTest(template)">
@@ -369,7 +484,7 @@ function retryRequest() {
                 <div v-else class="empty-state" aria-live="polite">
                   <div class="empty-icon"><FlaskConical :size="26" aria-hidden="true" /></div>
                   <h3>{{ loading ? 'Загружаем эксперименты' : error ? 'Список недоступен' : experiments.length ? 'Ничего не найдено' : 'Пока нет экспериментов' }}</h3>
-                  <p v-if="!loading && !error">{{ experiments.length ? 'Измените фильтр или поисковый запрос.' : 'Выберите шаблон или настройте свой тест.' }}</p>
+                  <p v-if="!loading && !error && (experiments.length || isAdmin)">{{ experiments.length ? 'Измените фильтр или поисковый запрос.' : 'Выберите шаблон или настройте свой тест.' }}</p>
                 </div>
               </div>
             </section>
@@ -385,7 +500,7 @@ function retryRequest() {
                 </div>
                 <p v-if="selected.hypothesis">{{ selected.hypothesis }}</p>
               </div>
-              <div class="button-row detail-actions">
+              <div v-if="isAdmin" class="button-row detail-actions">
                 <button v-if="selected.status === 'draft'" type="button" class="button button-outline" :disabled="busy" @click="editTest"><Pencil :size="16" /> Настроить</button>
                 <button v-if="selected.status === 'running'" type="button" class="button button-outline" :disabled="busy" @click="setStatus('paused')"><Pause :size="16" /> Пауза</button>
                 <button v-if="['running', 'paused'].includes(selected.status)" type="button" class="button button-outline" :disabled="busy || confirming" @click="confirming = true"><Square :size="15" /> Завершить</button>
@@ -394,7 +509,7 @@ function retryRequest() {
                 </button>
               </div>
             </header>
-            <div v-if="confirming" class="banner banner-confirm">
+            <div v-if="isAdmin && confirming" class="banner banner-confirm">
               <span>Завершить набор участников и закрыть эксперимент?</span>
               <button type="button" class="small-button" @click="confirming = false">Отмена</button>
               <button type="button" class="small-button" @click="setStatus('completed')">Завершить</button>
@@ -418,6 +533,7 @@ function retryRequest() {
               :data="dataSource"
               :loading="resultsLoading"
               :busy="busy"
+              :read-only="!isAdmin"
               @data="dataSource = $event"
               @refresh="loadResults"
               @simulate="simulate"
@@ -442,7 +558,7 @@ function retryRequest() {
             </div>
           </template>
 
-          <template v-else-if="page === 'telegram'">
+          <template v-else-if="page === 'telegram' && isAdmin">
             <header class="page-header">
               <div><h1>Telegram</h1><p>Как бот набирает участников и собирает события.</p></div>
             </header>
@@ -458,9 +574,18 @@ function retryRequest() {
               </dl>
             </div>
           </template>
-        </template>
+          <AccessPanel
+            v-else-if="page === 'access' && isAdmin"
+            :entries="accessEntries"
+            :issued="issued"
+            :busy="busy"
+            :loading="accessLoading"
+            @issue="issueAccess"
+            @revoke="revokeAccess"
+            @dismiss="issued = null"
+          />
       </div>
     </main>
-    <ExperimentForm v-if="form" :initial="form" :metrics="metrics" :error="formError" :busy="busy" @close="form = null" @save="saveTest" />
+    <ExperimentForm v-if="isAdmin && form" :initial="form" :metrics="metrics" :error="formError" :busy="busy" @close="form = null" @save="saveTest" />
   </div>
 </template>
