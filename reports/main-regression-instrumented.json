@@ -1,0 +1,751 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "user": "Добрый вечер",
+   "assistant": "Добрый вечер! Я ИИ-консультант EdPalm. Чем могу помочь?",
+   "state_before": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "state_after": {
+    "stage": "entry",
+    "request_kind": "information",
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 729,
+      "history": 12,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 3824,
+     "completion_tokens": 42,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 3.34
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 729,
+      "history": 12,
+      "tool_results": 142,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 3876,
+     "completion_tokens": 27,
+     "tool_calls": [],
+     "elapsed_seconds": 2.25
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 0,
+    "vector": 0,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 2,
+   "user": "Хотели к вам устроить мальчика",
+   "assistant": "Добрый вечер! Подскажите, пожалуйста, в какой класс и на какой учебный год планируете его устроить?",
+   "state_before": {
+    "stage": "entry",
+    "request_kind": "information",
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "state_after": {
+    "stage": "qualification",
+    "request_kind": "sales",
+    "readiness": "exploring",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [],
+    "next_step": "Уточнить класс и учебный год для подбора маршрута поступления"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 17983,
+      "history": 97,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9373,
+     "completion_tokens": 158,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.16
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 17983,
+      "history": 97,
+      "tool_results": 492,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10012,
+     "completion_tokens": 40,
+     "tool_calls": [],
+     "elapsed_seconds": 4.27
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 3,
+   "user": "В восьмой, вот прямо сейчас, но мы немного сомневаемся по вашей школе",
+   "assistant": "Понимаю: вы рассматриваете поступление в 8-й класс, но хотите сначала убедиться, что школа вам подходит. В EdPalm обучение включает работу на платформе; в формате «Классный» также предусмотрены наставник и общие встречи. Это не означает, что все уроки проходят с живым учителем — значительную часть материала ребёнок изучает самостоятельно.\n\nЧто именно вызывает сомнение: качество обучения, аттестация и документы, формат занятий или что-то другое?",
+   "state_before": {
+    "stage": "qualification",
+    "request_kind": "sales",
+    "readiness": "exploring",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [],
+    "next_step": "Уточнить класс и учебный год для подбора маршрута поступления"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются по поводу школы EdPalm; причина пока не уточнена",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить конкретное сомнение, чтобы ответить по существу; определить, что именно нужно проверить для поступления в 8 класс сейчас"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20104,
+      "history": 265,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10694,
+     "completion_tokens": 183,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.33
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20104,
+      "history": 265,
+      "tool_results": 580,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10742,
+     "completion_tokens": 197,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.01
+    },
+    {
+     "call": 3,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20104,
+      "history": 265,
+      "tool_results": 1209,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11648,
+     "completion_tokens": 81,
+     "tool_calls": [
+      "search_school_knowledge"
+     ],
+     "elapsed_seconds": 2.74
+    },
+    {
+     "call": 4,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20104,
+      "history": 265,
+      "tool_results": 19402,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 17014,
+     "completion_tokens": 146,
+     "tool_calls": [],
+     "elapsed_seconds": 4.11
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 2,
+    "vector": 2,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 4,
+   "user": "Качество обучения и документы, вообще не представляем, как само обучение выглядит, мне кажется наш ребёнок будет плохо учиться самостоятельно",
+   "assistant": "В «Классном» обучение устроено не как ежедневные видеозвонки по каждому предмету: ребёнок изучает темы на платформе — смотрит или читает объяснения, выполняет задания и может повторить материал. Если возникают вопросы, есть ИИ-помощник Эврика; наставник помогает с организацией и даёт обратную связь, также предусмотрены общие встречи и активности.\n\nВаше опасение насчёт самостоятельности вполне стоит проверить до оформления. Поддержка есть, но она не означает, что взрослому совсем не придётся помогать или что за ребёнком постоянно будет сидеть учитель. Можно начать с бесплатного гостевого доступа и вместе пройти один урок: увидите, понятны ли объяснения и справляется ли сын с заданиями.\n\nВажно разделять обучение и документы: задания на платформе помогают осваивать темы, а официальные результаты связаны с аттестацией и оформлением в школе. По одному описанию нельзя подтвердить, что ребёнка прямо сейчас зачислят в 8-й класс: это зависит от его образовательных документов и конкретного маршрута. Не присылайте сюда личные документы — для начала достаточно написать, за какой класс у него есть подтверждённые результаты.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются по поводу школы EdPalm; причина пока не уточнена",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить конкретное сомнение, чтобы ответить по существу; определить, что именно нужно проверить для поступления в 8 класс сейчас"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить формат обучения, роль сопровождения и различие учебных заданий с аттестацией; уточнить место проживания и последний подтверждённый класс для проверки маршрута оформления"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21747,
+      "history": 854,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11482,
+     "completion_tokens": 308,
+     "tool_calls": [
+      "search_school_knowledge",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 6.44
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21747,
+      "history": 854,
+      "tool_results": 19459,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 18375,
+     "completion_tokens": 329,
+     "tool_calls": [],
+     "elapsed_seconds": 6.69
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 2,
+    "vector": 2,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 5,
+   "user": "А какие цены вообще, какие тарифы, вот у вас несколько видно тарифов",
+   "assistant": "Для 8-го класса имеет смысл сравнить два варианта по тому, сколько сопровождения нужно сыну:\n\n- **«Базовый»** — больше самостоятельной организации: подойдёт, если вы готовы помогать ему с режимом или уже организуете учёбу иначе.\n- **«Классный»** — стоит рассмотреть, если нужна дополнительная помощь с учебным ритмом, наставник и групповые встречи. При этом ребёнок всё равно занимается самостоятельно, это не ежедневные индивидуальные уроки.\n\nТочную актуальную цену сейчас подтвердить не могу: в проверенных предложениях нет подходящего совпадения, а стоимость зависит от рынка и условий оформления. Если вы живёте в Москве и у семьи есть московская регистрация, для 1–8 классов может быть применим отдельный тариф «Заочный» — его условия и цену нужно проверять отдельно. Вы сейчас в России?",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить формат обучения, роль сопровождения и различие учебных заданий с аттестацией; уточнить место проживания и последний подтверждённый класс для проверки маршрута оформления"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения в качестве обучения, документах и самостоятельности ребёнка",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить различия подходящих тарифов и уточнить рынок проживания для проверки точной цены"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21037,
+      "history": 2050,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10808,
+     "completion_tokens": 209,
+     "tool_calls": [
+      "search_commercial_offers",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.17
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21037,
+      "history": 2050,
+      "tool_results": 509,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 12110,
+     "completion_tokens": 267,
+     "tool_calls": [],
+     "elapsed_seconds": 5.2
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 6,
+   "user": "Дорого, можем ли мы дешевле?",
+   "assistant": "Можно попробовать подобрать вариант дешевле, но сначала важно сравнить одинаковые условия. Если сыну не требуется дополнительное сопровождение и вы готовы помогать ему с режимом, можно рассмотреть более самостоятельный тариф вместо варианта с наставником и групповыми встречами. При этом такой вариант не решит вашу тревогу насчёт самостоятельной учёбы — её лучше проверить на гостевом доступе.\n\nСейчас у меня нет подтверждённой цены для 8-го класса на этот учебный год, поэтому не хочу называть сумму наугад. Вы сейчас в России? Рынок проживания влияет на то, какие тарифы и цены можно проверить.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения в качестве обучения, документах и самостоятельности ребёнка",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить различия подходящих тарифов и уточнить рынок проживания для проверки точной цены"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Цена кажется высокой; хочет вариант дешевле",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и самостоятельности ребёнка",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно кажется дорогим — итоговая сумма или состав тарифа; проверить рынок и доступные варианты после уточнения страны"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20193,
+      "history": 2803,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10601,
+     "completion_tokens": 172,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.02
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20193,
+      "history": 2803,
+      "tool_results": 606,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 12157,
+     "completion_tokens": 47,
+     "tool_calls": [
+      "search_commercial_offers"
+     ],
+     "elapsed_seconds": 2.33
+    },
+    {
+     "call": 3,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20193,
+      "history": 2803,
+      "tool_results": 651,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11793,
+     "completion_tokens": 179,
+     "tool_calls": [],
+     "elapsed_seconds": 4.08
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 7,
+   "user": "А вдруг он вообще не будет заниматься?",
+   "assistant": "Это реальный риск: онлайн-формат сам по себе не гарантирует, что ребёнок будет заниматься. В «Классном» наставник помогает поддерживать учебный ритм и разбирается, если ученик выпадает из занятий, но это не означает постоянный контроль или автоматические напоминания после каждого пропуска.\n\nЧтобы не выбирать тариф вслепую, можно вместе с сыном попробовать один урок в гостевом доступе. Посмотрите, сможет ли он начать и выполнить задание без постоянных подсказок. Если без взрослого ему пока трудно, стоит заранее подумать, кто будет помогать ему придерживаться расписания.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Цена кажется высокой; хочет вариант дешевле",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и самостоятельности ребёнка",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно кажется дорогим — итоговая сумма или состав тарифа; проверить рынок и доступные варианты после уточнения страны"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения, что ребёнок будет заниматься самостоятельно и поддерживать учебный ритм",
+      "status": "open"
+     }
+    ],
+    "next_step": "Предложить проверить формат на гостевом доступе: вместе пройти один урок и оценить самостоятельность ребёнка; уточнить, какая поддержка нужна"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21244,
+      "history": 3309,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 12104,
+     "completion_tokens": 151,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.22
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 21244,
+      "history": 3309,
+      "tool_results": 496,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11408,
+     "completion_tokens": 177,
+     "tool_calls": [],
+     "elapsed_seconds": 4.39
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 8,
+   "user": "Нужно подумать, обсужу с женой",
+   "assistant": "Конечно, обсудите спокойно. Для семейного обсуждения можно переслать коротко:\n\n«Рассматриваем онлайн-обучение в EdPalm для 8-го класса. В “Классном” есть наставник, который помогает организовать учёбу, и общие встречи, но значительная часть занятий остаётся самостоятельной. Это не гарантирует, что ребёнок будет заниматься без поддержки взрослых. До решения можно вместе пройти один урок в бесплатном гостевом доступе и оценить, подходит ли формат. Точные тариф и стоимость для нашего случая ещё нужно проверить; также стоит уточнить образовательный маршрут и оформление документов».\n\nКогда будете готовы, можно вернуться к главному сомнению — насколько сыну нужна помощь с режимом.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения, что ребёнок будет заниматься самостоятельно и поддерживать учебный ритм",
+      "status": "open"
+     }
+    ],
+    "next_step": "Предложить проверить формат на гостевом доступе: вместе пройти один урок и оценить самостоятельность ребёнка; уточнить, какая поддержка нужна"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения, что ребёнок будет заниматься самостоятельно и поддерживать учебный ритм",
+      "status": "open"
+     }
+    ],
+    "next_step": "Предложить проверить формат на гостевом доступе: вместе пройти один урок и оценить самостоятельность ребёнка; уточнить, какая поддержка нужна"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 19650,
+      "history": 3397,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11713,
+     "completion_tokens": 196,
+     "tool_calls": [],
+     "elapsed_seconds": 4.88
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 9,
+   "user": "Давайте оформлять, что делать?",
+   "assistant": "Передала ваш запрос менеджеру @roshlight, чтобы помочь с дальнейшими шагами и оформлением.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения, что ребёнок будет заниматься самостоятельно и поддерживать учебный ритм",
+      "status": "open"
+     }
+    ],
+    "next_step": "Предложить проверить формат на гостевом доступе: вместе пройти один урок и оценить самостоятельность ребёнка; уточнить, какая поддержка нужна"
+   },
+   "state_after": {
+    "stage": "handoff",
+    "request_kind": "sales",
+    "readiness": "ready_to_buy",
+    "lead_temperature": "hot",
+    "country": null,
+    "open_questions": [
+     "В какой класс планируете поступление и на какой учебный год?"
+    ],
+    "objections": [
+     {
+      "text": "Сомнения, что ребёнок будет заниматься самостоятельно и поддерживать учебный ритм",
+      "status": "open"
+     }
+    ],
+    "next_step": "Передать консультанту для проверки тарифа, цены и условий оформления для 8-го класса"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20477,
+      "history": 2841,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10944,
+     "completion_tokens": 148,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.17
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20477,
+      "history": 2841,
+      "tool_results": 460,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11915,
+     "completion_tokens": 241,
+     "tool_calls": [
+      "request_human_handoff"
+     ],
+     "elapsed_seconds": 5.2
+    },
+    {
+     "call": 3,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 20477,
+      "history": 2841,
+      "tool_results": 583,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 11964,
+     "completion_tokens": 95,
+     "tool_calls": [],
+     "elapsed_seconds": 3.28
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  }
+ ],
+ "handoff_events": [
+  {
+   "manager_chat": 555000111,
+   "card": "Клиент Telegram ID: 700000001\nКонтакт: tg://user?id=700000001\nДоступность контакта не гарантирована.\nПричина: Клиент прямо попросил начать оформление.\nКраткое описание:\nСитуация: семья готова оформляться, этап handoff. Потребность: обучение для сына, ориентир — 8-й класс; переживали, что он не будет заниматься самостоятельно. Обсуждали более самостоятельный вариант и тариф с наставником/групповыми встречами; конкретный тариф не выбран. Рынок/страна неизвестны, учебный год указан как текущий, точная дата/год требуют уточнения. Цены и применимые условия не подтверждены; нужно проверить варианты и стоимость для 8-го класса, состав поддержки, оформление и документы. Следующий шаг: связаться с семьёй и уточнить рынок, выбранный уровень сопровождения и условия до оплаты.\nТемпература: hot\nБалл: 6\nСрочность: не указана\nЗаметка: Семья рассматривает обучение для мальчика; страна, класс и год пока неизвестны.\nПолнота: 1/4 (класс, страна, потребность, готовность к передаче)"
+  }
+ ],
+ "totals": {
+  "llm_calls": 21,
+  "input_tokens": 234557,
+  "output_tokens": 3393,
+  "rag": {
+   "search_calls": 10,
+   "vector": 10,
+   "fts": 0,
+   "fts_fallback": 0,
+   "errors": 0
+  }
+ }
+}

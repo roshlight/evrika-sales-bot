@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-11-29T16:06:51.238073+00:00",
+  "status": "passed",
+  "total_vectors": 648,
+  "invalid_vectors": 0,
+  "indexes": [
+    {
+      "model": "text-embedding-3-large",
+      "variant": "A",
+      "dimension": 3072,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-large"
+      ]
+    },
+    {
+      "model": "text-embedding-3-large",
+      "variant": "B",
+      "dimension": 3072,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-large"
+      ]
+    },
+    {
+      "model": "text-embedding-3-large",
+      "variant": "C",
+      "dimension": 3072,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-large"
+      ]
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "A",
+      "dimension": 1536,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-small"
+      ]
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "B",
+      "dimension": 1536,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-small"
+      ]
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "C",
+      "dimension": 1536,
+      "rows": 108,
+      "min_norm": 0.9999999403953552,
+      "max_norm": 1.0,
+      "all_finite_nonzero_unit": true,
+      "provider_cache_crosscheck": "not_available_in_distribution",
+      "manifest_rows_hash_matches": true,
+      "provider_model": [
+        "text-embedding-3-small"
+      ]
+    }
+  ],
+  "provider_cache_crosscheck": "not_available_in_distribution",
+  "method": "index manifest and row checksum, source metadata/text hash, finite/nonzero/unit-norm checks; provider cache is optional and not reconstructed"
+}

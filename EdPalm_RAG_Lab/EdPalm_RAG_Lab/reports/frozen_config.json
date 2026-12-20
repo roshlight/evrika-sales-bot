@@ -1,0 +1,611 @@
+{
+  "version": 2,
+  "frozen_at": "2026-11-29T14:37:39.100844+00:00",
+  "hashes": {
+    "evaluations": "efbe5bf3f716498dbf275d7c7e27ba4e9c2c1e6c44dd9a00bcf2e4c8882af9ef",
+    "corpus": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "fts": "faa311e8f0ea343a77f461b30b976f4b621c3674b49bb182fcb2a1c24a5c1737",
+    "indexes": {
+      "text-embedding-3-large__A": "6507b950e49eaf8c8b1dd4832b5c5780a421de363d12bbca5a065fcb5242959d",
+      "text-embedding-3-large__B": "d4dd2302a7e6853c8ec52c0af2ae5780e1bc34e8ce12134700710c5201eb40e7",
+      "text-embedding-3-large__C": "2f5d68977cfbff4391fd530a78455e456a7b30e050965eb689ece6d58351de11",
+      "text-embedding-3-small__A": "2bfd85f38a8956719e0d1605fae061347ba9445ead0b80201da17d477b03cc56",
+      "text-embedding-3-small__B": "5c5561c3a637c22f0b248f49432fa7bd887a982f525a140bfd46be4e08ba772c",
+      "text-embedding-3-small__C": "244cb45a09356a3501c7f3916f8c29321efd6e66985ae7a652d479c285f01e27"
+    },
+    "code": {
+      "raglab/search.py": "2d67bd56e33fdee14630b404b994a63609a90c575fa57b1caee716313288f6c5",
+      "raglab/metrics.py": "897d4f0e77b4fd15044c5f217c3f0d324b840bf074b6b7de3b18e5dbc3167612",
+      "raglab/core.py": "d83f8f149e1c2b3bcf7cf352a807d43aa3fe3d18ef89e07d767553694f97cf1c",
+      "scripts/benchmark_retrieval.py": "906393b44c76b68aff26d994eb7537fb31fbeec79ee7108a420fb2c8c4364df1"
+    },
+    "splits": {
+      "tune": "d7455658558bdd34ac3dbae587d1a60ef1bbc3a166f0db209e5893b535f5408e",
+      "heldout": "f0ffe800e14ac51c1b17a3b34504ba850835f2bed517ba215d47b95b0c5c3369"
+    },
+    "groups": "a7b92972fd827f654053ba20d27d84c418e6d4517765b48d7b691820033d7eaf"
+  },
+  "metric_definitions": {
+    "document_recall": "Unique relevant retrieved IDs / all relevant IDs; recall is an alias.",
+    "binary_ndcg": "Binary document DCG / ideal DCG for min(K, relevant ID count); ndcg is an alias.",
+    "document_relevance": "Union of expected_ids, alternative_ids and required_groups; supporting alternatives need not establish answer sufficiency.",
+    "group_recall": "Fraction of required_groups covered; multipart_coverage is an alias. Explicit empty groups stay empty.",
+    "group_novelty_ndcg": "Gain 1 only when a rank covers a previously uncovered required group; ideal has min(K, group count) unit gains. Overlapping groups can make this upper-bound ideal unattainable.",
+    "complete_coverage": "All nonempty required_groups covered.",
+    "no_answer_population": "Exclude sufficiency event_only/policy_only from tuning, all confusion counts and all denominators."
+  },
+  "abstention_exclusions": [
+    "event_only",
+    "policy_only"
+  ],
+  "configurations": [
+    {
+      "model": null,
+      "method": "fts",
+      "variant": "A"
+    },
+    {
+      "model": null,
+      "method": "fts",
+      "variant": "B"
+    },
+    {
+      "model": null,
+      "method": "fts",
+      "variant": "C"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "vector",
+      "variant": "A"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "vector",
+      "variant": "B"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "vector",
+      "variant": "C"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "hybrid",
+      "variant": "A"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "hybrid",
+      "variant": "B"
+    },
+    {
+      "model": "text-embedding-3-large",
+      "method": "hybrid",
+      "variant": "C"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "vector",
+      "variant": "A"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "vector",
+      "variant": "B"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "vector",
+      "variant": "C"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "hybrid",
+      "variant": "A"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "hybrid",
+      "variant": "B"
+    },
+    {
+      "model": "text-embedding-3-small",
+      "method": "hybrid",
+      "variant": "C"
+    }
+  ],
+  "ks": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "thresholds": {
+    "fts__lexical__A": {
+      "1": {
+        "threshold": 7.052173854601961,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7729323308270677,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 7.052173854601961,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7729323308270677,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 7.052173854601961,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7729323308270677,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 7.052173854601961,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7729323308270677,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "fts__lexical__B": {
+      "1": {
+        "threshold": 6.749177264851996,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7695488721804511,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 6.749177264851996,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7695488721804511,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 6.749177264851996,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7695488721804511,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 6.749177264851996,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7695488721804511,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "fts__lexical__C": {
+      "1": {
+        "threshold": 8.679055597295882,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7665413533834586,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 8.679055597295882,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7665413533834586,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 8.679055597295882,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7665413533834586,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 8.679055597295882,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7665413533834586,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-large__A": {
+      "1": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8789473684210527,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8789473684210527,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8789473684210527,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8789473684210527,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-large__B": {
+      "1": {
+        "threshold": 0.5586405694484711,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5586405694484711,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5586405694484711,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5586405694484711,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-large__C": {
+      "1": {
+        "threshold": 0.5390883088111877,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8473684210526315,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5390883088111877,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8473684210526315,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5390883088111877,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8473684210526315,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5390883088111877,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8473684210526315,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-large__A": {
+      "1": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7947368421052632,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7947368421052632,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7947368421052632,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5252316296100616,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7947368421052632,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-large__B": {
+      "1": {
+        "threshold": 0.44870151579380035,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.849624060150376,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.44870151579380035,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.849624060150376,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.44870151579380035,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.849624060150376,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.44870151579380035,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.849624060150376,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-large__C": {
+      "1": {
+        "threshold": 0.5388257503509521,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7894736842105263,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5388257503509521,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7894736842105263,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5388257503509521,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7894736842105263,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5388257503509521,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7894736842105263,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-small__A": {
+      "1": {
+        "threshold": 0.4725863188505173,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7319548872180451,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.4725863188505173,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7319548872180451,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.4725863188505173,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7319548872180451,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.4725863188505173,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7319548872180451,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-small__B": {
+      "1": {
+        "threshold": 0.5058248341083527,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8157894736842105,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.5058248341083527,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8157894736842105,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.5058248341083527,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8157894736842105,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.5058248341083527,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.8157894736842105,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "vector__text-embedding-3-small__C": {
+      "1": {
+        "threshold": 0.43722979724407196,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6815789473684211,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.43722979724407196,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6815789473684211,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.43722979724407196,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6815789473684211,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.43722979724407196,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6815789473684211,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-small__A": {
+      "1": {
+        "threshold": 0.4464029371738434,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7266917293233083,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.4464029371738434,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7266917293233083,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.4464029371738434,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7266917293233083,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.4464029371738434,
+        "use_missing_fact_markers": false,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7266917293233083,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-small__B": {
+      "1": {
+        "threshold": 0.3341471254825592,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7699248120300752,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.3341471254825592,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7699248120300752,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.3341471254825592,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7699248120300752,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.3341471254825592,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.7699248120300752,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    },
+    "hybrid__text-embedding-3-small__C": {
+      "1": {
+        "threshold": 0.43501776456832886,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6962406015037594,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "3": {
+        "threshold": 0.43501776456832886,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6962406015037594,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "5": {
+        "threshold": 0.43501776456832886,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6962406015037594,
+        "rule_version": "fixed-missing-facts-v1"
+      },
+      "8": {
+        "threshold": 0.43501776456832886,
+        "use_missing_fact_markers": true,
+        "objective": "tune_no_answer_balanced_accuracy",
+        "tune_balanced_accuracy": 0.6962406015037594,
+        "rule_version": "fixed-missing-facts-v1"
+      }
+    }
+  },
+  "selected": {
+    "config_id": "vector__text-embedding-3-large__C",
+    "k": 8,
+    "objective": [
+      "complete_coverage",
+      "group_novelty_ndcg",
+      "no_answer_balanced_accuracy",
+      "precision",
+      "smaller_k"
+    ],
+    "objective_values": [
+      0.9894736842105263,
+      0.9281336460820794,
+      0.8473684210526315,
+      0.15526315789473685,
+      -8
+    ],
+    "selected_on": "tune"
+  },
+  "missing_fact_patterns": [
+    "\\b(?:точн\\w*|конкретн\\w*)\\s+(?:цен\\w*|стоимост\\w*|сумм\\w*|дат\\w*|врем\\w*|расписан\\w*)",
+    "\\b(?:гарантиру\\w*|гарантирован\\w*)\\b",
+    "\\b(?:фамили\\w*|имя)\\s+(?:учител\\w*|наставник\\w*|преподавател\\w*)",
+    "\\b(?:api|модел\\w*)\\s+(?:эврик\\w*|нейросет\\w*)"
+  ],
+  "rrf_constant": 60,
+  "tokenizer": "unicode-words-yo-v1",
+  "selection_split": "tune",
+  "limitations": [
+    "Synthetic provisional labels require human review.",
+    "Cosine/BM25 and fixed lexical markers do not establish answer sufficiency.",
+    "Unknown metadata remains eligible; applicability metrics only test explicit restrictions.",
+    "Single K=8 search is sliced for K=1/3/5/8; latency is measured once per query/configuration."
+  ],
+  "config_hash": "b7144652715d43c5ebfd58a4e684cbb2ffb805d80a3f0edaa2dad35f81910d93"
+}

@@ -1,0 +1,96 @@
+{
+  "counts": {
+    "by_split": {
+      "heldout": {
+        "answerable": 41,
+        "sufficiency": {
+          "event_only": 7,
+          "full": 41,
+          "limitation_only": 10,
+          "no_evidence": 2,
+          "partial": 3
+        }
+      },
+      "tune": {
+        "answerable": 95,
+        "sufficiency": {
+          "event_only": 6,
+          "full": 95,
+          "limitation_only": 10,
+          "no_evidence": 2,
+          "partial": 2,
+          "policy_only": 2
+        }
+      }
+    },
+    "categories": {
+      "context": 24,
+      "control": 41,
+      "event_only": 13,
+      "misspelling": 10,
+      "multipart": 7,
+      "out_of_domain": 3,
+      "plain": 48,
+      "policy_only": 2,
+      "slang": 7,
+      "unconfirmed_fact": 25
+    },
+    "explicit_only_excluded_ids": [
+      "OP010"
+    ],
+    "group_leakage": false,
+    "groups": 107,
+    "label_status": "provisional_human_review",
+    "relevance_coverage": 108,
+    "semantic_chunks": 108,
+    "splits": {
+      "heldout": 63,
+      "tune": 117
+    },
+    "substantive_evidence_coverage": 96,
+    "sufficiency": {
+      "event_only": 13,
+      "full": 136,
+      "limitation_only": 20,
+      "no_evidence": 4,
+      "partial": 5,
+      "policy_only": 2
+    },
+    "supporting_only_coverage_ids": [
+      "LF018",
+      "OP002",
+      "OP003",
+      "OP009",
+      "OP011",
+      "PR027",
+      "PR030",
+      "PR032",
+      "SA023",
+      "SA029",
+      "SA034",
+      "SA036"
+    ],
+    "total_queries": 180
+  },
+  "freeze_policy": "Freeze before benchmarking; any label/input change requires a new evaluation version and invalidates comparisons.",
+  "input_sha256": {
+    "edpalm_rag_v1/edpalm_rag_v1/evaluation_cases.jsonl": "718082c5180ed3cd4bbefc3f6b5eff661512f22d53823cf085c2001b98bd5849",
+    "edpalm_rag_v1/edpalm_rag_v1/evaluation_criteria.md": "75b81fa0fb8aa5844425fc9e55f3fc79b5954314d59769fba0ba037a47fbfe69",
+    "edpalm_rag_v1/edpalm_rag_v1/rag_chunks.jsonl": "4314cd641045a8ca20e8e2dc4d53a66c9af25f01a8c3dbc8566730e6aeffcd2b",
+    "evals/authored.tsv": "c2d7b165aeeebe1bf950e0aba84902e7bb923ad03dca329b8b6c6f0192983b7b",
+    "evals/controls.tsv": "7ee9c2455ac6c230b1d99843b6c92212166653f698eafb50022d7887d8cd961c",
+    "scripts/prepare_evals.py": "d247afe204cd763411e56c2f5987f9a861ba43f7d837c935296849230be4e6e1"
+  },
+  "label_author": "AI coding agent, manually composed source-grounded synthetic labels; no human adjudication yet",
+  "label_status": "provisional_human_review",
+  "queries_path": "evals/retrieval_queries.jsonl",
+  "queries_sha256": "efbe5bf3f716498dbf275d7c7e27ba4e9c2c1e6c44dd9a00bcf2e4c8882af9ef",
+  "representation_C_access": "forbidden: all eval inputs, queries, labels, groups, and benchmark results",
+  "split_algorithm": "SHA256 version:group ordering; deterministic first-reachable whole-group subset sum to 63 heldout rows",
+  "split_group_sha256": "9545f80aa16dcbfd9ece02b7aa6739ee79861ecca58b02a02f2cae53e1c00fcb",
+  "split_sha256": {
+    "heldout": "a09ceb6e634b1a9df74caab8b420003f3bfd0ac6d6dd7ecf1d518160ebb1d7a9",
+    "tune": "0632b699141774923e9254e216e8ebdba64f2e3851e5520cbf0ff884d71866cb"
+  },
+  "version": "edpalm-retrieval-v1"
+}

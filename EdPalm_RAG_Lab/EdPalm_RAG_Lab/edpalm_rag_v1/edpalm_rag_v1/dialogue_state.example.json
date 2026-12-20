@@ -1,0 +1,83 @@
+{
+  "conversation_id": null,
+  "episode_id": null,
+  "channel": "telegram",
+  "stage": "entry",
+  "request_kind": null,
+  "lead_temperature": "UNKNOWN",
+  "readiness": "unknown",
+  "client_timezone": null,
+  "known_facts": {
+    "client_type": null,
+    "grade": null,
+    "academic_year": null,
+    "country": null,
+    "moscow_registration": null,
+    "current_education_form": null,
+    "children_count": null,
+    "children": [],
+    "goal": null,
+    "support_need": null,
+    "budget": null,
+    "decision_deadline": null,
+    "exam_plan": null
+  },
+  "recommendation": {
+    "primary_offer_id": null,
+    "alternative_offer_id": null,
+    "reason": null,
+    "commercial_record_id": null,
+    "quoted_at": null,
+    "conditions_pending": []
+  },
+  "dialogue": {
+    "answered_questions": [],
+    "open_questions": [],
+    "objections": [],
+    "confirmed_loss_reason": null,
+    "last_customer_intent": null,
+    "next_step": null,
+    "corrected_facts": []
+  },
+  "contact": {
+    "preferred_channel": null,
+    "telegram_contact_available": false,
+    "phone": null,
+    "email": null,
+    "permission_to_handoff": null,
+    "permission_to_followup": null,
+    "opt_out": false,
+    "allowed_contact_scope": null
+  },
+  "handoff": {
+    "status": "not_needed",
+    "reason": null,
+    "route": null,
+    "request_id": null,
+    "sent_at": null,
+    "accepted_at": null,
+    "last_error": null
+  },
+  "followup": {
+    "status": "not_requested",
+    "reason": null,
+    "requested_time_text": null,
+    "scheduled_at": null,
+    "timezone": null,
+    "count_in_episode": 0,
+    "idempotency_key": null
+  },
+  "observed_status": {
+    "payment": "unknown",
+    "trial_activation": "unknown",
+    "enrollment": "unknown",
+    "document_issue": "unknown",
+    "learning_progress": "unknown"
+  },
+  "outcome": {
+    "status": "open",
+    "purchase_verified": false,
+    "resolved": false
+  },
+  "evidence_note": "Каждый обновляемый факт должен иметь источник user/system, время и статус подтверждения в хранилище приложения."
+}

@@ -1,0 +1,1632 @@
+[
+  {
+    "dialogue_id": "D1_owner_benchmark_10th_grade_ege",
+    "title": "Диалог 1: Сценарий владельца (легальность, не любит уроки, 10 класс и подготовка к ЕГЭ)",
+    "turns": [
+      {
+        "turn": 1,
+        "user": "Доброго утра!",
+        "assistant": "Доброе утро! Чем могу вам помочь?",
+        "state_before": {
+          "stage": null,
+          "request_kind": null,
+          "readiness": null,
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "entry",
+          "request_kind": "information",
+          "readiness": "unknown",
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": "Уточнить, чем могу помочь",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 1114,
+              "history": 13,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 5270,
+            "completion_tokens": 108,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 4.16,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 4.16,
+        "handoff_requested": false
+      },
+      {
+        "turn": 2,
+        "user": "Расскажите нам о своей школе, вы вообще легальная организация?",
+        "assistant": "Да, конечно. У ООО «Центр Поддержки Семейного Образования» есть действующая лицензия на дополнительное образование — № Л035-01298-77/00179932. Школьные аттестации организуются через аккредитованные школы-партнёры, и это отдельные документы от лицензии нашего Центра. Могу прислать ссылку на раздел с документами и выписку для проверки. Вы сейчас выбираете школу для ребёнка?",
+        "state_before": {
+          "stage": "entry",
+          "request_kind": "information",
+          "readiness": "unknown",
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": "Уточнить, чем могу помочь",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "needs",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            }
+          ],
+          "recommendation": {
+            "reason": "Пока неуместна: семья задаёт общий вопрос о легальности."
+          },
+          "handoff_consent": null,
+          "next_step": "Предложить документы для проверки и уточнить, подбирает ли семья школу для ребёнка",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "Расскажите нам о своей школе, вы вообще легальная организация?",
+            "chunks": [
+              {
+                "id": "LF001",
+                "title": "Есть ли лицензия",
+                "score": 0.515
+              },
+              {
+                "id": "LF003",
+                "title": "Почему не находится аккредитация ЦПСО",
+                "score": 0.4899
+              },
+              {
+                "id": "LF002",
+                "title": "Как самому проверить лицензию",
+                "score": 0.4655
+              },
+              {
+                "id": "OP004",
+                "title": "Не хватает подтверждения для индивидуального решения",
+                "score": 0.4493
+              },
+              {
+                "id": "LF008",
+                "title": "Обучение за границей и иностранные документы",
+                "score": 0.4389
+              },
+              {
+                "id": "OP015",
+                "title": "Об обучении пишет несовершеннолетний школьник",
+                "score": 0.4348
+              },
+              {
+                "id": "OP001",
+                "title": "Клиент спрашивает, общается ли он с человеком",
+                "score": 0.4222
+              },
+              {
+                "id": "SA013",
+                "title": "Обращается семейная школа или группа",
+                "score": 0.4199
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 11793,
+              "history": 108,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 8509,
+            "completion_tokens": 354,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 7.94,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 9.45,
+        "handoff_requested": false
+      },
+      {
+        "turn": 3,
+        "user": "Как строится сам учебный процесс? Наш сын очень не любит уроки, но мы думаем перейти к вам. Сможет ли он самостоятельно учиться?",
+        "assistant": "У нас ребёнок изучает темы на платформе: смотрит или читает объяснения, выполняет задания и может повторить сложный материал. Если что-то непонятно, помогает Эврика, а живой наставник поддерживает связь с ребёнком, помогает выстроить учебный ритм и даёт обратную связь. В расписании есть и общие встречи с классом.\n\nСамостоятельность развивается постепенно, поэтому для сына я бы предложила присмотреться к формату «Классный» — там есть наставник и более организованный учебный процесс. Чтобы понять, насколько ему подойдёт такой формат, можно вместе попробовать гостевой урок. В каком классе он сейчас учится?",
+        "state_before": {
+          "stage": "needs",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            }
+          ],
+          "recommendation": {
+            "reason": "Пока неуместна: семья задаёт общий вопрос о легальности."
+          },
+          "handoff_consent": null,
+          "next_step": "Предложить документы для проверки и уточнить, подбирает ли семья школу для ребёнка",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "qualification",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [
+            "В каком классе сейчас учится сын?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            },
+            {
+              "status": "open",
+              "text": "Родители сомневаются, сможет ли сын учиться самостоятельно, поскольку он не любит уроки."
+            }
+          ],
+          "recommendation": {
+            "reason": "С учётом того, что сын не любит уроки и семье важно понять, справится ли он с самостоятельной учёбой, формат с наставником и более организованным учебным ритмом может быть хорошей отправной точкой. Подбор стоит уточнить после того, как узнаем класс.",
+            "primary_tariff": "Классный"
+          },
+          "handoff_consent": null,
+          "next_step": "Уточнить класс сына и продолжить подбор подходящего формата обучения",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "Как строится сам учебный процесс? Наш сын очень не любит уроки, но мы думаем перейти к вам. Сможет ли он самостоятельно учиться?",
+            "chunks": [
+              {
+                "id": "PR012",
+                "title": "Почему ребёнок будет учиться",
+                "score": 0.6447
+              },
+              {
+                "id": "PR001",
+                "title": "Как устроено обучение на платформе",
+                "score": 0.5934
+              },
+              {
+                "id": "SA003",
+                "title": "Родитель работает и не может постоянно контролировать",
+                "score": 0.5845
+              },
+              {
+                "id": "PR004",
+                "title": "Модули и возможность учиться в своём темпе",
+                "score": 0.5827
+              },
+              {
+                "id": "SA001",
+                "title": "Первый выбор между самостоятельным обучением и сопровождением",
+                "score": 0.5697
+              },
+              {
+                "id": "PR022",
+                "title": "Нужен ли родитель рядом в начальной школе",
+                "score": 0.5686
+              },
+              {
+                "id": "SA032",
+                "title": "Требование гарантировать мотивацию и результат",
+                "score": 0.5626
+              },
+              {
+                "id": "SA011",
+                "title": "Подросток устал от обычной школы",
+                "score": 0.56
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 12674,
+              "history": 610,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9219,
+            "completion_tokens": 485,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 8.89,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 10.39,
+        "handoff_requested": false
+      },
+      {
+        "turn": 4,
+        "user": "Да не знаю, говорит скучно. Наш сын учится в десятом классе и мы переживаем, сможет ли он готовиться к ЕГЭ.",
+        "assistant": "В десятом классе как раз хорошее время начать готовиться к ЕГЭ постепенно, а не откладывать всё на выпускной год. С учётом того, что сыну скучны обычные уроки и ему может понадобиться поддержка с учебным ритмом, я бы предложила рассмотреть «Классный»: наставник помогает организовать занятия, а в программе есть подготовка по русскому языку и математике. По другим предметам и профильной математике подберём подходящий формат отдельно.\n\nОн уже выбрал предметы, которые планирует сдавать?",
+        "state_before": {
+          "stage": "qualification",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [
+            "В каком классе сейчас учится сын?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            },
+            {
+              "status": "open",
+              "text": "Родители сомневаются, сможет ли сын учиться самостоятельно, поскольку он не любит уроки."
+            }
+          ],
+          "recommendation": {
+            "reason": "С учётом того, что сын не любит уроки и семье важно понять, справится ли он с самостоятельной учёбой, формат с наставником и более организованным учебным ритмом может быть хорошей отправной точкой. Подбор стоит уточнить после того, как узнаем класс.",
+            "primary_tariff": "Классный"
+          },
+          "handoff_consent": null,
+          "next_step": "Уточнить класс сына и продолжить подбор подходящего формата обучения",
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "qualification",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            },
+            {
+              "status": "answered",
+              "text": "Родители сомневаются, сможет ли сын учиться самостоятельно, поскольку он не любит уроки."
+            }
+          ],
+          "recommendation": {
+            "reason": "В десятом классе можно заранее выстроить подготовку к ЕГЭ; наставник поможет поддерживать учебный ритм, а для предметов и профильного уровня сверх основной подготовки нужно уточнить доступные группы и формат.",
+            "primary_tariff": "Классный"
+          },
+          "handoff_consent": null,
+          "next_step": "Уточнить выбранные предметы ЕГЭ и затем подобрать доступные занятия и формат подготовки.",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 10,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "Да не знаю, говорит скучно. Наш сын учится в десятом классе и мы переживаем, сможет ли он готовиться к ЕГЭ.",
+            "chunks": [
+              {
+                "id": "PR027",
+                "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+                "score": 0.5525
+              },
+              {
+                "id": "SA006",
+                "title": "Класс и завершённые аттестации не совпадают",
+                "score": 0.4949
+              },
+              {
+                "id": "PR025",
+                "title": "Как устроена подготовка к ОГЭ и ЕГЭ",
+                "score": 0.4925
+              },
+              {
+                "id": "PR026",
+                "title": "Большие пробелы перед экзаменом",
+                "score": 0.4769
+              },
+              {
+                "id": "LF014",
+                "title": "Позднее оформление выпускника",
+                "score": 0.4738
+              },
+              {
+                "id": "SA033",
+                "title": "Ускоренное прохождение нескольких классов",
+                "score": 0.4656
+              },
+              {
+                "id": "LF010",
+                "title": "Можно ли сдать ОГЭ или ЕГЭ дома",
+                "score": 0.4616
+              },
+              {
+                "id": "OP015",
+                "title": "Об обучении пишет несовершеннолетний школьник",
+                "score": 0.4523
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13785,
+              "history": 1327,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9925,
+            "completion_tokens": 427,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 7.84,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 9.31,
+        "handoff_requested": false
+      },
+      {
+        "turn": 5,
+        "user": "Планирует сдавать профильную математику и информатику, ну и русский конечно. Как тогда лучше поступить?",
+        "assistant": "Тогда я бы выстроила подготовку по всем трём предметам, но важно разделить форматы: в «Классном» есть подготовка по русскому языку и математике, а по информатике и именно профильному уровню математики нужно отдельно подобрать подходящие занятия. Сначала стоит уточнить, какие группы или индивидуальный формат доступны для десятиклассника, и составить план с учётом его текущего уровня, чтобы нагрузка была посильной.\n\nМогу подключить менеджера, чтобы проверить варианты подготовки по информатике и профильной математике для вашего сына. Подключить?",
+        "state_before": {
+          "stage": "qualification",
+          "request_kind": "information",
+          "readiness": "exploring",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            },
+            {
+              "status": "answered",
+              "text": "Родители сомневаются, сможет ли сын учиться самостоятельно, поскольку он не любит уроки."
+            }
+          ],
+          "recommendation": {
+            "reason": "В десятом классе можно заранее выстроить подготовку к ЕГЭ; наставник поможет поддерживать учебный ритм, а для предметов и профильного уровня сверх основной подготовки нужно уточнить доступные группы и формат.",
+            "primary_tariff": "Классный"
+          },
+          "handoff_consent": null,
+          "next_step": "Уточнить выбранные предметы ЕГЭ и затем подобрать доступные занятия и формат подготовки.",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 10,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "recommendation",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение в легальности организации; объяснено, что лицензия Центра относится к дополнительному образованию, а школьные аттестации организуются через аккредитованные школы-партнёры."
+            },
+            {
+              "status": "answered",
+              "text": "Родители сомневаются, сможет ли сын учиться самостоятельно, поскольку он не любит уроки."
+            }
+          ],
+          "recommendation": {
+            "reason": "Наставник поможет поддерживать учебный ритм; подготовку по информатике и профильной математике нужно подобрать отдельно для 10 класса.",
+            "primary_tariff": "Классный"
+          },
+          "handoff_consent": null,
+          "next_step": "После согласия подключить менеджера для проверки доступности занятий по информатике и профильной математике для 10 класса.",
+          "qualification": {
+            "exam_subjects": "ЕГЭ: профильная математика, информатика, русский язык"
+          },
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 10,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "класс 10 Планирует сдавать профильную математику и информатику, ну и русский конечно. Как тогда лучше поступить?",
+            "chunks": [
+              {
+                "id": "PR028",
+                "title": "Как сделать упор на сдаваемые предметы",
+                "score": 0.5551
+              },
+              {
+                "id": "PR027",
+                "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+                "score": 0.5381
+              },
+              {
+                "id": "SA033",
+                "title": "Ускоренное прохождение нескольких классов",
+                "score": 0.5049
+              },
+              {
+                "id": "PR029",
+                "title": "Подготовка по предметам на выбор и дополнительные занятия",
+                "score": 0.4999
+              },
+              {
+                "id": "SA008",
+                "title": "Совмещение российской программы со школой за рубежом",
+                "score": 0.4979
+              },
+              {
+                "id": "SA006",
+                "title": "Класс и завершённые аттестации не совпадают",
+                "score": 0.4979
+              },
+              {
+                "id": "PR025",
+                "title": "Как устроена подготовка к ОГЭ и ЕГЭ",
+                "score": 0.4701
+              },
+              {
+                "id": "PR033",
+                "title": "Проекты и навыки сверх школьных предметов",
+                "score": 0.4686
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13895,
+              "history": 1917,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9800,
+            "completion_tokens": 603,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 9.7,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 11.64,
+        "handoff_requested": false
+      }
+    ],
+    "handoff_events": [],
+    "metrics": {
+      "calls": 5,
+      "input_tokens": 42723,
+      "output_tokens": 1977
+    }
+  },
+  {
+    "dialogue_id": "D2_busy_parent_value_and_comparison",
+    "title": "Диалог 2: Занятой родитель (работает весь день, 6 класс, скепсис к онлайну, за что платим)",
+    "turns": [
+      {
+        "turn": 1,
+        "user": "Здравствуйте!",
+        "assistant": "Здравствуйте! Чем могу вам помочь?",
+        "state_before": {
+          "stage": null,
+          "request_kind": null,
+          "readiness": null,
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "entry",
+          "request_kind": "information",
+          "readiness": null,
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 1114,
+              "history": 13,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 5168,
+            "completion_tokens": 82,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 3.66,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 3.66,
+        "handoff_requested": false
+      },
+      {
+        "turn": 2,
+        "user": "Мы сейчас выбираем между несколькими онлайн-школами для дочки, 6 класс. Мы с мужем работаем весь день, сидеть над ней с уроками некому. Честно говоря, есть сомнения, что онлайн вообще работает без родителя.",
+        "assistant": "Понимаю ваши сомнения. У нас ребёнок занимается по расписанию на платформе: изучает темы в своём темпе, выполняет задания, а если что-то непонятно — может спросить Эврику. В «Классном» наставник помогает поддерживать учебный ритм и остаётся на связи с ребёнком и семьёй, поэтому вам не придётся самим разбираться во всех школьных организационных вопросах.\n\nДля вашей ситуации я бы предложила присмотреться именно к «Классному»: там есть структура и поддержка, а не только набор материалов для самостоятельной учёбы. При этом формат лучше оценивать по тому, как дочка включается в занятия. Что сейчас ей труднее всего — начать заниматься без напоминаний или разобраться в самой теме?",
+        "state_before": {
+          "stage": "entry",
+          "request_kind": "information",
+          "readiness": null,
+          "lead_temperature": null,
+          "lead_urgency": null,
+          "country": null,
+          "academic_year": null,
+          "customer_type": "unknown",
+          "open_questions": [],
+          "objections": [],
+          "recommendation": {},
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {},
+          "children": [],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "needs",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "В 6 классе для семьи, которой не хватает времени на ежедневную организацию занятий, формат с расписанием и живым наставником может дать ребёнку больше структуры и поддержки, чем самостоятельный формат."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "Мы сейчас выбираем между несколькими онлайн-школами для дочки, 6 класс. Мы с мужем работаем весь день, сидеть над ней с уроками некому. Честно говоря, есть сомнения, что онлайн вообще работает без родителя.",
+            "chunks": [
+              {
+                "id": "PR022",
+                "title": "Нужен ли родитель рядом в начальной школе",
+                "score": 0.6413
+              },
+              {
+                "id": "SA003",
+                "title": "Родитель работает и не может постоянно контролировать",
+                "score": 0.6028
+              },
+              {
+                "id": "PR017",
+                "title": "Кому подходит Классный",
+                "score": 0.5527
+              },
+              {
+                "id": "PR012",
+                "title": "Почему ребёнок будет учиться",
+                "score": 0.5489
+              },
+              {
+                "id": "RX001",
+                "title": "Заочный тариф для семьи с московской регистрацией",
+                "score": 0.5389
+              },
+              {
+                "id": "PR003",
+                "title": "Все ли уроки проходят с живым учителем",
+                "score": 0.5372
+              },
+              {
+                "id": "SA004",
+                "title": "Нужны живые уроки весь учебный день",
+                "score": 0.5314
+              },
+              {
+                "id": "PR001",
+                "title": "Как устроено обучение на платформе",
+                "score": 0.5248
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 11650,
+              "history": 253,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9154,
+            "completion_tokens": 606,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 10.11,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 12.72,
+        "handoff_requested": false
+      },
+      {
+        "turn": 3,
+        "user": "А за что именно мы тогда платим у вас, если материалы уже записаны на платформе? Чем это отличается от того, что она просто посмотрит видео в интернете?",
+        "assistant": "Вы платите не просто за доступ к видео. На платформе темы собраны в учебный маршрут: дочка изучает объяснения в разных форматах, выполняет задания и может возвращаться к сложным местам. Если возникает вопрос по теме, его можно задать Эврике. А в «Классном» к материалам добавляются расписание, живой наставник, который помогает держать учебный ритм и остаётся на связи, и общие встречи и активности класса.\n\nТо есть главное отличие от случайных видео в интернете — организованная учёба и поддержка вокруг неё. Для вашей семьи я бы по-прежнему предложила сравнить «Классный» с бесплатными материалами по тому, насколько дочке удаётся заниматься по расписанию и какая помощь ей нужна. Что для вас важнее всего при сравнении школ — участие наставника, живые уроки или цена?",
+        "state_before": {
+          "stage": "needs",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "В 6 классе для семьи, которой не хватает времени на ежедневную организацию занятий, формат с расписанием и живым наставником может дать ребёнку больше структуры и поддержки, чем самостоятельный формат."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "objection",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            },
+            {
+              "status": "answered",
+              "text": "Сомнение: чем платное обучение с материалами на платформе отличается от бесплатных видео из интернета. Объяснила ценность учебного маршрута, заданий, Эврики, расписания, наставника и активности класса."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "Семье, где родители заняты весь день, расписание и поддержка живого наставника могут дать структуру и контакт, которых нет у случайных бесплатных видео."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "класс 6 А за что именно мы тогда платим у вас, если материалы уже записаны на платформе? Чем это отличается от того, что она просто посмотрит видео в интернете?",
+            "chunks": [
+              {
+                "id": "PR005",
+                "title": "Что находится внутри урока",
+                "score": 0.5631
+              },
+              {
+                "id": "PR001",
+                "title": "Как устроено обучение на платформе",
+                "score": 0.5304
+              },
+              {
+                "id": "PR003",
+                "title": "Все ли уроки проходят с живым учителем",
+                "score": 0.5241
+              },
+              {
+                "id": "PR017",
+                "title": "Кому подходит Классный",
+                "score": 0.4948
+              },
+              {
+                "id": "SA004",
+                "title": "Нужны живые уроки весь учебный день",
+                "score": 0.477
+              },
+              {
+                "id": "SA035",
+                "title": "После гостевого доступа нужно выбрать формат",
+                "score": 0.4703
+              },
+              {
+                "id": "SA001",
+                "title": "Первый выбор между самостоятельным обучением и сопровождением",
+                "score": 0.4643
+              },
+              {
+                "id": "SA014",
+                "title": "Сравнение с другой онлайн-школой",
+                "score": 0.461
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13523,
+              "history": 1087,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9370,
+            "completion_tokens": 573,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 9.44,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 10.89,
+        "handoff_requested": false
+      },
+      {
+        "turn": 4,
+        "user": "Звучит разумно. А сколько стоит такой формат с наставником на 6 класс?",
+        "assistant": "Точную стоимость «Классного» для 6 класса сейчас не подскажу: цена зависит от страны и учебного года. В какой стране планируете обучение и на какой учебный год рассматриваете переход? Тогда можно будет уточнить подходящую стоимость.",
+        "state_before": {
+          "stage": "objection",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            },
+            {
+              "status": "answered",
+              "text": "Сомнение: чем платное обучение с материалами на платформе отличается от бесплатных видео из интернета. Объяснила ценность учебного маршрута, заданий, Эврики, расписания, наставника и активности класса."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "Семье, где родители заняты весь день, расписание и поддержка живого наставника могут дать структуру и контакт, которых нет у случайных бесплатных видео."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "recommendation",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            },
+            {
+              "status": "answered",
+              "text": "Сомнение: чем платное обучение с материалами на платформе отличается от бесплатных видео из интернета. Объяснила ценность учебного маршрута, заданий, Эврики, расписания, наставника и активности класса."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "Семье, где родители заняты весь день, расписание и поддержка наставника могут дать дочке структуру и контакт."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "класс 6 Звучит разумно. А сколько стоит такой формат с наставником на 6 класс?",
+            "chunks": [
+              {
+                "id": "SA001",
+                "title": "Первый выбор между самостоятельным обучением и сопровождением",
+                "score": 0.5589
+              },
+              {
+                "id": "SA015",
+                "title": "Общая стоимость кажется высокой",
+                "score": 0.5485
+              },
+              {
+                "id": "PR017",
+                "title": "Кому подходит Классный",
+                "score": 0.5339
+              },
+              {
+                "id": "PR029",
+                "title": "Подготовка по предметам на выбор и дополнительные занятия",
+                "score": 0.5327
+              },
+              {
+                "id": "SA019",
+                "title": "Нужно обсудить решение с семьёй",
+                "score": 0.5246
+              },
+              {
+                "id": "PR001",
+                "title": "Как устроено обучение на платформе",
+                "score": 0.5106
+              },
+              {
+                "id": "PR005",
+                "title": "Что находится внутри урока",
+                "score": 0.5085
+              },
+              {
+                "id": "SA033",
+                "title": "Ускоренное прохождение нескольких классов",
+                "score": 0.5085
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13768,
+              "history": 1927,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 9505,
+            "completion_tokens": 319,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 6.44,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 7.86,
+        "handoff_requested": false
+      },
+      {
+        "turn": 5,
+        "user": "Мы в России, на этот учебный год. Давайте тогда подключим менеджера, чтобы уточнить стоимость и расписание.",
+        "assistant": "Передала ваш запрос менеджеру, чтобы помочь с дальнейшими шагами и оформлением.",
+        "state_before": {
+          "stage": "recommendation",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": null,
+          "academic_year": null,
+          "customer_type": "new",
+          "open_questions": [
+            "В какой стране планируется обучение?",
+            "В каком учебном году планируют перейти?",
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            },
+            {
+              "status": "answered",
+              "text": "Сомнение: чем платное обучение с материалами на платформе отличается от бесплатных видео из интернета. Объяснила ценность учебного маршрута, заданий, Эврики, расписания, наставника и активности класса."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "Семье, где родители заняты весь день, расписание и поддержка наставника могут дать дочке структуру и контакт."
+          },
+          "handoff_consent": null,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "handoff",
+          "request_kind": "information",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": "normal",
+          "country": "Россия",
+          "academic_year": "текущий учебный год",
+          "customer_type": "new",
+          "open_questions": [
+            "Что дочке труднее: начать заниматься без напоминаний или разобраться в материале?"
+          ],
+          "objections": [
+            {
+              "status": "answered",
+              "text": "Сомнение: сможет ли онлайн-обучение работать без постоянного присутствия родителя. Объяснила роль расписания, материалов, Эврики и наставника в «Классном»; степень самостоятельности дочери ещё предстоит оценить."
+            },
+            {
+              "status": "answered",
+              "text": "Сомнение: чем платное обучение с материалами на платформе отличается от бесплатных видео из интернета. Объяснила ценность учебного маршрута, заданий, Эврики, расписания, наставника и активности класса."
+            }
+          ],
+          "recommendation": {
+            "primary_tariff": "Классный",
+            "reason": "Родителям важны структура и поддержка наставника, поскольку они заняты весь день; семья хочет уточнить стоимость и расписание."
+          },
+          "handoff_consent": true,
+          "next_step": null,
+          "qualification": {
+            "parents_work_full_day": "да; не могут постоянно заниматься с ребёнком",
+            "child_gender": "дочка"
+          },
+          "children": [
+            {
+              "label": "дочка",
+              "current_grade": 6,
+              "target_grade": null,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": "текущий учебный год"
+            }
+          ],
+          "service_requests": [],
+          "handoffs": [
+            {
+              "status": "notified",
+              "reason": "Клиент согласился на подключение менеджера, чтобы уточнить стоимость «Классного» для 6 класса и расписание."
+            }
+          ]
+        },
+        "retrieved_chunks": [
+          {
+            "query": "класс 6 Мы в России, на этот учебный год. Давайте тогда подключим менеджера, чтобы уточнить стоимость и расписание.",
+            "chunks": [
+              {
+                "id": "SA033",
+                "title": "Ускоренное прохождение нескольких классов",
+                "score": 0.5407
+              },
+              {
+                "id": "OP003",
+                "title": "Клиент выбрал вариант и готов оформляться",
+                "score": 0.5335
+              },
+              {
+                "id": "SA020",
+                "title": "Решение отложено до следующего учебного года",
+                "score": 0.5227
+              },
+              {
+                "id": "SA008",
+                "title": "Совмещение российской программы со школой за рубежом",
+                "score": 0.5155
+              },
+              {
+                "id": "RX001",
+                "title": "Заочный тариф для семьи с московской регистрацией",
+                "score": 0.5146
+              },
+              {
+                "id": "LF008",
+                "title": "Обучение за границей и иностранные документы",
+                "score": 0.5028
+              },
+              {
+                "id": "SA019",
+                "title": "Нужно обсудить решение с семьёй",
+                "score": 0.5014
+              },
+              {
+                "id": "SA001",
+                "title": "Первый выбор между самостоятельным обучением и сопровождением",
+                "score": 0.4989
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13913,
+              "history": 2266,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 10186,
+            "completion_tokens": 444,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 7.95,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 9.58,
+        "handoff_requested": true
+      }
+    ],
+    "handoff_events": [
+      {
+        "manager_chat": 555000111,
+        "card": "Клиент Telegram ID: 720001998\nКонтакт: tg://user?id=720001998\nДоступность контакта не гарантирована.\nПричина: Клиент согласился на подключение менеджера, чтобы уточнить стоимость «Классного» для 6 класса и расписание.\nКраткое описание:\nНовая семья, Россия, рассматривает «Классный» для дочки, 6 класс, на текущий учебный год. Родители работают весь день и не могут постоянно заниматься с ребёнком; выбирают между онлайн-школами и спрашивают стоимость и расписание. Клиент согласился на передачу менеджеру для уточнения этих условий.\nПотребность: Согласилась подключить менеджера, чтобы уточнить стоимость «Классного» и расписание для дочки в 6 классе на текущий учебный год.\nДети и классы: дочка: текущий 6, поступление None\nСрочность: normal\nГотовность: comparing\nОткрытые возражения: нет открытых\nРекомендация/следующий шаг: Классный — Родителям важны структура и поддержка наставника, поскольку они заняты весь день; семья хочет уточнить стоимость и расписание.\nТемпература: warm\nБалл: не указан\nЗаметка: нет\nПолнота: 4/4 (класс, страна, потребность, готовность к передаче)"
+      }
+    ],
+    "metrics": {
+      "calls": 5,
+      "input_tokens": 43383,
+      "output_tokens": 2024
+    }
+  },
+  {
+    "dialogue_id": "D3_returning_customer_continuity",
+    "title": "Диалог 3: Возвращающийся клиент с сохранённой историей (проверка отсутствия непрошеного пересказа)",
+    "turns": [
+      {
+        "turn": 1,
+        "user": "Добрый день!",
+        "assistant": "Добрый день! Рада снова вас слышать. Чем могу помочь?",
+        "state_before": {
+          "stage": "decision",
+          "request_kind": "sales",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": null,
+          "country": "RU",
+          "academic_year": "2026/2027",
+          "customer_type": "new",
+          "open_questions": [
+            "Точная стоимость на 2026/2027 учебный год"
+          ],
+          "objections": [
+            {
+              "text": "Сомневается, будет ли сын заниматься сам",
+              "status": "open"
+            }
+          ],
+          "recommendation": {
+            "child_label": "сын",
+            "primary_tariff": "Классный",
+            "alternative_tariff": "Базовый",
+            "reason": "Нужен наставник и расписание для 8 класса"
+          },
+          "handoff_consent": null,
+          "next_step": "Обсудить с женой формат Классного для 8 класса",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 8,
+              "target_grade": 8,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "decision",
+          "request_kind": "sales",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": null,
+          "country": "RU",
+          "academic_year": "2026/2027",
+          "customer_type": "new",
+          "open_questions": [
+            "Точная стоимость на 2026/2027 учебный год"
+          ],
+          "objections": [
+            {
+              "text": "Сомневается, будет ли сын заниматься сам",
+              "status": "open"
+            }
+          ],
+          "recommendation": {
+            "child_label": "сын",
+            "primary_tariff": "Классный",
+            "alternative_tariff": "Базовый",
+            "reason": "Для восьмого класса сыну, которому нужна поддержка с самостоятельностью, подойдёт формат с наставником и более организованным учебным ритмом."
+          },
+          "handoff_consent": null,
+          "next_step": "Обсудить с женой формат Классного для 8 класса",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 8,
+              "target_grade": 8,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 2770,
+              "history": 314,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 5924,
+            "completion_tokens": 169,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 4.53,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 4.53,
+        "handoff_requested": false
+      },
+      {
+        "turn": 2,
+        "user": "Подскажите, а материнским капиталом у вас можно оплатить обучение?",
+        "assistant": "Да, у нас можно рассмотреть оплату обучения федеральным материнским капиталом — полностью или частично. Для этого нужно согласовать подходящий образовательный договор и точную сумму по выбранному тарифу; окончательное решение принимает СФР. Для сына в 8 классе вы обсуждали «Классный». Могу подключить менеджера, чтобы уточнить условия оплаты и стоимость на 2026/2027 учебный год.",
+        "state_before": {
+          "stage": "decision",
+          "request_kind": "sales",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": null,
+          "country": "RU",
+          "academic_year": "2026/2027",
+          "customer_type": "new",
+          "open_questions": [
+            "Точная стоимость на 2026/2027 учебный год"
+          ],
+          "objections": [
+            {
+              "text": "Сомневается, будет ли сын заниматься сам",
+              "status": "open"
+            }
+          ],
+          "recommendation": {
+            "child_label": "сын",
+            "primary_tariff": "Классный",
+            "alternative_tariff": "Базовый",
+            "reason": "Для восьмого класса сыну, которому нужна поддержка с самостоятельностью, подойдёт формат с наставником и более организованным учебным ритмом."
+          },
+          "handoff_consent": null,
+          "next_step": "Обсудить с женой формат Классного для 8 класса",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 8,
+              "target_grade": 8,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "state_after": {
+          "stage": "decision",
+          "request_kind": "sales",
+          "readiness": "comparing",
+          "lead_temperature": "warm",
+          "lead_urgency": null,
+          "country": "RU",
+          "academic_year": "2026/2027",
+          "customer_type": "new",
+          "open_questions": [
+            "Точная стоимость на 2026/2027 учебный год",
+            "Подтверждение договора, суммы и порядка оплаты «Классного» материнским капиталом"
+          ],
+          "objections": [
+            {
+              "text": "Сомневается, будет ли сын заниматься сам",
+              "status": "open"
+            }
+          ],
+          "recommendation": {
+            "child_label": "сын",
+            "primary_tariff": "Классный",
+            "alternative_tariff": "Базовый",
+            "reason": "Ранее семья рассматривала «Классный» для поддержки самостоятельности сына в 8 классе."
+          },
+          "handoff_consent": null,
+          "next_step": "Получить согласие на подключение менеджера для проверки оплаты маткапиталом и стоимости на 2026/2027 учебный год",
+          "qualification": {},
+          "children": [
+            {
+              "label": "сын",
+              "current_grade": 8,
+              "target_grade": 8,
+              "completed_grade": null,
+              "attends_local_school": null,
+              "academic_year": null
+            }
+          ],
+          "service_requests": [],
+          "handoffs": []
+        },
+        "retrieved_chunks": [
+          {
+            "query": "класс 8 RU 2026/2027 Подскажите, а материнским капиталом у вас можно оплатить обучение?",
+            "chunks": [
+              {
+                "id": "LF017",
+                "title": "Как оформить оплату маткапиталом и узнать цену",
+                "score": 0.652
+              },
+              {
+                "id": "LF015",
+                "title": "Можно ли оплатить всё маткапиталом",
+                "score": 0.5997
+              },
+              {
+                "id": "LF021",
+                "title": "Маткапитал и налоговый вычет одновременно",
+                "score": 0.587
+              },
+              {
+                "id": "LF018",
+                "title": "Региональный капитал и комбинированная оплата",
+                "score": 0.5774
+              },
+              {
+                "id": "OP015",
+                "title": "Об обучении пишет несовершеннолетний школьник",
+                "score": 0.549
+              },
+              {
+                "id": "RX001",
+                "title": "Заочный тариф для семьи с московской регистрацией",
+                "score": 0.5487
+              },
+              {
+                "id": "PR027",
+                "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+                "score": 0.5482
+              },
+              {
+                "id": "LF016",
+                "title": "Возрастные условия маткапитала",
+                "score": 0.5453
+              }
+            ]
+          }
+        ],
+        "llm_calls": [
+          {
+            "call": 1,
+            "model": "gpt-6-astra",
+            "chars": {
+              "system_prompt": 11573,
+              "state_and_rag": 13698,
+              "history": 433,
+              "tool_results": 0,
+              "tools_schema": 3994
+            },
+            "prompt_tokens": 10067,
+            "completion_tokens": 519,
+            "tool_calls": [
+              "submit_turn"
+            ],
+            "elapsed_seconds": 9.47,
+            "had_tool_calls": true
+          }
+        ],
+        "turn_elapsed_seconds": 10.89,
+        "handoff_requested": false
+      }
+    ],
+    "handoff_events": [],
+    "metrics": {
+      "calls": 2,
+      "input_tokens": 15991,
+      "output_tokens": 688
+    }
+  }
+]

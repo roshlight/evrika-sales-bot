@@ -1,0 +1,2850 @@
+{
+  "schema_version": "1.0",
+  "prepared_at": "2026-11-29",
+  "purpose": "commercial_knowledge_specification_for_target_telegram_bot",
+  "catalog_status": "research_snapshot_not_live_catalog",
+  "runtime_ready_for_price_quotes": false,
+  "implementation": {
+    "daily_parser_implemented": false,
+    "daily_parser_running": false,
+    "planned_refresh_frequency": "daily",
+    "note": "Это данные и спецификация; загрузчик, парсер, планировщик и отправка сообщений этой поставкой не запускаются."
+  },
+  "runtime_configuration": {
+    "price_publication_enabled": false,
+    "approved_price_source_ids": [],
+    "freshness_max_age_hours": null,
+    "proposed_freshness_max_age_hours": 24,
+    "freshness_setting_status": "owner_setting_required_before_automatic_publication",
+    "check_time_basis": "absolute_timestamps_with_utc_offset",
+    "unknown_expiry_is_unlimited": false,
+    "allow_observations_in_customer_context": false,
+    "allow_stale_last_known_price": false,
+    "final_purchase_handoff_required": true,
+    "model_context_projection": {
+      "include": "Only matching, current, quote-eligible offers and their applicable allowed terms; qualified public statements only after current-source check.",
+      "exclude": [
+        "record_schema",
+        "observations",
+        "unresolved_commercial_questions",
+        "full_source_register",
+        "diagnostic_fields"
+      ],
+      "suggested_max_offers_per_reply": 2,
+      "comparative_requests_may_need_more": true
+    }
+  },
+  "rules": {
+    "sku_identity_fields": [
+      "scope.market",
+      "scope.currency",
+      "scope.grade",
+      "scope.academic_year",
+      "scope.tariff",
+      "scope.duration",
+      "scope.attestation",
+      "scope.GIA",
+      "scope.services",
+      "scope.contract_type",
+      "scope.provider_name",
+      "scope.provider_identifier"
+    ],
+    "same_offer_comparison_fields": [
+      "sku_key",
+      "price.kind",
+      "price.qualifier",
+      "eligibility.conditions_key",
+      "promotion_id",
+      "price.unit_label",
+      "price.mandatory_extra_costs"
+    ],
+    "null_is_wildcard": false,
+    "two_unknown_values_prove_equality": false,
+    "price_conflict_resolution": "maximum_only_after_complete_identical_offer_match",
+    "maximum_is_school_price_policy": false,
+    "mix_base_promotion_reference_prices": false,
+    "zero_or_one_total_requires_manual_review": true,
+    "infer_currency_iso_from_dollar_symbol": false,
+    "infer_selected_year_from_visible_options": false,
+    "infer_GIA_coverage_from_tariff_title": false,
+    "infer_tax_deduction_as_checkout_discount": false,
+    "quote_eligible_false_behavior": "Do not state the amount, discount or payment schedule as an available offer; observations are kept out of customer retrieval.",
+    "price_qualifier_from_behavior": "A verified lower bound must remain explicitly «от» and cannot be represented as the final cost.",
+    "ready_to_buy_behavior": "handoff_to_human_under_handoff_rules",
+    "comparison_normalization": "Compare semantic normalized content, not source IDs, hashes or capture timestamps. Different wording is equivalent only through an approved mapping. Unknown identity fields block automatic comparison."
+  },
+  "record_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "EdPalm commercial catalog records v1",
+    "description": "Структурная проверка. Актуальность, арифметику, ссылки между записями и соответствие запросу дополнительно проверяет приложение.",
+    "type": "object",
+    "required": [
+      "schema_version",
+      "catalog_status",
+      "offers",
+      "promotions",
+      "payment_plans",
+      "matcapital_policies",
+      "observations"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "1.0"
+      },
+      "catalog_status": {
+        "enum": [
+          "research_snapshot_not_live_catalog",
+          "configured_live_catalog"
+        ]
+      },
+      "offers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/offer"
+        }
+      },
+      "promotions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/promotion"
+        }
+      },
+      "payment_plans": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/payment_plan"
+        }
+      },
+      "matcapital_policies": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/matcapital_policy"
+        }
+      },
+      "observations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "additionalProperties": true,
+    "$defs": {
+      "source": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "content_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "source_id",
+          "url",
+          "locator",
+          "captured_at",
+          "content_hash"
+        ],
+        "additionalProperties": false
+      },
+      "validity": {
+        "type": "object",
+        "properties": {
+          "effective_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "revalidate_after": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source_timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_validity_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "effective_at",
+          "expires_at",
+          "verified_at",
+          "revalidate_after",
+          "source_timezone",
+          "source_validity_text"
+        ],
+        "additionalProperties": false
+      },
+      "verification": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "unverified",
+              "verified",
+              "needs_review"
+            ]
+          },
+          "method": {
+            "enum": [
+              "approved_source_parser",
+              "manual_source_check",
+              "approved_school_statement",
+              null
+            ]
+          },
+          "verified_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conditions_confirmed": {
+            "type": "boolean"
+          },
+          "open_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "status",
+          "method",
+          "verified_by",
+          "conditions_confirmed",
+          "open_questions"
+        ],
+        "additionalProperties": false
+      },
+      "scope": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "enum": [
+              "RU",
+              "INTL",
+              null
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{3}$"
+          },
+          "grade": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 11
+          },
+          "academic_year": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{4}/[0-9]{4}$"
+          },
+          "tariff": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "academic_year",
+                  "calendar_year",
+                  "month",
+                  "day",
+                  "other",
+                  null
+                ]
+              },
+              "quantity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0
+              },
+              "access_start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "access_end": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "label",
+              "unit",
+              "quantity",
+              "access_start",
+              "access_end",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          "attestation": {
+            "enum": [
+              "included",
+              "not_included",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "GIA": {
+            "type": "object",
+            "properties": {
+              "included": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "exam": {
+                "enum": [
+                  "OGE",
+                  "EGE",
+                  "GVE",
+                  "not_applicable",
+                  null
+                ]
+              },
+              "coverage": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "included",
+              "exam",
+              "coverage",
+              "confirmed"
+            ],
+            "additionalProperties": false
+          },
+          "services": {
+            "type": "object",
+            "properties": {
+              "included": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "complete": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "included",
+              "excluded",
+              "complete"
+            ],
+            "additionalProperties": false
+          },
+          "contract_type": {
+            "enum": [
+              "platform_access",
+              "educational_services",
+              "bundle",
+              "other",
+              null
+            ]
+          },
+          "provider_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "market",
+          "currency",
+          "grade",
+          "academic_year",
+          "tariff",
+          "duration",
+          "attestation",
+          "GIA",
+          "services",
+          "contract_type",
+          "provider_name",
+          "provider_identifier"
+        ],
+        "additionalProperties": false
+      },
+      "eligibility": {
+        "type": "object",
+        "properties": {
+          "customer_segment": {
+            "enum": [
+              "all",
+              "new",
+              "renewal",
+              "family",
+              "group",
+              "individual",
+              null
+            ]
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "country_restrictions_confirmed": {
+            "type": "boolean"
+          },
+          "payment_methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "conditions_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "customer_segment",
+          "countries",
+          "country_restrictions_confirmed",
+          "payment_methods",
+          "conditions",
+          "conditions_key",
+          "confirmed"
+        ],
+        "additionalProperties": false
+      },
+      "conflict": {
+        "type": "object",
+        "properties": {
+          "detected": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "enum": [
+              "none",
+              "same_offer_max",
+              "manual_review_required",
+              "school_confirmed"
+            ]
+          },
+          "observation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "all_compared_fields_confirmed": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "detected",
+          "resolution",
+          "observation_ids",
+          "all_compared_fields_confirmed",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "price": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "qualifier": {
+            "enum": [
+              "exact",
+              "from"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "base",
+              "promotion",
+              "renewal",
+              "family",
+              "group",
+              "individual",
+              "reference"
+            ]
+          },
+          "unit_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mandatory_extra_costs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[A-Z]{3}$"
+                },
+                "included_in_amount": {
+                  "type": "boolean"
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "amount",
+                "currency",
+                "included_in_amount",
+                "source_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total_scope_confirmed": {
+            "type": "boolean"
+          },
+          "anomaly_review": {
+            "enum": [
+              "not_needed",
+              "pending",
+              "confirmed_legitimate"
+            ]
+          },
+          "anomaly_evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "qualifier",
+          "kind",
+          "unit_label",
+          "mandatory_extra_costs",
+          "total_scope_confirmed",
+          "anomaly_review",
+          "anomaly_evidence"
+        ],
+        "additionalProperties": false
+      },
+      "offer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validity": {
+            "$ref": "#/$defs/validity"
+          },
+          "verification": {
+            "$ref": "#/$defs/verification"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "active",
+              "needs_review",
+              "stale",
+              "expired",
+              "disabled"
+            ]
+          },
+          "quote_eligible": {
+            "type": "boolean"
+          },
+          "sku_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "$ref": "#/$defs/scope"
+          },
+          "price": {
+            "$ref": "#/$defs/price"
+          },
+          "eligibility": {
+            "$ref": "#/$defs/eligibility"
+          },
+          "promotion_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_plan_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "matcapital_policy_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "conflict": {
+            "$ref": "#/$defs/conflict"
+          }
+        },
+        "required": [
+          "id",
+          "validity",
+          "verification",
+          "source",
+          "status",
+          "quote_eligible",
+          "sku_key",
+          "scope",
+          "price",
+          "eligibility",
+          "promotion_id",
+          "payment_plan_ids",
+          "matcapital_policy_ids",
+          "conflict"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "active"
+                },
+                "verification": {
+                  "properties": {
+                    "status": {
+                      "const": "verified"
+                    },
+                    "conditions_confirmed": {
+                      "const": true
+                    },
+                    "open_questions": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "validity": {
+                  "properties": {
+                    "verified_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "revalidate_after": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "sku_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "properties": {
+                    "market": {
+                      "enum": [
+                        "RU",
+                        "INTL"
+                      ]
+                    },
+                    "currency": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    },
+                    "grade": {
+                      "type": "integer"
+                    },
+                    "academic_year": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}/[0-9]{4}$"
+                    },
+                    "tariff": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "duration": {
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "unit": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "number"
+                        },
+                        "confirmed": {
+                          "const": true
+                        }
+                      }
+                    },
+                    "attestation": {
+                      "enum": [
+                        "included",
+                        "not_included",
+                        "not_applicable"
+                      ]
+                    },
+                    "GIA": {
+                      "properties": {
+                        "included": {
+                          "type": "boolean"
+                        },
+                        "exam": {
+                          "type": "string"
+                        },
+                        "coverage": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "confirmed": {
+                          "const": true
+                        }
+                      }
+                    },
+                    "services": {
+                      "properties": {
+                        "complete": {
+                          "const": true
+                        },
+                        "included": {
+                          "minItems": 1
+                        }
+                      }
+                    },
+                    "contract_type": {
+                      "type": "string"
+                    },
+                    "provider_name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "provider_identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "price": {
+                  "properties": {
+                    "kind": {
+                      "not": {
+                        "const": "reference"
+                      }
+                    },
+                    "total_scope_confirmed": {
+                      "const": true
+                    },
+                    "anomaly_review": {
+                      "enum": [
+                        "not_needed",
+                        "confirmed_legitimate"
+                      ]
+                    }
+                  }
+                },
+                "eligibility": {
+                  "properties": {
+                    "customer_segment": {
+                      "type": "string"
+                    },
+                    "country_restrictions_confirmed": {
+                      "const": true
+                    },
+                    "conditions_key": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "confirmed": {
+                      "const": true
+                    }
+                  }
+                },
+                "conflict": {
+                  "properties": {
+                    "resolution": {
+                      "not": {
+                        "const": "manual_review_required"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                },
+                "price": {
+                  "properties": {
+                    "amount": {
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "quote_eligible",
+                "price"
+              ]
+            },
+            "then": {
+              "properties": {
+                "price": {
+                  "properties": {
+                    "anomaly_review": {
+                      "const": "confirmed_legitimate"
+                    },
+                    "anomaly_evidence": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                },
+                "conflict": {
+                  "properties": {
+                    "resolution": {
+                      "const": "same_offer_max"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "quote_eligible",
+                "conflict"
+              ]
+            },
+            "then": {
+              "properties": {
+                "conflict": {
+                  "properties": {
+                    "all_compared_fields_confirmed": {
+                      "const": true
+                    },
+                    "observation_ids": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "promotion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validity": {
+            "$ref": "#/$defs/validity"
+          },
+          "verification": {
+            "$ref": "#/$defs/verification"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "active",
+              "needs_review",
+              "stale",
+              "expired",
+              "disabled"
+            ]
+          },
+          "quote_eligible": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "eligible_offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "benefit": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "percent",
+                  "fixed_amount",
+                  "special_price",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "currency": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z]{3}$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "calculation_base_confirmed": {
+                "type": "boolean"
+              },
+              "rounding_rule": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "currency",
+              "description",
+              "calculation_base_confirmed",
+              "rounding_rule"
+            ],
+            "additionalProperties": false
+          },
+          "eligibility": {
+            "$ref": "#/$defs/eligibility"
+          },
+          "promocode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stacking": {
+            "type": "object",
+            "properties": {
+              "confirmed": {
+                "type": "boolean"
+              },
+              "allowed_with_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "confirmed",
+              "allowed_with_ids",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "end_condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "validity",
+          "verification",
+          "source",
+          "status",
+          "quote_eligible",
+          "name",
+          "eligible_offer_ids",
+          "benefit",
+          "eligibility",
+          "promocode",
+          "stacking",
+          "end_condition"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "active"
+                },
+                "verification": {
+                  "properties": {
+                    "status": {
+                      "const": "verified"
+                    },
+                    "conditions_confirmed": {
+                      "const": true
+                    },
+                    "open_questions": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "validity": {
+                  "properties": {
+                    "verified_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "revalidate_after": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "eligible_offer_ids": {
+                  "minItems": 1
+                },
+                "benefit": {
+                  "properties": {
+                    "calculation_base_confirmed": {
+                      "const": true
+                    }
+                  }
+                },
+                "eligibility": {
+                  "properties": {
+                    "confirmed": {
+                      "const": true
+                    },
+                    "conditions_key": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "end_condition": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                },
+                "benefit": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "percent",
+                        "fixed_amount",
+                        "special_price"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "quote_eligible",
+                "benefit"
+              ]
+            },
+            "then": {
+              "properties": {
+                "benefit": {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "benefit": {
+                  "properties": {
+                    "kind": {
+                      "const": "percent"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "benefit"
+              ]
+            },
+            "then": {
+              "properties": {
+                "benefit": {
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                },
+                "benefit": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "fixed_amount",
+                        "special_price"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "quote_eligible",
+                "benefit"
+              ]
+            },
+            "then": {
+              "properties": {
+                "benefit": {
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "payment_plan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validity": {
+            "$ref": "#/$defs/validity"
+          },
+          "verification": {
+            "$ref": "#/$defs/verification"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "active",
+              "needs_review",
+              "stale",
+              "expired",
+              "disabled"
+            ]
+          },
+          "quote_eligible": {
+            "type": "boolean"
+          },
+          "eligible_offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "market": {
+            "enum": [
+              "RU",
+              "INTL",
+              null
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{3}$"
+          },
+          "provider_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider_role": {
+            "enum": [
+              "bank",
+              "payment_service",
+              "school",
+              "other",
+              null
+            ]
+          },
+          "agreement_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "cash_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "initial_payment": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "number_of_payments": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "term": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "due": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "due",
+                "amount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total_payable": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "mandatory_additional_costs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "included_in_total": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "amount",
+                "included_in_total"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "advertised_rate_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "no_overpayment_confirmed_for_same_offer": {
+            "type": "boolean"
+          },
+          "eligibility": {
+            "$ref": "#/$defs/eligibility"
+          },
+          "approval_required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "early_repayment_terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "late_payment_terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discount_compatibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "validity",
+          "verification",
+          "source",
+          "status",
+          "quote_eligible",
+          "eligible_offer_ids",
+          "market",
+          "currency",
+          "provider_name",
+          "provider_role",
+          "agreement_url",
+          "cash_price",
+          "initial_payment",
+          "number_of_payments",
+          "term",
+          "schedule",
+          "total_payable",
+          "mandatory_additional_costs",
+          "advertised_rate_percent",
+          "no_overpayment_confirmed_for_same_offer",
+          "eligibility",
+          "approval_required",
+          "early_repayment_terms",
+          "late_payment_terms",
+          "discount_compatibility"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "active"
+                },
+                "verification": {
+                  "properties": {
+                    "status": {
+                      "const": "verified"
+                    },
+                    "conditions_confirmed": {
+                      "const": true
+                    },
+                    "open_questions": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "validity": {
+                  "properties": {
+                    "verified_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "revalidate_after": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "eligible_offer_ids": {
+                  "minItems": 1
+                },
+                "market": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "provider_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "provider_role": {
+                  "type": "string"
+                },
+                "agreement_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "cash_price": {
+                  "type": "number"
+                },
+                "initial_payment": {
+                  "type": "number"
+                },
+                "number_of_payments": {
+                  "type": "integer"
+                },
+                "term": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "schedule": {
+                  "minItems": 1
+                },
+                "total_payable": {
+                  "type": "number"
+                },
+                "eligibility": {
+                  "properties": {
+                    "confirmed": {
+                      "const": true
+                    }
+                  }
+                },
+                "approval_required": {
+                  "type": "boolean"
+                },
+                "early_repayment_terms": {
+                  "type": "string"
+                },
+                "late_payment_terms": {
+                  "type": "string"
+                },
+                "discount_compatibility": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "matcapital_policy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validity": {
+            "$ref": "#/$defs/validity"
+          },
+          "verification": {
+            "$ref": "#/$defs/verification"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "active",
+              "needs_review",
+              "stale",
+              "expired",
+              "disabled"
+            ]
+          },
+          "quote_eligible": {
+            "type": "boolean"
+          },
+          "eligible_offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "capital_type": {
+            "enum": [
+              "federal",
+              "regional",
+              null
+            ]
+          },
+          "education_provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contract_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "eligible_service_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_offer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "full_payment_allowed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "partial_payment_allowed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "personal_topup_terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "installment_remainder_terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discount_compatibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "access_before_funds_received": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eligibility": {
+            "$ref": "#/$defs/eligibility"
+          }
+        },
+        "required": [
+          "id",
+          "validity",
+          "verification",
+          "source",
+          "status",
+          "quote_eligible",
+          "eligible_offer_ids",
+          "capital_type",
+          "education_provider",
+          "contract_url",
+          "eligible_service_description",
+          "price_offer_ids",
+          "full_payment_allowed",
+          "partial_payment_allowed",
+          "personal_topup_terms",
+          "installment_remainder_terms",
+          "discount_compatibility",
+          "access_before_funds_received",
+          "eligibility"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "active"
+                },
+                "verification": {
+                  "properties": {
+                    "status": {
+                      "const": "verified"
+                    },
+                    "conditions_confirmed": {
+                      "const": true
+                    },
+                    "open_questions": {
+                      "maxItems": 0
+                    }
+                  }
+                },
+                "validity": {
+                  "properties": {
+                    "verified_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "revalidate_after": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "quote_eligible": {
+                  "const": true
+                }
+              },
+              "required": [
+                "quote_eligible"
+              ]
+            },
+            "then": {
+              "properties": {
+                "eligible_offer_ids": {
+                  "minItems": 1
+                },
+                "capital_type": {
+                  "type": "string"
+                },
+                "education_provider": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contract_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "eligible_service_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "price_offer_ids": {
+                  "minItems": 1
+                },
+                "discount_compatibility": {
+                  "type": "string"
+                },
+                "eligibility": {
+                  "properties": {
+                    "confirmed": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "observation": {
+        "type": "object",
+        "required": [
+          "observation_id",
+          "source_id",
+          "checked_at",
+          "amount_displayed",
+          "scope",
+          "source",
+          "status",
+          "quote_eligible"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "amount_displayed": {
+            "type": "number",
+            "minimum": 0
+          },
+          "scope": {
+            "$ref": "#/$defs/scope"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "source_id",
+              "url",
+              "locator"
+            ]
+          },
+          "status": {
+            "const": "observation_only"
+          },
+          "quote_eligible": {
+            "const": false
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "offers": [],
+  "promotions": [],
+  "payment_plans": [],
+  "matcapital_policies": [],
+  "public_statements": [
+    {
+      "statement_id": "COM-S01",
+      "topic": "installment_advertisement",
+      "market": "RU",
+      "source_id": "LW11",
+      "checked_at": "2026-11-29",
+      "customer_use": "qualified_source_statement_only",
+      "contains_confirmed_individual_offer": false,
+      "statement": "На официальном сайте школы заявлена рассрочка 0% без переплаты.",
+      "qualification": "Для выбранного тарифа необходимо подтвердить поставщика рассрочки, договор, график, первоначальный взнос, итоговую сумму, дополнительные услуги и критерии доступности. Одобрение не обещается.",
+      "requires_fresh_source_for_current_claim": true
+    },
+    {
+      "statement_id": "COM-S02",
+      "topic": "family_and_group_terms",
+      "market": "RU",
+      "source_id": "LW11",
+      "checked_at": "2026-11-29",
+      "customer_use": "qualified_source_statement_only",
+      "contains_confirmed_individual_offer": false,
+      "statement": "Школа публично упоминает семейные и групповые условия.",
+      "qualification": "Размер скидки, число участников, одинаковость тарифов, применимость к продлению и сочетание с акциями здесь не подтверждены. Общая сумма рассчитывается по каждому ребёнку и подтверждённым условиям.",
+      "requires_fresh_source_for_current_claim": true
+    },
+    {
+      "statement_id": "COM-S03",
+      "topic": "matcapital",
+      "market": "RU",
+      "source_id": "LW06",
+      "supporting_source_ids": [
+        "LW05",
+        "LW07"
+      ],
+      "checked_at": "2026-11-29",
+      "customer_use": "qualified_source_statement_only",
+      "contains_confirmed_individual_offer": false,
+      "statement": "Школа сообщает об оплате материнским капиталом с оформлением отдельного образовательного договора.",
+      "qualification": "Это не подтверждение оплаты любой услуги доступа по любой цене. Тариф, договор, итоговую стоимость, скидки и возможную личную доплату нужно проверить отдельно.",
+      "requires_fresh_source_for_current_claim": true
+    },
+    {
+      "statement_id": "COM-S04",
+      "topic": "international_payment_in_parts",
+      "market": "INTL",
+      "source_id": "LW19",
+      "checked_at": "2026-11-29",
+      "customer_use": "qualified_source_statement_only",
+      "contains_confirmed_individual_offer": false,
+      "statement": "На международной странице выпускных тарифов упоминается оплата частями.",
+      "qualification": "Это не подтверждает российскую рассрочку 0%, конкретный сервис, срок, валюту расчёта, доступность для любой страны или отсутствие конвертации.",
+      "requires_fresh_source_for_current_claim": true
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "P-PRICE01",
+      "source_id": "PW04",
+      "checked_at": "2026-11-29",
+      "market": "RU",
+      "tariff": "Базовый без ОГЭ",
+      "grade": 9,
+      "amount_displayed": 27000,
+      "currency": "RUB",
+      "currency_symbol": "₽",
+      "period": "год",
+      "gia": false,
+      "academic_year": null,
+      "year_options_visible": [],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "RU",
+        "currency": "RUB",
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Базовый без ОГЭ",
+        "duration": {
+          "label": "год",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": false,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW04",
+        "url": "https://hss.center/graduates",
+        "locator": "Карточка «Базовый без ОГЭ», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE02",
+      "source_id": "PW04",
+      "checked_at": "2026-11-29",
+      "market": "RU",
+      "tariff": "Базовый с ОГЭ",
+      "grade": 9,
+      "amount_displayed": 125000,
+      "currency": "RUB",
+      "currency_symbol": "₽",
+      "period": "год",
+      "gia": true,
+      "academic_year": null,
+      "year_options_visible": [],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "RU",
+        "currency": "RUB",
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Базовый с ОГЭ",
+        "duration": {
+          "label": "год",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": true,
+          "exam": "OGE",
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW04",
+        "url": "https://hss.center/graduates",
+        "locator": "Карточка «Базовый с ОГЭ», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE03",
+      "source_id": "PW04",
+      "checked_at": "2026-11-29",
+      "market": "RU",
+      "tariff": "Классный выпускник с ОГЭ",
+      "grade": 9,
+      "amount_displayed": 150000,
+      "currency": "RUB",
+      "currency_symbol": "₽",
+      "period": "год",
+      "gia": true,
+      "academic_year": null,
+      "year_options_visible": [],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "RU",
+        "currency": "RUB",
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Классный выпускник с ОГЭ",
+        "duration": {
+          "label": "год",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": true,
+          "exam": "OGE",
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW04",
+        "url": "https://hss.center/graduates",
+        "locator": "Карточка «Классный выпускник с ОГЭ», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE04",
+      "source_id": "PW04",
+      "checked_at": "2026-11-29",
+      "market": "RU",
+      "tariff": "Персональный",
+      "grade": 9,
+      "amount_displayed": 250000,
+      "currency": "RUB",
+      "currency_symbol": "₽",
+      "period": "год",
+      "gia": null,
+      "academic_year": null,
+      "year_options_visible": [],
+      "selected_year_verified": false,
+      "price_qualifier": "от",
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "RU",
+        "currency": "RUB",
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Персональный",
+        "duration": {
+          "label": "год",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": null,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW04",
+        "url": "https://hss.center/graduates",
+        "locator": "Карточка «Персональный», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE05",
+      "source_id": "PW10",
+      "checked_at": "2026-11-29",
+      "market": "INTL",
+      "tariff": "Классный",
+      "grade": 2,
+      "amount_displayed": 920,
+      "currency": null,
+      "currency_symbol": "$",
+      "period": "учебный период; на общей странице сентябрь–май",
+      "gia": false,
+      "academic_year": null,
+      "year_options_visible": [
+        "2026/2027",
+        "2027/2028"
+      ],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "INTL",
+        "currency": null,
+        "grade": 2,
+        "academic_year": null,
+        "tariff": "Классный",
+        "duration": {
+          "label": "учебный период; на общей странице сентябрь–май",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": false,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW10",
+        "url": "https://www.edpalm-school.online/product-page/классный-2-класс",
+        "locator": "Карточка «Классный», 2 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation",
+        "settlement_currency_iso_code"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE06",
+      "source_id": "PW11",
+      "checked_at": "2026-11-29",
+      "market": "INTL",
+      "tariff": "Классный",
+      "grade": 8,
+      "amount_displayed": 1200,
+      "currency": null,
+      "currency_symbol": "$",
+      "period": "учебный период; на общей странице сентябрь–май",
+      "gia": false,
+      "academic_year": null,
+      "year_options_visible": [
+        "2026/2027",
+        "2027/2028"
+      ],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "INTL",
+        "currency": null,
+        "grade": 8,
+        "academic_year": null,
+        "tariff": "Классный",
+        "duration": {
+          "label": "учебный период; на общей странице сентябрь–май",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": false,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW11",
+        "url": "https://www.edpalm-school.online/product-page/классный-8-класс",
+        "locator": "Карточка «Классный», 8 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation",
+        "settlement_currency_iso_code"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE07",
+      "source_id": "PW12",
+      "checked_at": "2026-11-29",
+      "market": "INTL",
+      "tariff": "Базовый с ГИА",
+      "grade": 9,
+      "amount_displayed": 1600,
+      "currency": null,
+      "currency_symbol": "$",
+      "period": "год; доступ сентябрь–май",
+      "gia": true,
+      "academic_year": null,
+      "year_options_visible": [
+        "2026/2027",
+        "2027/2028"
+      ],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "INTL",
+        "currency": null,
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Базовый с ГИА",
+        "duration": {
+          "label": "год; доступ сентябрь–май",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": true,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW12",
+        "url": "https://www.edpalm-school.online/product-page/базовый-с-гиа-9-класс",
+        "locator": "Карточка «Базовый с ГИА», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation",
+        "settlement_currency_iso_code"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    },
+    {
+      "observation_id": "P-PRICE08",
+      "source_id": "PW13",
+      "checked_at": "2026-11-29",
+      "market": "INTL",
+      "tariff": "Классный с ГИА",
+      "grade": 9,
+      "amount_displayed": 1900,
+      "currency": null,
+      "currency_symbol": "$",
+      "period": "год",
+      "gia": true,
+      "academic_year": null,
+      "year_options_visible": [
+        "2026/2027",
+        "2027/2028"
+      ],
+      "selected_year_verified": false,
+      "price_qualifier": null,
+      "status": "observation_only",
+      "safe_for_customer_quote": false,
+      "reason": "Не подтверждена связка цены с выбранным учебным годом и полной комплектацией; это наблюдение, не утверждённый прайс.",
+      "quote_eligible": false,
+      "sku_key": null,
+      "scope": {
+        "market": "INTL",
+        "currency": null,
+        "grade": 9,
+        "academic_year": null,
+        "tariff": "Классный с ГИА",
+        "duration": {
+          "label": "год",
+          "unit": null,
+          "quantity": null,
+          "access_start": null,
+          "access_end": null,
+          "confirmed": false
+        },
+        "attestation": "unknown",
+        "GIA": {
+          "included": true,
+          "exam": null,
+          "coverage": null,
+          "confirmed": false
+        },
+        "services": {
+          "included": [],
+          "excluded": [],
+          "complete": false
+        },
+        "contract_type": null,
+        "provider_name": null,
+        "provider_identifier": null
+      },
+      "source": {
+        "source_id": "PW13",
+        "url": "https://www.edpalm-school.online/product-page/классный-с-гиа-9-класс",
+        "locator": "Карточка «Классный с ГИА», 9 класс; состояние выбора учебного года не подтверждено",
+        "checked_at": "2026-11-29"
+      },
+      "verification_gaps": [
+        "selected_academic_year",
+        "confirmed_duration",
+        "attestation_scope",
+        "GIA_scope",
+        "complete_services",
+        "contract_and_provider",
+        "price_kind_and_eligibility",
+        "validity_and_revalidation",
+        "settlement_currency_iso_code"
+      ],
+      "effective_at": null,
+      "expires_at": null,
+      "verified_at": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "PW04",
+      "title": "Программы для выпускников",
+      "url": "https://hss.center/graduates",
+      "checked_at": "2026-11-29",
+      "evidence": [
+        "На странице разделены варианты выпускных программ и упомянута подготовка, платформа и сопровождение.",
+        "В наблюдаемом наборе карточек 9 класса показаны рублёвые цены; учебный год к ним в извлечении не привязан."
+      ],
+      "limitations": [
+        "Не доказаны проценты поступления и результатов; не используются как гарантия.",
+        "Наличие рекламного списка ППЭ не является подтверждением статуса конкретной площадки на конкретный год.",
+        "Состав подготовки сверяется по предметам и году; название «с ГИА» само по себе не означает предметные уроки."
+      ]
+    },
+    {
+      "source_id": "PW10",
+      "title": "Товар «Классный 2 класс»",
+      "url": "https://www.edpalm-school.online/product-page/классный-2-класс",
+      "checked_at": "2026-11-29",
+      "evidence": [
+        "Открыта товарная карточка 2 класса с ценой 920 долларов и вариантами учебного года 2026/2027 и 2027/2028."
+      ],
+      "limitations": [
+        "В извлечении не установлено выбранное значение года; цена остаётся наблюдением.",
+        "Описание включает шаблонные упоминания ГИА и профориентации 8–11, неприменимые автоматически ко 2 классу.",
+        "Символ $ не заменяет подтверждение валюты расчёта в оферте/заказе."
+      ]
+    },
+    {
+      "source_id": "PW11",
+      "title": "Товар «Классный 8 класс»",
+      "url": "https://www.edpalm-school.online/product-page/классный-8-класс",
+      "checked_at": "2026-11-29",
+      "evidence": [
+        "Открыта товарная карточка 8 класса с ценой 1200 долларов и вариантами учебного года 2026/2027 и 2027/2028."
+      ],
+      "limitations": [
+        "Выбранный год не установлен; шаблонный состав нельзя без проверки считать специфичным для этого товара.",
+        "Это не подтверждение включённого курса ранней подготовки к ОГЭ."
+      ]
+    },
+    {
+      "source_id": "PW12",
+      "title": "Товар «Базовый с ГИА 9 класс»",
+      "url": "https://www.edpalm-school.online/product-page/базовый-с-гиа-9-класс",
+      "checked_at": "2026-11-29",
+      "evidence": [
+        "Заголовок и поле класса подтверждают 9 класс; цена 1600 долларов; варианты года 2026/2027 и 2027/2028.",
+        "Карточка перечисляет материалы, тренажёры и организационное сопровождение ГИА."
+      ],
+      "limitations": [
+        "Не установлено выбранное значение года. Страница не подтверждает включённую регулярную предметную подготовку с учителем.",
+        "Символ $ не заменяет подтверждение валюты расчёта."
+      ]
+    },
+    {
+      "source_id": "PW13",
+      "title": "Товар «Классный с ГИА 9 класс»",
+      "url": "https://www.edpalm-school.online/product-page/классный-с-гиа-9-класс",
+      "checked_at": "2026-11-29",
+      "evidence": [
+        "Заголовок и поле класса подтверждают 9 класс; цена 1900 долларов; варианты года 2026/2027 и 2027/2028.",
+        "Карточка перечисляет наставника, онлайн-встречи, обратную связь по заданию дня и сопровождение ГИА."
+      ],
+      "limitations": [
+        "Выбранный год, расписание и часы предметной подготовки не установлены. Общее наполнение требует проверки по выбранному пакету.",
+        "Повторная карточка на странице выпускников ведёт сюда же; не считать её доказательством тарифа 11 класса."
+      ]
+    },
+    {
+      "source_id": "LW04",
+      "title": "Публичная оферта ООО ЭДПАЛМ на доступ к платформе",
+      "url": "https://cdn.sanity.io/files/701h9hd2/production/1a7e2d8bdf1c91206e647e9bfbecb4f006808e0e.pdf",
+      "checked_at": "2026-11-29",
+      "locator": "п.1.1,2.1,4.2,5.2–5.3,6.4.1,10.2,11",
+      "evidence": "Исполнитель ООО ЭДПАЛМ7708408255; предмет — доступ к платформе; п 5.2.1–2 условия документов и удовлетворительных оценок; п 5.3 исключает зачисление и аттестацию из услуги доступа; п 4.2 изменение цены без доплаты при 100% предоплате; п 6.4.1 гостевой доступ.",
+      "limitations": "Нельзя превращать текст условий в заключение об их законности/исполнимости или отказать в возврате без рассмотрения. На /sveden есть и другой PDF по прямому пути,7 стр; в работе приоритет у PDF со страницы оферты,6 стр."
+    },
+    {
+      "source_id": "LW05",
+      "title": "Образец договора платных образовательных услуг с оплатой маткапиталом",
+      "url": "https://hss.center/legal/dogovor-platnyh-uslug.pdf",
+      "checked_at": "2026-11-29",
+      "locator": "стр.1; п.1.1,4.2.3,6.1–6.6,7",
+      "evidence": "Исполнитель ЦПСО; дополнительная общеразвивающая программа; платёж СФР одним платежом; договор требует подачи документов в 10 дней, предусматривает 30 дней до оплаты с возможным продлением соглашением.",
+      "limitations": "Шаблон без суммы и индивидуальных дат; не универсальный договор всех тарифов. Указанные сроки договорные, не обещание срока работы СФР. Условия расторжения не интерпретированы как отказ в законном возврате."
+    },
+    {
+      "source_id": "LW06",
+      "title": "Маткапитал — пояснение школы",
+      "url": "https://hss.center/longrids/matkapital-oplata",
+      "checked_at": "2026-11-29",
+      "locator": "заголовок и вступление",
+      "evidence": "Школа сообщает возможность оплаты тарифов материнским капиталом и оформление отдельного договора; советует учитывать время оформления.",
+      "limitations": "На странице старые элементы навигации 2025/26, нет полной матрицы тарифов/стоимости/скидок. Фраза любой тариф не заменяет проверку конкретного договора."
+    },
+    {
+      "source_id": "LW07",
+      "title": "СФР — материнский капитал на образование",
+      "url": "https://sfr.gov.ru/grazhdanam/semyam_s_detmi/materinskij_kapital/obrazovanie",
+      "checked_at": "2026-11-29",
+      "locator": "Общая информация; Необходимые документы",
+      "evidence": "Образование любого ребёнка семьи; возраст к началу не превысил 25 лет; сертификатный ребёнок достиг 3 лет, кроме дошкольного; российский лицензированный поставщик соответствующих образовательных услуг; договор и заявление на средства/часть.",
+      "limitations": "Общие федеральные правила не подтверждают пригодность произвольного IT-доступа или конкретную скидку школы. Региональный капитал не охвачен."
+    },
+    {
+      "source_id": "LW08",
+      "title": "ФНС — социальный вычет на обучение",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_ob/",
+      "checked_at": "2026-11-29",
+      "locator": "Общая информация; Документы; Как получить вычет",
+      "evidence": "Обучение ребёнка до 24 лет по очной форме; с 2024 лимит расходов 110000 рублей на ребёнка суммарно обоим родителям; с 2024 справка об оплате либо сведения от организации; при наличии права и фактических расходов.",
+      "limitations": "Это лимит расходов, не возврат 110000. Не даёт автоматического права по любой оферте EdPalm, не гарантирует 13% от всей цены."
+    },
+    {
+      "source_id": "LW10",
+      "title": "ФНС — материалы 2026 о вычетах",
+      "url": "https://www.nalog.gov.ru/html/sites/www.rn77.nalog.ru/2026/2kv2026/materialy%20preza/tsmd.pdf",
+      "checked_at": "2026-11-29",
+      "locator": "Раздел 2 Расходы на оплату обучения",
+      "evidence": "Раздел об образовании исключает вычет на расходы, оплаченные материнским капиталом.",
+      "limitations": "Использован только подтверждённый тезис о маткапитале. В презентации есть неточные подписи к формам справок; они не перенесены."
+    },
+    {
+      "source_id": "LW11",
+      "title": "Главная страница EdPalm РФ",
+      "url": "https://hss.center/",
+      "checked_at": "2026-11-29",
+      "locator": "Оплата; Удобно и выгодно",
+      "evidence": "Публично заявлены рассрочка 0% без переплат, маткапитал, налоговый вычет, семейные/групповые условия, бесплатный гостевой доступ.",
+      "limitations": "Маркетинговые формулировки. Не раскрыты банк/сервис/полный график рассрочки.13% не универсальная налоговая гарантия."
+    },
+    {
+      "source_id": "LW19",
+      "title": "Международные тарифы выпускников",
+      "url": "https://www.edpalm-school.online/vipusknik",
+      "checked_at": "2026-11-29",
+      "locator": "Зарубежные ППЭ; Выбери маршрут",
+      "evidence": "Публично заявлены зарубежные ППЭ в 3 странах и оплата тарифов частями.",
+      "limitations": "Не подтверждены регламенты ППЭ, условия рассрочки;97% признания и 99.5% поступления безметодики неиспользованы."
+    },
+    {
+      "source_id": "LW20",
+      "title": "Безопасность обработки платежей",
+      "url": "https://hss.center/legal/bezopasnost-platezhey",
+      "checked_at": "2026-11-29",
+      "locator": "Описание оплаты картой",
+      "evidence": "Назван процессинговый центр Paygine; предусмотрен возврат карточной оплаты на исходную карту.",
+      "limitations": "Не подтверждает, что Paygine выдаёт рассрочку. Наличие процессинга не гарантирует прохождение любой иностранной карты или нулевую конверсию."
+    },
+    {
+      "source_id": "U",
+      "title": "Прямые решения пользователя в текущем диалоге",
+      "locator": "U03: коммерческие переменные отдельно, ежедневное обновление как требование; U04: максимум только для идентичных предложений; U07: оформление и оплата через человека",
+      "evidence": "Правила проекта, не публичная ценовая политика школы."
+    }
+  ],
+  "unresolved_commercial_questions": [
+    {
+      "id": "COM-G01",
+      "related_gap_ids": [
+        "L-G11"
+      ],
+      "question": "Какой источник школа утверждает как актуальный прайс и какой учебный год, срок доступа, состав услуг и договор относятся к каждой цене?",
+      "blocks": "publication_of_price_offers"
+    },
+    {
+      "id": "COM-G02",
+      "related_gap_ids": [
+        "L-G11"
+      ],
+      "question": "Какая ISO-валюта расчёта у международных карточек; от чего зависят страна оплаты, допустимые карты и дополнительные комиссии?",
+      "blocks": "international_price_quotes"
+    },
+    {
+      "id": "COM-G03",
+      "related_gap_ids": [],
+      "question": "Где опубликованы текущие акции, семейные и групповые скидки: величина, сроки, база расчёта, условия продления, совместимость, промокоды и правила округления?",
+      "blocks": "specific_discount_or_combined_total"
+    },
+    {
+      "id": "COM-G04",
+      "related_gap_ids": [
+        "L-G08"
+      ],
+      "question": "Кто предоставляет 0% и каковы полные условия для каждого рынка и предложения?",
+      "blocks": "installment_schedule_and_individual_zero_overpayment_claim"
+    },
+    {
+      "id": "COM-G05",
+      "related_gap_ids": [
+        "L-G09"
+      ],
+      "question": "Каковы цена и скидки при маткапитале, подходящие договоры и услуги, полная/частичная оплата и возможность рассрочки остатка?",
+      "blocks": "matcapital_specific_price_and_combination_claim"
+    },
+    {
+      "id": "COM-G06",
+      "related_gap_ids": [
+        "L-G05"
+      ],
+      "question": "Какова полная смета услуг с ГИА и зарубежного маршрута, включая возможные сторонние расходы?",
+      "blocks": "all_in_exam_route_total"
+    },
+    {
+      "id": "COM-G07",
+      "related_gap_ids": [
+        "L-G11"
+      ],
+      "question": "Как фиксируется стоимость при частичной оплате, рассрочке, продлении и переходе между тарифами; есть ли утверждённый календарь изменений?",
+      "blocks": "price_freeze_or_annual_indexation_promise"
+    },
+    {
+      "id": "COM-G08",
+      "related_gap_ids": [
+        "L-G11"
+      ],
+      "question": "Кто утверждает источники и спорные предложения, какова допустимая давность цены и какой процесс действует при ошибке обновления?",
+      "blocks": "automatic_price_publication_configuration"
+    }
+  ],
+  "notes": [
+    "Восемь наблюдений перенесены из product_price_observations.json; это не полный каталог и не результат ежедневного парсера.",
+    "Все наблюдения запрещены для озвучивания как текущие предложения. Пустые offers/promotions/payment_plans/matcapital_policies означают отсутствие подготовленных к публикации записей, а не отсутствие услуг у школы.",
+    "Символ $ сохранён как наблюдавшийся символ. USD и другой код валюты не назначены.",
+    "Опции 2026/2027 и 2027/2028 сохранены; выбранный год не установлен и не угадан.",
+    "Нет подтверждённого в этом наборе ценового предложения 11 класса. Повторная кнопка, открывшая 9 класс, не создаёт товар 11 класса.",
+    "Старые цены, Белая пятница, проценты скидок, Split и другие исторические условия не импортировались в активные записи.",
+    "Открытые страницы Paygine подтверждают процессинг платежей, но не поставщика рассрочки.",
+    "Семь дней бесплатного гостевого доступа — отдельная возможность знакомства, не нулевая годовая цена платного обучения."
+  ]
+}

@@ -1,0 +1,746 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "user": "Добрый вечер",
+   "assistant": "Добрый вечер! Я ИИ-консультант EdPalm. Чем могу помочь?",
+   "state_before": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "state_after": {
+    "stage": "entry",
+    "request_kind": "information",
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 729,
+      "history": 12,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 3824,
+     "completion_tokens": 42,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.08
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 729,
+      "history": 12,
+      "tool_results": 142,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 3876,
+     "completion_tokens": 27,
+     "tool_calls": [],
+     "elapsed_seconds": 2.42
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 0,
+    "vector": 0,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 2,
+   "user": "Хотели к вам устроить мальчика",
+   "assistant": "Подскажу, с чего начать. В какой класс планируете устроить мальчика?",
+   "state_before": {
+    "stage": "entry",
+    "request_kind": "information",
+    "readiness": null,
+    "lead_temperature": null,
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": null
+   },
+   "state_after": {
+    "stage": "qualification",
+    "request_kind": "sales",
+    "readiness": null,
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": "Уточнить класс ребёнка для подбора подходящего формата обучения"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 12999,
+      "history": 97,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 7781,
+     "completion_tokens": 161,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.23
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 12999,
+      "history": 97,
+      "tool_results": 269,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8092,
+     "completion_tokens": 32,
+     "tool_calls": [],
+     "elapsed_seconds": 2.56
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 3,
+   "user": "В восьмой, вот прямо сейчас, но мы немного сомневаемся по вашей школе",
+   "assistant": "Понимаю: речь о зачислении в 8 класс сейчас, и сомнения важно прояснить до выбора. Что именно вас смущает — качество обучения, аттестация и документы, формат занятий или что-то другое?",
+   "state_before": {
+    "stage": "qualification",
+    "request_kind": "sales",
+    "readiness": null,
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [],
+    "next_step": "Уточнить класс ребёнка для подбора подходящего формата обучения"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в школе; причина сомнений пока не уточнена",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно вызывает сомнения, и ответить по существу"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14021,
+      "history": 234,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8612,
+     "completion_tokens": 200,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.34
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14021,
+      "history": 234,
+      "tool_results": 584,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9167,
+     "completion_tokens": 74,
+     "tool_calls": [],
+     "elapsed_seconds": 3.12
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 4,
+   "user": "Качество обучения и документы, вообще не представляем, как само обучение выглядит, мне кажется наш ребёнок будет плохо учиться самостоятельно",
+   "assistant": "Это важные вопросы — особенно если ребёнку трудно организовать занятия самому.\n\nВ онлайн-формате часть работы всё равно выполняется самостоятельно. В варианте с расписанием и наставником есть больше структуры и регулярного взаимодействия; интерактивные материалы и обратная связь могут поддержать интерес, но не гарантируют, что ребёнок сразу станет заниматься без напоминаний. Поэтому разумно сначала вместе посмотреть гостевой урок и задания: так вы увидите, как устроено обучение и как сын на него реагирует.\n\nПо документам важно различать доступ к учебным материалам и официальное оформление обучения: аттестация — отдельная часть, а её правила и возможность зачисления нужно подтвердить для вашей ситуации. Не присылайте пока личные документы. Подскажите, пожалуйста, в какой стране вы живёте? Это влияет на то, какие условия оформления нужно проверить.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в школе; причина сомнений пока не уточнена",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно вызывает сомнения, и ответить по существу"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить формат обучения и общие различия между учебными материалами и официальной аттестацией; уточнить страну и документы только для проверки конкретного оформления"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14930,
+      "history": 559,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8696,
+     "completion_tokens": 312,
+     "tool_calls": [
+      "search_school_knowledge",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 6.28
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14930,
+      "history": 559,
+      "tool_results": 13871,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 13563,
+     "completion_tokens": 236,
+     "tool_calls": [],
+     "elapsed_seconds": 5.52
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 5,
+   "user": "А какие цены вообще, какие тарифы, вот у вас несколько видно тарифов",
+   "assistant": "Основное различие — в объёме помощи с организацией учёбы:\n\n- **«Базовый»** — семья сама выбирает занятия и помогает ребёнку держать учебный ритм; EdPalm предоставляет платформу и решает вопросы аттестации.\n- **«Классный»** — добавляет расписание, задания, наставника и общение с классом. С учётом ваших опасений насчёт самостоятельности я бы в первую очередь рассматривал его: наставник помогает организовать работу, но не занимается с ребёнком индивидуально каждый день.\n- **«Персональный»** — предполагает отдельного менеджера и индивидуальный маршрут; по вашему описанию пока неясно, нужна ли именно такая координация.\n\nАктуальные цены для 8 класса сейчас подтвердить не могу: в доступных предложениях нет проверенной суммы. Стоимость зависит от рынка, учебного года и комплектации. В какой стране планируете оформлять обучение? Тогда можно будет проверить подходящие условия и заодно уточнить, как устроено зачисление и аттестация для вашей ситуации.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить формат обучения и общие различия между учебными материалами и официальной аттестацией; уточнить страну и документы только для проверки конкретного оформления"
+   },
+   "state_after": {
+    "stage": "recommendation",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Сопоставить формат с необходимым сопровождением и проверить коммерческие условия после уточнения рынка"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14840,
+      "history": 1485,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9323,
+     "completion_tokens": 22,
+     "tool_calls": [
+      "search_commercial_offers"
+     ],
+     "elapsed_seconds": 2.72
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14840,
+      "history": 1485,
+      "tool_results": 45,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9050,
+     "completion_tokens": 76,
+     "tool_calls": [
+      "search_school_knowledge"
+     ],
+     "elapsed_seconds": 3.17
+    },
+    {
+     "call": 3,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14840,
+      "history": 1485,
+      "tool_results": 12694,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 13121,
+     "completion_tokens": 226,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.11
+    },
+    {
+     "call": 4,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14840,
+      "history": 1485,
+      "tool_results": 13399,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 13577,
+     "completion_tokens": 296,
+     "tool_calls": [],
+     "elapsed_seconds": 6.17
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 6,
+   "user": "Дорого, можем ли мы дешевле?",
+   "assistant": "Да, можно рассмотреть более самостоятельный вариант — например, «Базовый», если вы готовы сами помогать сыну планировать занятия и следить за учебным ритмом. Но тогда поддержки наставника из «Классного» не будет, поэтому важно не сэкономить на той помощи, которая ему нужна.\n\nТочную цену для 8 класса пока подтвердить не могу: проверенных предложений нет, а условия зависят от страны и учебного года. В какой стране планируете оформлять обучение?",
+   "state_before": {
+    "stage": "recommendation",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Сопоставить формат с необходимым сопровождением и проверить коммерческие условия после уточнения рынка"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Стоимость кажется высокой; хочет понять, можно ли дешевле",
+      "status": "open"
+     },
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Сравнить более самостоятельный вариант и выяснить, какую поддержку семья готова обеспечить сама; уточнить страну для проверки цены и оформления"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14394,
+      "history": 2400,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9346,
+     "completion_tokens": 257,
+     "tool_calls": [
+      "search_commercial_offers",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.59
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14394,
+      "history": 2400,
+      "tool_results": 747,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10045,
+     "completion_tokens": 138,
+     "tool_calls": [],
+     "elapsed_seconds": 5.0
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 7,
+   "user": "А вдруг он вообще не будет заниматься?",
+   "assistant": "Такой риск есть: онлайн-формат сам по себе не гарантирует, что ребёнок будет заниматься. В «Классном» наставник помогает поддерживать учебный ритм и обсуждать трудности, а задания, обратная связь и общение с другими ребятами дают точки опоры. Но постоянный контроль и мгновенное уведомление о каждом пропуске обещать нельзя; в начале семье, возможно, придётся помочь наладить расписание.\n\nЧтобы не решать вслепую, можно сначала вместе с сыном посмотреть гостевой урок и попробовать задание — и оценить, насколько ему понятен такой формат. Что ему сейчас труднее всего: начать заниматься, разобраться в темах или продолжать без напоминаний?",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Стоимость кажется высокой; хочет понять, можно ли дешевле",
+      "status": "open"
+     },
+     {
+      "text": "Сомневаются в качестве обучения; опасаются, что ребёнок не справится с самостоятельной учёбой",
+      "status": "open"
+     },
+     {
+      "text": "Не понимают, какие документы и как оформляются",
+      "status": "open"
+     }
+    ],
+    "next_step": "Сравнить более самостоятельный вариант и выяснить, какую поддержку семья готова обеспечить сама; уточнить страну для проверки цены и оформления"
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Опасаются, что ребёнок не будет заниматься самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить механизмы поддержки и предложить оценить формат обучения до покупки; затем уточнить страну для проверки цены и документов."
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 15075,
+      "history": 2786,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10028,
+     "completion_tokens": 206,
+     "tool_calls": [
+      "search_school_knowledge",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.56
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 15075,
+      "history": 2786,
+      "tool_results": 13439,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 14762,
+     "completion_tokens": 205,
+     "tool_calls": [],
+     "elapsed_seconds": 4.91
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 8,
+   "user": "Нужно подумать, обсужу с женой",
+   "assistant": "Конечно, обсудите спокойно. Коротко для семьи: обучение на платформе во многом самостоятельное. В «Классном» наставник помогает организовать занятия, но не занимается с ребёнком индивидуально каждый день и не гарантирует, что он будет учиться без напоминаний. Чтобы оценить формат до покупки, можно вместе с сыном попробовать гостевой урок и задание.\n\nКогда определитесь, вернёмся к подходящему тарифу и проверим цену и условия оформления для вашей страны.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Опасаются, что ребёнок не будет заниматься самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить механизмы поддержки и предложить оценить формат обучения до покупки; затем уточнить страну для проверки цены и документов."
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Опасаются, что ребёнок не будет заниматься самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Дать короткое резюме для обсуждения в семье: формат предполагает самостоятельную работу с поддержкой; предложить попробовать гостевой доступ и вернуться к условиям выбранного тарифа; не обещать напоминание."
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 13811,
+      "history": 3202,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9432,
+     "completion_tokens": 171,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.41
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 13811,
+      "history": 3202,
+      "tool_results": 528,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9140,
+     "completion_tokens": 138,
+     "tool_calls": [],
+     "elapsed_seconds": 3.49
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  },
+  {
+   "turn": 9,
+   "user": "Давайте оформлять, что делать?",
+   "assistant": "Передала ваш запрос менеджеру, чтобы помочь с дальнейшими шагами и оформлением.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Опасаются, что ребёнок не будет заниматься самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Дать короткое резюме для обсуждения в семье: формат предполагает самостоятельную работу с поддержкой; предложить попробовать гостевой доступ и вернуться к условиям выбранного тарифа; не обещать напоминание."
+   },
+   "state_after": {
+    "stage": "handoff",
+    "request_kind": "sales",
+    "readiness": "ready_to_buy",
+    "lead_temperature": "warm",
+    "country": null,
+    "open_questions": [],
+    "objections": [
+     {
+      "text": "Опасаются, что ребёнок не будет заниматься самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Передача специалисту для согласования класса, учебного года, тарифа, состава услуг, итоговой суммы и оформления"
+   },
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14735,
+      "history": 2689,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9220,
+     "completion_tokens": 121,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 3.69
+    },
+    {
+     "call": 2,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14735,
+      "history": 2689,
+      "tool_results": 401,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10093,
+     "completion_tokens": 265,
+     "tool_calls": [
+      "request_human_handoff"
+     ],
+     "elapsed_seconds": 5.45
+    },
+    {
+     "call": 3,
+     "chars": {
+      "system_prompt": 8277,
+      "state_and_rag": 14735,
+      "history": 2689,
+      "tool_results": 524,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9739,
+     "completion_tokens": 64,
+     "tool_calls": [],
+     "elapsed_seconds": 2.62
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   }
+  }
+ ],
+ "handoff_events": [
+  {
+   "manager_chat": 555000111,
+   "card": "Клиент Telegram ID: 700000001\nКонтакт: tg://user?id=700000001\nДоступность контакта не гарантирована.\nПричина: Клиент готов оформить обучение и просит объяснить следующий шаг.\nКраткое описание:\nСитуация: готовность к оформлению, стадия передачи специалисту. Потребность: обучение сына в 8 классе; страна и учебный год неизвестны. Тариф не подтверждён: обсуждались «Классный» (наставник помогает с организацией, но обучение во многом самостоятельное) и более самостоятельный вариант «Базовый»; клиент ранее беспокоился, что ребёнок может не заниматься, и спрашивал о снижении цены. Актуальная цена и коммерческие условия не проверены. Открытые вопросы: страна, учебный год, выбранный тариф и точный состав; согласовать итоговую сумму и порядок оформления. Следующий шаг: специалист уточняет эти данные и проверяет условия до оплаты.\nТемпература: warm\nБалл: не указан\nСрочность: не указана\nЗаметка: нет\nПолнота: 1/4 (класс, страна, потребность, готовность к передаче)"
+  }
+ ],
+ "totals": {
+  "llm_calls": 21,
+  "input_tokens": 200487,
+  "output_tokens": 3269,
+  "rag": {
+   "search_calls": 8,
+   "vector": 8,
+   "fts": 0,
+   "fts_fallback": 0,
+   "errors": 0
+  }
+ }
+}

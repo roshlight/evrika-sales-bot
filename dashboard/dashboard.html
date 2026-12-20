@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdPalm — дашборд продаж</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1420; color: #e6eaf2; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: #161d2e; border-bottom: 1px solid #232c42; }
+  h1 { font-size: 18px; margin: 0; }
+  .row { display: flex; gap: 16px; padding: 20px 24px; flex-wrap: wrap; }
+  .kpi { background: #161d2e; border: 1px solid #232c42; border-radius: 12px; padding: 14px 18px; min-width: 150px; }
+  .kpi .value { font-size: 26px; font-weight: 600; margin-top: 4px; }
+  .kpi .label { font-size: 12px; color: #8b96ad; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 0 24px 30px; }
+  .card { background: #161d2e; border: 1px solid #232c42; border-radius: 12px; padding: 16px; min-width: 0; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; color: #b6c1d8; font-weight: 500; }
+  .card.wide { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #232c42; }
+  th { color: #8b96ad; font-weight: 500; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #232c42; }
+  .badge.ok { background: #1d3a2f; color: #6ee7a0; }
+  .badge.warn { background: #42341d; color: #f5c26b; }
+  .badge.fail { background: #421f1d; color: #f58b6b; }
+  select { background: #1c2536; color: #e6eaf2; border: 1px solid #2a3550; border-radius: 8px; padding: 6px 10px; }
+  #error { color: #f58b6b; padding: 10px 24px; min-height: 20px; }
+  .bar-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .bar-line { display: flex; align-items: center; gap: 8px; }
+  .bar-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-value { color: #8b96ad; }
+  .bar { height: 8px; border-radius: 4px; background: #3d5a80; min-width: 4px; }
+  .empty { color: #5d6a85; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 EdPalm — дашборд продаж</h1>
+  <div>
+    <label style="margin-right:8px; color:#8b96ad; font-size:13px;">Период:</label>
+    <select id="period">
+      <option value="7">7 дней</option>
+      <option value="14" selected>14 дней</option>
+      <option value="30">30 дней</option>
+      <option value="90">90 дней</option>
+    </select>
+    <button id="refresh" style="margin-left:12px; background:#2a3550; color:#e6eaf2; border:none; border-radius:8px; padding:6px 14px; cursor:pointer;">Обновить</button>
+  </div>
+</header>
+<div id="error"></div>
+
+<div class="row" id="kpis"></div>
+
+<div class="cards">
+  <div class="card wide"><h2>Активность по дням</h2><canvas id="chartDaily" height="90"></canvas></div>
+
+  <div class="card"><h2>Скорость ответов</h2><canvas id="chartSpeed"></canvas></div>
+  <div class="card"><h2>Популярные тарифы (по рекомендациям)</h2><div id="tariffs" class="bar-list"></div></div>
+
+  <div class="card"><h2>Топ возражений</h2><div id="objections" class="bar-list"></div></div>
+  <div class="card"><h2>Состояние воронки по чатам</h2><div id="stages" class="bar-list"></div></div>
+
+  <div class="card wide">
+    <h2>Последние передачи менеджеру</h2>
+    <div style="overflow-x:auto"><table id="handoffs">
+      <thead><tr><th>Когда</th><th>Чат</th><th>Причина</th><th>Триггер</th><th>Карточка</th><th>Файл</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (v, suffix='') => (v === null || v === undefined) ? '—' : v + suffix;
+const badge = (status) => {
+  const map = { notified: ['ok','доставлено'], saved_fallback: ['warn','сохранено'], failed: ['fail','ошибка'],
+                sent: ['ok','отправлено'], uncertain: ['warn','неясно'], pending: ['warn','ожидается'] };
+  const [cls, label] = map[status] || ['',' ' + status];
+  return `<span class="badge ${cls}">${label || status}</span>`;
+};
+
+let dailyChart = null;
+
+async function load() {
+  $('error').textContent = '';
+  const token = localStorage.getItem('edpalm_token') || prompt('Токен доступа к дашборду:') || '';
+  localStorage.setItem('edpalm_token', token);
+  const days = $('period').value;
+  try {
+    const resp = await fetch(`/api/metrics?days=${days}`, { headers: { 'Authorization': 'Bearer ' + token } });
+    if (resp.status === 401) { $('error').textContent = 'Неверный токен. Обновите страницу и введите заново.'; return; }
+    if (!resp.ok) { $('error').textContent = 'Ошибка загрузки: ' + resp.status; return; }
+    const data = await resp.json();
+    render(data);
+  } catch (e) { $('error').textContent = 'Не удалось связаться с API: ' + e; }
+}
+
+function render(d) {
+  const f = d.funnel, s = d.speed, h = d.health;
+  const conversion = f.chats_with_dialog ? Math.round(100 * f.handoffs_delivered / f.chats_with_dialog) : 0;
+  $('kpis').innerHTML = [
+    ['Диалогов (за период)', f.chats_with_dialog],
+    ['Сообщений клиентов', f.customer_messages],
+    ['Передач менеджеру', `${f.handoffs_delivered} / ${f.handoffs_requested}`],
+    ['Конверсия в передачу', fmt(conversion, '%')],
+    ['Медиана ответа', s.median_seconds ? fmt(Math.round(s.median_seconds), ' с') : '—'],
+    ['P90 ответа', s.p90_seconds ? fmt(Math.round(s.p90_seconds), ' с') : '—'],
+    ['Ответ ≤ 5 мин', fmt(s.share_within_300s !== null ? Math.round(100*s.share_within_300s) : null, '%')],
+    ['Неотвеченных в буфере', h.unanswered_buffered],
+  ].map(([label, value]) => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div></div>`).join('');
+
+  // Daily chart
+  const labels = d.daily.map(r => r.date.slice(5));
+  if (dailyChart) dailyChart.destroy();
+  dailyChart = new Chart($('chartDaily'), {
+    type: 'bar',
+    data: { labels, datasets: [
+      { label: 'Клиент', data: d.daily.map(r => r.user), backgroundColor: '#3d5a80' },
+      { label: 'Бот', data: d.daily.map(r => r.assistant), backgroundColor: '#6ee7a0' },
+    ]},
+    options: { plugins: { legend: { labels: { color: '#b6c1d8' } } },
+               scales: { x: { stacked: true, ticks: { color: '#8b96ad' }, grid: { display: false } },
+                         y: { stacked: true, ticks: { color: '#8b96ad' }, grid: { color: '#232c42' } } } }
+  });
+
+  // Speed donut
+  new Chart($('chartSpeed'), {
+    type: 'doughnut',
+    data: { labels: ['≤ 1 мин', '1–5 мин', '> 5 мин'],
+      datasets: [{ data: [
+        s.share_within_60s !== null ? Math.round(100*s.share_within_60s) : 0,
+        s.share_within_300s !== null ? Math.round(100*(s.share_within_300s - s.share_within_60s)) : 0,
+        s.share_within_300s !== null ? Math.max(0, 100 - Math.round(100*s.share_within_300s)) : 100,
+      ], backgroundColor: ['#6ee7a0', '#f5c26b', '#f58b6b'] }]},
+    options: { plugins: { legend: { position: 'bottom', labels: { color: '#b6c1d8' } } } }
+  });
+
+  // Bars helper
+  const renderBars = (el, items, labelKey, valueKey) => {
+    if (!items.length) { $(el).innerHTML = '<div class="empty">Пока нет данных</div>'; return; }
+    const max = Math.max(...items.map(i => i[valueKey]));
+    $(el).innerHTML = items.map(i => {
+      const w = Math.round(100 * i[valueKey] / max);
+      return `<div class="bar-line"><div class="bar-label">${i[labelKey]}</div>
+              <div class="bar" style="width:${w}%"></div><div class="bar-value">${i[valueKey]}</div></div>`;
+    }).join('');
+  };
+  renderBars('tariffs', d.tariffs, 'tariff', 'count');
+  renderBars('objections', d.objections, 'text', 'count');
+  const stageItems = Object.entries(h.stages).map(([k, v]) => ({ stage: k, count: v }));
+  renderBars('stages', stageItems, 'stage', 'count');
+
+  // Handoffs table
+  const tbody = $('handoffs').querySelector('tbody');
+  tbody.innerHTML = d.recent_handoffs.map(r => `
+    <tr><td>${(r.created_at || '').slice(0, 16).replace('T', ' ')}</td>
+    <td>${r.chat_id}</td><td>${(r.reason || '').slice(0, 70)}</td>
+    <td>${r.trigger || '—'}</td><td>${badge(r.card_status)}</td><td>${badge(r.file_status)}</td></tr>`).join('')
+    || '<tr><td colspan="6" class="empty">Нет передач за период</td></tr>';
+}
+
+$('refresh').addEventListener('click', load);
+$('period').addEventListener('change', load);
+load();
+</script>
+</body>
+</html>

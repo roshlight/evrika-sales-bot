@@ -1,0 +1,3182 @@
+[
+  {
+    "id": "website-basic-1-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      1
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 150,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrp96msr",
+        "tab_label": "1",
+        "panel_id": "comp-mrp96msr",
+        "card_id": "comp-mrp96na81__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$150 / год (по май) или $200 / год (по август)",
+        "observed_price": 150,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153895",
+        "tab_label": "1",
+        "panel_id": "comp-msm153895",
+        "card_id": "comp-msm1538g2__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$150 / год",
+        "observed_price": 150,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-1-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      1
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 200,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrp96msr",
+        "tab_label": "1",
+        "panel_id": "comp-mrp96msr",
+        "card_id": "comp-mrp96na81__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$150 / год (по май) или $200 / год (по август)",
+        "observed_price": 200,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153895",
+        "tab_label": "1",
+        "panel_id": "comp-msm153895",
+        "card_id": "comp-msm1538g2__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$200 / год",
+        "observed_price": 200,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-1-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      1
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 920,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrp96msr",
+        "tab_label": "1",
+        "panel_id": "comp-mrp96msr",
+        "card_id": "comp-mrp96na81__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153895",
+        "tab_label": "1",
+        "panel_id": "comp-msm153895",
+        "card_id": "comp-msm1538g2__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-1-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      1
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrp96msr",
+        "tab_label": "1",
+        "panel_id": "comp-mrp96msr",
+        "card_id": "comp-mrp96na81__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153895",
+        "tab_label": "1",
+        "panel_id": "comp-msm153895",
+        "card_id": "comp-msm1538g2__item-msm15yh8",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-2-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      2
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 220,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0xfkl",
+        "tab_label": "2",
+        "panel_id": "comp-mrt0xfkl",
+        "card_id": "comp-mrt0xfmw__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm1539k",
+        "tab_label": "2",
+        "panel_id": "comp-msm1539k",
+        "card_id": "comp-msm1539r__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-2-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      2
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0xfkl",
+        "tab_label": "2",
+        "panel_id": "comp-mrt0xfkl",
+        "card_id": "comp-mrt0xfmw__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm1539k",
+        "tab_label": "2",
+        "panel_id": "comp-msm1539k",
+        "card_id": "comp-msm1539r__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-2-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      2
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": null,
+    "description_status": "conflicting_public_cards",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 920,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0xfkl",
+        "tab_label": "2",
+        "panel_id": "comp-mrt0xfkl",
+        "card_id": "comp-mrt0xfmw__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm1539k",
+        "tab_label": "2",
+        "panel_id": "comp-msm1539k",
+        "card_id": "comp-msm1539r__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-2-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      2
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0xfkl",
+        "tab_label": "2",
+        "panel_id": "comp-mrt0xfkl",
+        "card_id": "comp-mrt0xfmw__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm1539k",
+        "tab_label": "2",
+        "panel_id": "comp-msm1539k",
+        "card_id": "comp-msm1539r__item-msm1aq80",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-3-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      3
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 220,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0ytff",
+        "tab_label": "3",
+        "panel_id": "comp-mrt0ytff",
+        "card_id": "comp-mrt0ytge__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153an",
+        "tab_label": "3",
+        "panel_id": "comp-msm153an",
+        "card_id": "comp-msm153at3__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-3-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      3
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0ytff",
+        "tab_label": "3",
+        "panel_id": "comp-mrt0ytff",
+        "card_id": "comp-mrt0ytge__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153an",
+        "tab_label": "3",
+        "panel_id": "comp-msm153an",
+        "card_id": "comp-msm153at3__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-3-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      3
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": null,
+    "description_status": "conflicting_public_cards",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 920,
+    "price_status": "public_website_observed",
+    "price_qualifier": "from",
+    "qualifier_disagreement": true,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0ytff",
+        "tab_label": "3",
+        "panel_id": "comp-mrt0ytff",
+        "card_id": "comp-mrt0ytge__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153an",
+        "tab_label": "3",
+        "panel_id": "comp-msm153an",
+        "card_id": "comp-msm153at3__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "от $920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "from",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-3-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      3
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "from",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0ytff",
+        "tab_label": "3",
+        "panel_id": "comp-mrt0ytff",
+        "card_id": "comp-mrt0ytge__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "от $3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "from",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153an",
+        "tab_label": "3",
+        "panel_id": "comp-msm153an",
+        "card_id": "comp-msm153at3__item-msm27qbw",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "от $3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "from",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-4-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      4
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 220,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0z2r9",
+        "tab_label": "4",
+        "panel_id": "comp-mrt0z2r9",
+        "card_id": "comp-mrt0z2s8__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153bp",
+        "tab_label": "4",
+        "panel_id": "comp-msm153bp",
+        "card_id": "comp-msm153bv4__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год",
+        "observed_price": 220,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-4-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      4
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0z2r9",
+        "tab_label": "4",
+        "panel_id": "comp-mrt0z2r9",
+        "card_id": "comp-mrt0z2s8__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$220 / год (по май) или $260 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153bp",
+        "tab_label": "4",
+        "panel_id": "comp-msm153bp",
+        "card_id": "comp-msm153bv4__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-4-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      4
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 920,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0z2r9",
+        "tab_label": "4",
+        "panel_id": "comp-mrt0z2r9",
+        "card_id": "comp-mrt0z2s8__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153bp",
+        "tab_label": "4",
+        "panel_id": "comp-msm153bp",
+        "card_id": "comp-msm153bv4__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$920 / год",
+        "observed_price": 920,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-4-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      4
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0z2r9",
+        "tab_label": "4",
+        "panel_id": "comp-mrt0z2r9",
+        "card_id": "comp-mrt0z2s8__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153bp",
+        "tab_label": "4",
+        "panel_id": "comp-msm153bp",
+        "card_id": "comp-msm153bv4__item-msm2knp5",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3 500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-5-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      5
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0zap7",
+        "tab_label": "5",
+        "panel_id": "comp-mrt0zap7",
+        "card_id": "comp-mrt0zaq7__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153cy",
+        "tab_label": "5",
+        "panel_id": "comp-msm153cy",
+        "card_id": "comp-msm153d44__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-5-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      5
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 300,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0zap7",
+        "tab_label": "5",
+        "panel_id": "comp-mrt0zap7",
+        "card_id": "comp-mrt0zaq7__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153cy",
+        "tab_label": "5",
+        "panel_id": "comp-msm153cy",
+        "card_id": "comp-msm153d44__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$300 / год",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-5-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      5
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [],
+    "services_status": "intersection_only_due_to_conflict",
+    "price": 1100,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0zap7",
+        "tab_label": "5",
+        "panel_id": "comp-mrt0zap7",
+        "card_id": "comp-mrt0zaq7__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153cy",
+        "tab_label": "5",
+        "panel_id": "comp-msm153cy",
+        "card_id": "comp-msm153d44__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-5-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      5
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt0zap7",
+        "tab_label": "5",
+        "panel_id": "comp-mrt0zap7",
+        "card_id": "comp-mrt0zaq7__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153cy",
+        "tab_label": "5",
+        "panel_id": "comp-msm153cy",
+        "card_id": "comp-msm153d44__item-msm3atc5",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-6-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      6
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt10p9s",
+        "tab_label": "6",
+        "panel_id": "comp-mrt10p9s",
+        "card_id": "comp-mrt10pae__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153e0",
+        "tab_label": "6",
+        "panel_id": "comp-msm153e0",
+        "card_id": "comp-msm153e65__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-6-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      6
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 300,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt10p9s",
+        "tab_label": "6",
+        "panel_id": "comp-mrt10p9s",
+        "card_id": "comp-mrt10pae__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153e0",
+        "tab_label": "6",
+        "panel_id": "comp-msm153e0",
+        "card_id": "comp-msm153e65__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$300 / год",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-6-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      6
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 1100,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt10p9s",
+        "tab_label": "6",
+        "panel_id": "comp-mrt10p9s",
+        "card_id": "comp-mrt10pae__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153e0",
+        "tab_label": "6",
+        "panel_id": "comp-msm153e0",
+        "card_id": "comp-msm153e65__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-6-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      6
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt10p9s",
+        "tab_label": "6",
+        "panel_id": "comp-mrt10p9s",
+        "card_id": "comp-mrt10pae__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3000 / год",
+        "observed_price": 3000,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153e0",
+        "tab_label": "6",
+        "panel_id": "comp-msm153e0",
+        "card_id": "comp-msm153e65__item-msm3idss",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-7-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      7
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 260,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt114hc",
+        "tab_label": "7",
+        "panel_id": "comp-mrt114hc",
+        "card_id": "comp-mrt114i1__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153f2",
+        "tab_label": "7",
+        "panel_id": "comp-msm153f2",
+        "card_id": "comp-msm153f91__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год",
+        "observed_price": 260,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-7-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      7
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 300,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt114hc",
+        "tab_label": "7",
+        "panel_id": "comp-mrt114hc",
+        "card_id": "comp-mrt114i1__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$260 / год (по май) или $300 / год (по август)",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153f2",
+        "tab_label": "7",
+        "panel_id": "comp-msm153f2",
+        "card_id": "comp-msm153f91__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$300 / год",
+        "observed_price": 300,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-7-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      7
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 1100,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt114hc",
+        "tab_label": "7",
+        "panel_id": "comp-mrt114hc",
+        "card_id": "comp-mrt114i1__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153f2",
+        "tab_label": "7",
+        "panel_id": "comp-msm153f2",
+        "card_id": "comp-msm153f91__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1100 / год",
+        "observed_price": 1100,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-7-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      7
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt114hc",
+        "tab_label": "7",
+        "panel_id": "comp-mrt114hc",
+        "card_id": "comp-mrt114i1__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153f2",
+        "tab_label": "7",
+        "panel_id": "comp-msm153f2",
+        "card_id": "comp-msm153f91__item-msm3t57y",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-8-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      8
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 320,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt11de7",
+        "tab_label": "8",
+        "panel_id": "comp-mrt11de7",
+        "card_id": "comp-mrt11dfx__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год (по май) или $360 / год (по август)",
+        "observed_price": 320,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153gb",
+        "tab_label": "8",
+        "panel_id": "comp-msm153gb",
+        "card_id": "comp-msm153gh3__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год",
+        "observed_price": 320,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-8-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      8
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 360,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt11de7",
+        "tab_label": "8",
+        "panel_id": "comp-mrt11de7",
+        "card_id": "comp-mrt11dfx__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год (по май) или $360 / год (по август)",
+        "observed_price": 360,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153gb",
+        "tab_label": "8",
+        "panel_id": "comp-msm153gb",
+        "card_id": "comp-msm153gh3__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$360 / год (по август)",
+        "observed_price": 360,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-8-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      8
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": null,
+    "description_status": "conflicting_public_cards",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Профориентация (8–11 классы)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 1200,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt11de7",
+        "tab_label": "8",
+        "panel_id": "comp-mrt11de7",
+        "card_id": "comp-mrt11dfx__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153gb",
+        "tab_label": "8",
+        "panel_id": "comp-msm153gb",
+        "card_id": "comp-msm153gh3__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-8-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      8
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt11de7",
+        "tab_label": "8",
+        "panel_id": "comp-mrt11de7",
+        "card_id": "comp-mrt11dfx__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3000 / год",
+        "observed_price": 3000,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153gb",
+        "tab_label": "8",
+        "panel_id": "comp-msm153gb",
+        "card_id": "comp-msm153gh3__item-msm415r9",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-9-with_gia-annual",
+    "name": "Базовый с ГИА",
+    "tariff_family": "basic",
+    "grades": [
+      9
+    ],
+    "service_type": "attestation",
+    "gia_variant": "with_gia",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt12ih4",
+        "tab_label": "9",
+        "panel_id": "comp-mrt12ih4",
+        "card_id": "comp-mrt12ihg__item1",
+        "name_quote": "«Базовый» с ГИА",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153hc",
+        "tab_label": "9",
+        "panel_id": "comp-msm153hc",
+        "card_id": "comp-msm153hj1__item-mu73git9",
+        "name_quote": "«Базовый» с ГИА",
+        "price_quote": "$1600 / год",
+        "observed_price": 1600,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-9-without_gia-annual",
+    "name": "Базовый без ГИА",
+    "tariff_family": "basic",
+    "grades": [
+      9
+    ],
+    "service_type": "attestation",
+    "gia_variant": "without_gia",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 360,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-msm153hc",
+        "tab_label": "9",
+        "panel_id": "comp-msm153hc",
+        "card_id": "comp-msm153hj1__item1",
+        "name_quote": "«Базовый» без ГИА",
+        "price_quote": "$360 / год",
+        "observed_price": 360,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-9-with_gia-annual",
+    "name": "Классный с ГИА",
+    "tariff_family": "class",
+    "grades": [
+      9
+    ],
+    "service_type": "schooling",
+    "gia_variant": "with_gia",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Профориентация (8–11 классы)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt12ih4",
+        "tab_label": "9",
+        "panel_id": "comp-mrt12ih4",
+        "card_id": "comp-mrt12ihg__item-j9ples3e",
+        "name_quote": "«Классный» с ГИА",
+        "price_quote": "$1800 / год",
+        "observed_price": 1800,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153hc",
+        "tab_label": "9",
+        "panel_id": "comp-msm153hc",
+        "card_id": "comp-msm153hj1__item-j9ples3e",
+        "name_quote": "«Классный» с ГИА",
+        "price_quote": "$1900 / год",
+        "observed_price": 1900,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-9-with_gia-annual",
+    "name": "Персональный с ГИА",
+    "tariff_family": "personal",
+    "grades": [
+      9
+    ],
+    "service_type": "schooling",
+    "gia_variant": "with_gia",
+    "description": "Индивидуальный образовательный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt12ih4",
+        "tab_label": "9",
+        "panel_id": "comp-mrt12ih4",
+        "card_id": "comp-mrt12ihg__item-j9plerjk",
+        "name_quote": "«Персональный» с ГИА",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный образовательный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153hc",
+        "tab_label": "9",
+        "panel_id": "comp-msm153hc",
+        "card_id": "comp-msm153hj1__item-j9plerjk",
+        "name_quote": "«Персональный» с ГИА",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный образовательный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-10-unspecified-5",
+    "name": "Базовый (по май)",
+    "tariff_family": "basic",
+    "grades": [
+      10
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 320,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 5,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt190k6",
+        "tab_label": "10",
+        "panel_id": "comp-mrt190k6",
+        "card_id": "comp-mrt190l8__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год (по май) или $360 / год (по август)",
+        "observed_price": 320,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153jm",
+        "tab_label": "10",
+        "panel_id": "comp-msm153jm",
+        "card_id": "comp-msm153jt__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год",
+        "observed_price": 320,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по май",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-10-unspecified-8",
+    "name": "Базовый — Весь год (по август)",
+    "tariff_family": "basic",
+    "grades": [
+      10
+    ],
+    "service_type": "attestation",
+    "gia_variant": "unspecified",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": 360,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": 8,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt190k6",
+        "tab_label": "10",
+        "panel_id": "comp-mrt190k6",
+        "card_id": "comp-mrt190l8__item1",
+        "name_quote": "Тариф «Базовый»",
+        "price_quote": "$320 / год (по май) или $360 / год (по август)",
+        "observed_price": 360,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153jm",
+        "tab_label": "10",
+        "panel_id": "comp-msm153jm",
+        "card_id": "comp-msm153jt__item-j9ples3e",
+        "name_quote": "Тариф «Базовый Весь год»",
+        "price_quote": "$360 / год",
+        "observed_price": 360,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу по август",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-10-unspecified-annual",
+    "name": "Классный",
+    "tariff_family": "class",
+    "grades": [
+      10
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Профориентация (8–11 классы)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": 1200,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt190k6",
+        "tab_label": "10",
+        "panel_id": "comp-mrt190k6",
+        "card_id": "comp-mrt190l8__item-j9ples3e",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153jm",
+        "tab_label": "10",
+        "panel_id": "comp-msm153jm",
+        "card_id": "comp-msm153jt__item-j9plerjk",
+        "name_quote": "Тариф «Классный»",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-10-unspecified-annual",
+    "name": "Персональный",
+    "tariff_family": "personal",
+    "grades": [
+      10
+    ],
+    "service_type": "schooling",
+    "gia_variant": "unspecified",
+    "description": "Индивидуальный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt190k6",
+        "tab_label": "10",
+        "panel_id": "comp-mrt190k6",
+        "card_id": "comp-mrt190l8__item-j9plerjk",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153jm",
+        "tab_label": "10",
+        "panel_id": "comp-msm153jm",
+        "card_id": "comp-msm153jt__item-msm46ddm",
+        "name_quote": "Тариф «Персональный»",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-basic-11-with_gia-annual",
+    "name": "Базовый с ГИА",
+    "tariff_family": "basic",
+    "grades": [
+      11
+    ],
+    "service_type": "attestation",
+    "gia_variant": "with_gia",
+    "description": "Онлайн-аттестация с зачислением в школу",
+    "description_status": "consistent",
+    "services": [
+      "Виртуальный учитель Эврика 24/7",
+      "Доступ на платформу ЭдПалм",
+      "Онлайн-гостиные для родителей",
+      "Тренажёры для подготовки",
+      "Учебный план (КТП)",
+      "Электронная библиотека материалов"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt18ra8",
+        "tab_label": "11",
+        "panel_id": "comp-mrt18ra8",
+        "card_id": "comp-mrt18rba__item1",
+        "name_quote": "«Базовый» с ГИА",
+        "price_quote": "$1200 / год",
+        "observed_price": 1200,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153if",
+        "tab_label": "11",
+        "panel_id": "comp-msm153if",
+        "card_id": "comp-msm153il5__item-mu73mec4",
+        "name_quote": "«Базовый» с ГИА",
+        "price_quote": "$1600 / год",
+        "observed_price": 1600,
+        "observed_qualifier": "exact",
+        "description_quote": "Онлайн-аттестация с зачислением в школу",
+        "observed_service_quotes": [
+          "Доступ на платформу ЭдПалм",
+          "Онлайн-гостиные для родителей",
+          "Тренажёры для подготовки",
+          "Виртуальный учитель Эврика 24/7",
+          "Учебный план (КТП)",
+          "Электронная библиотека материалов"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-class-11-with_gia-annual",
+    "name": "Классный с ГИА",
+    "tariff_family": "class",
+    "grades": [
+      11
+    ],
+    "service_type": "schooling",
+    "gia_variant": "with_gia",
+    "description": "Инновационная цифровая школа с живыми наставниками",
+    "description_status": "consistent",
+    "services": [
+      "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+      "Живой классный наставник",
+      "Классный куратор по орг. вопросам",
+      "Обучение нейросетям",
+      "Онлайн-занятия с наставником",
+      "Проверка классного задания дня (ДЗ)",
+      "Профориентация (8–11 классы)",
+      "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум",
+      "Чат класса и классный выпускной"
+    ],
+    "services_status": "consistent",
+    "price": null,
+    "price_status": "conflicting_public_cards",
+    "price_qualifier": null,
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt18ra8",
+        "tab_label": "11",
+        "panel_id": "comp-mrt18ra8",
+        "card_id": "comp-mrt18rba__item-j9ples3e",
+        "name_quote": "«Классный» с ГИА",
+        "price_quote": "$1800 / год",
+        "observed_price": 1800,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153if",
+        "tab_label": "11",
+        "panel_id": "comp-msm153if",
+        "card_id": "comp-msm153il5__item-j9ples3e",
+        "name_quote": "«Классный» с ГИА",
+        "price_quote": "$1900 / год",
+        "observed_price": 1900,
+        "observed_qualifier": "exact",
+        "description_quote": "Инновационная цифровая школа с живыми наставниками",
+        "observed_service_quotes": [
+          "Живой классный наставник",
+          "Онлайн-занятия с наставником",
+          "Доп. образование: логика, риторика, ключи познания, эдьютейнмент",
+          "Профориентация (8–11 классы)",
+          "Классный куратор по орг. вопросам",
+          "Чат класса и классный выпускной",
+          "Проверка классного задания дня (ДЗ)",
+          "Обучение нейросетям",
+          "Факультеты: Стратегиум · Инноватикум · Эмпатикум · Креативиум"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  },
+  {
+    "id": "website-personal-11-with_gia-annual",
+    "name": "Персональный с ГИА",
+    "tariff_family": "personal",
+    "grades": [
+      11
+    ],
+    "service_type": "schooling",
+    "gia_variant": "with_gia",
+    "description": "Индивидуальный образовательный маршрут с менеджером",
+    "description_status": "consistent",
+    "services": [
+      "Индивидуальная программа обучения",
+      "Персональный менеджер по образованию"
+    ],
+    "services_status": "consistent",
+    "price": 3500,
+    "price_status": "public_website_observed",
+    "price_qualifier": "exact",
+    "qualifier_disagreement": false,
+    "currency": "USD",
+    "payment_period": "annual",
+    "access_until_month": null,
+    "academic_year": null,
+    "academic_year_status": "not_stated_in_tariff_card",
+    "approval_status": "approved",
+    "approval_scope": "user_authorized_public_website",
+    "source_url": "https://www.edpalm-school.online/",
+    "retrieved_at": "2026-11-25T14:58:12.156412+00:00",
+    "source_sha256": "abb195061beaf3e36e5768e214d30233de27e821d0b0d1de627e29ffc06d8f24",
+    "evidence": [
+      {
+        "tab_id": "tab-comp-mrt18ra8",
+        "tab_label": "11",
+        "panel_id": "comp-mrt18ra8",
+        "card_id": "comp-mrt18rba__item-j9plerjk",
+        "name_quote": "«Персональный» с ГИА",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный образовательный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      },
+      {
+        "tab_id": "tab-comp-msm153if",
+        "tab_label": "11",
+        "panel_id": "comp-msm153if",
+        "card_id": "comp-msm153il5__item-j9plerjk",
+        "name_quote": "«Персональный» с ГИА",
+        "price_quote": "$3500 / год",
+        "observed_price": 3500,
+        "observed_qualifier": "exact",
+        "description_quote": "Индивидуальный образовательный маршрут с менеджером",
+        "observed_service_quotes": [
+          "Персональный менеджер по образованию",
+          "Индивидуальная программа обучения"
+        ]
+      }
+    ],
+    "use_limits": "Public website snapshot, not an individually approved offer. Academic year unknown. Do not promise enrollment, examination arrangements or acceptance. Never quote observed conflicting prices as the payable price; verify with staff. Preserve USD, annual period, access month and any from qualifier."
+  }
+]

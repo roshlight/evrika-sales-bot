@@ -1,0 +1,185 @@
+{
+  "captured_at": "2026-12-01T19:12:33Z",
+  "sources": [
+    {
+      "source_id": "PW_EDPALM_MAIN",
+      "url": "https://www.edpalm-school.online/",
+      "market": "INTL",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 15959584,
+      "sha256": "15a9fb97754fa3b6a35a16fa7e73279c2c24913f5577c0a3f9996c5b001c2ffc",
+      "error": null,
+      "attempt_errors": [],
+      "parse_error": null,
+      "raw_capture": "captures\\15a9fb97754fa3b6a35a16fa7e73279c2c24913f5577c0a3f9996c5b001c2ffc.html",
+      "structured_cards_parsed": 85,
+      "observed_rub_amounts_sample": [],
+      "observed_usd_amounts_sample": [
+        "110",
+        "120",
+        "150",
+        "160",
+        "180",
+        "190",
+        "200",
+        "220",
+        "260",
+        "300",
+        "320",
+        "350",
+        "360",
+        "920"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_MAIN",
+      "url": "https://hss.center/",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 404712,
+      "sha256": "5b8e7d04fd8ea242e037ac383e8c365000ca1117585124d172162deaf24dadc5",
+      "error": null,
+      "attempt_errors": [
+        "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      ],
+      "parse_error": null,
+      "raw_capture": "captures\\5b8e7d04fd8ea242e037ac383e8c365000ca1117585124d172162deaf24dadc5.html",
+      "structured_cards_parsed": 51,
+      "observed_rub_amounts_sample": [
+        "4500"
+      ],
+      "observed_usd_amounts_sample": [
+        "99"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_PAY_CATALOG",
+      "url": "https://pay.hss.center/catalog.php",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 26486,
+      "sha256": "daca5475b74dbfc635fc72a3e49950d7c04a1d1736fd4f214cbdb2fb782f41ef",
+      "error": null,
+      "attempt_errors": [],
+      "parse_error": null,
+      "raw_capture": "captures\\daca5475b74dbfc635fc72a3e49950d7c04a1d1736fd4f214cbdb2fb782f41ef.json",
+      "structured_cards_parsed": 122,
+      "observed_rub_amounts_sample": [],
+      "observed_usd_amounts_sample": []
+    },
+    {
+      "source_id": "PW_HSS_GRADUATES",
+      "url": "https://hss.center/graduates",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 245780,
+      "sha256": "7decb84de4fba5790f647206e2e49d8431a786ef65dd1d20c13f58a6c69f0bbe",
+      "error": null,
+      "attempt_errors": [],
+      "parse_error": null,
+      "raw_capture": "captures\\7decb84de4fba5790f647206e2e49d8431a786ef65dd1d20c13f58a6c69f0bbe.html",
+      "structured_cards_parsed": 51,
+      "observed_rub_amounts_sample": [
+        "125000",
+        "150000",
+        "250000",
+        "27000"
+      ],
+      "observed_usd_amounts_sample": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_PERSONAL",
+      "url": "https://hss.center/personal",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 201049,
+      "sha256": "c6e94e4f5dc94e2e4d4d5069c5afde1b5d1af0b3ff1f389dab5041ff70ba4590",
+      "error": null,
+      "attempt_errors": [],
+      "parse_error": null,
+      "raw_capture": "captures\\c6e94e4f5dc94e2e4d4d5069c5afde1b5d1af0b3ff1f389dab5041ff70ba4590.html",
+      "structured_cards_parsed": 0,
+      "observed_rub_amounts_sample": [
+        "250000"
+      ],
+      "observed_usd_amounts_sample": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_DIGITAL",
+      "url": "https://hss.center/digital-school",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 349797,
+      "sha256": "ae88a5873b36675674e1241cffdb61ec24e336ce293b4c54f446b629a543536e",
+      "error": null,
+      "attempt_errors": [],
+      "parse_error": null,
+      "raw_capture": "captures\\ae88a5873b36675674e1241cffdb61ec24e336ce293b4c54f446b629a543536e.html",
+      "structured_cards_parsed": 51,
+      "observed_rub_amounts_sample": [],
+      "observed_usd_amounts_sample": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_ATTESTATION",
+      "url": "https://hss.center/online-attestation",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 269720,
+      "sha256": "b8539895c04177b03cc2738ec0eff7f9ee62857d306785a3017062dbaea28ec2",
+      "error": null,
+      "attempt_errors": [
+        "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      ],
+      "parse_error": null,
+      "raw_capture": "captures\\b8539895c04177b03cc2738ec0eff7f9ee62857d306785a3017062dbaea28ec2.html",
+      "structured_cards_parsed": 51,
+      "observed_rub_amounts_sample": [],
+      "observed_usd_amounts_sample": [
+        "10",
+        "38"
+      ]
+    },
+    {
+      "source_id": "PW_HSS_CORRESPONDENCE",
+      "url": "https://hss.center/correspondence",
+      "market": "RU",
+      "captured_at": "2026-12-01T19:12:33Z",
+      "http_status": 200,
+      "bytes": 218461,
+      "sha256": "181a767f39f44b1a541e362f3612ba3f8d1d7f5344967edbc3a7ddb3faff29a3",
+      "error": null,
+      "attempt_errors": [
+        "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      ],
+      "parse_error": null,
+      "raw_capture": "captures\\181a767f39f44b1a541e362f3612ba3f8d1d7f5344967edbc3a7ddb3faff29a3.html",
+      "structured_cards_parsed": 51,
+      "observed_rub_amounts_sample": [],
+      "observed_usd_amounts_sample": [
+        "10"
+      ]
+    }
+  ],
+  "intl_cards_count": 85,
+  "ru_cards_count": 255,
+  "terms_count": 63,
+  "offers_count": 0,
+  "promotions_count": 0,
+  "errors": []
+}

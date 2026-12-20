@@ -1,0 +1,1480 @@
+{
+ "turns": [
+  {
+   "turn": 1,
+   "user": "Добрый вечер",
+   "assistant": "Добрый вечер! Я ИИ-консультант EdPalm. Чем могу помочь?",
+   "state_before": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [],
+    "objections": [],
+    "next_step": null,
+    "qualification": {},
+    "children": [],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [],
+    "objections": [],
+    "next_step": null,
+    "qualification": {},
+    "children": [],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 729,
+      "history": 12,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 4414,
+     "completion_tokens": 27,
+     "tool_calls": [],
+     "elapsed_seconds": 3.76,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 0,
+    "vector": 0,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 3.76,
+   "tools_used": [],
+   "handoff_requested": false
+  },
+  {
+   "turn": 2,
+   "user": "Хотели к вам устроить мальчика",
+   "assistant": "Добрый вечер! Подскажите, пожалуйста, в какой класс планируете устроить мальчика?",
+   "state_before": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [],
+    "objections": [],
+    "next_step": null,
+    "qualification": {},
+    "children": [],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [],
+    "objections": [],
+    "next_step": null,
+    "qualification": {},
+    "children": [],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "Хотели к вам устроить мальчика",
+     "chunks": [
+      {
+       "id": "OP009",
+       "title": "Договориться о возвращении к обсуждению",
+       "score": 0.3821
+      },
+      {
+       "id": "OP003",
+       "title": "Клиент выбрал вариант и готов оформляться",
+       "score": 0.3438
+      },
+      {
+       "id": "OP015",
+       "title": "Об обучении пишет несовершеннолетний школьник",
+       "score": 0.3306
+      },
+      {
+       "id": "SA013",
+       "title": "Обращается семейная школа или группа",
+       "score": 0.3256
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.3222
+      },
+      {
+       "id": "SA023",
+       "title": "Переход на более полный тариф после оплаты",
+       "score": 0.3208
+      },
+      {
+       "id": "SA019",
+       "title": "Нужно обсудить решение с семьёй",
+       "score": 0.3178
+      },
+      {
+       "id": "SA012",
+       "title": "Разные тарифы для двух детей",
+       "score": 0.3178
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 12631,
+      "history": 97,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 7791,
+     "completion_tokens": 191,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.78,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 12631,
+      "history": 97,
+      "tool_results": 356,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8384,
+     "completion_tokens": 34,
+     "tool_calls": [],
+     "elapsed_seconds": 2.58,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 9.24,
+   "tools_used": [
+    "update_customer_context"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 3,
+   "user": "В восьмой, вот прямо сейчас, но мы немного сомневаемся по вашей школе",
+   "assistant": "Для восьмого класса можно подобрать подходящий формат, но сначала важно понять, что именно вызывает сомнения — программа, аттестация, нагрузка или оформление? Тогда отвечу по существу и подскажу, что стоит проверить до принятия решения.",
+   "state_before": {
+    "stage": null,
+    "request_kind": null,
+    "readiness": null,
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [],
+    "objections": [],
+    "next_step": null,
+    "qualification": {},
+    "children": [],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "Что именно вызывает сомнения в школе или формате обучения?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно вызывает сомнения, и помочь проверить это до оформления",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "В восьмой, вот прямо сейчас, но мы немного сомневаемся по вашей школе",
+     "chunks": [
+      {
+       "id": "PR027",
+       "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+       "score": 0.4137
+      },
+      {
+       "id": "SA006",
+       "title": "Класс и завершённые аттестации не совпадают",
+       "score": 0.404
+      },
+      {
+       "id": "OP004",
+       "title": "Не хватает подтверждения для индивидуального решения",
+       "score": 0.4006
+      },
+      {
+       "id": "SA020",
+       "title": "Решение отложено до следующего учебного года",
+       "score": 0.3944
+      },
+      {
+       "id": "SA008",
+       "title": "Совмещение российской программы со школой за рубежом",
+       "score": 0.3928
+      },
+      {
+       "id": "LF006",
+       "title": "Как проходит оформление",
+       "score": 0.3888
+      },
+      {
+       "id": "LF014",
+       "title": "Позднее оформление выпускника",
+       "score": 0.3888
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.3823
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 13270,
+      "history": 247,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8053,
+     "completion_tokens": 179,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.66,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 13270,
+      "history": 247,
+      "tool_results": 566,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8730,
+     "completion_tokens": 74,
+     "tool_calls": [],
+     "elapsed_seconds": 2.56,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 9.41,
+   "tools_used": [
+    "update_customer_context"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 4,
+   "user": "Качество обучения и документы, вообще не представляем, как само обучение выглядит, мне кажется наш ребёнок будет плохо учиться самостоятельно",
+   "assistant": "Для восьмого класса, раз самостоятельность пока вызывает сомнения, я бы в первую очередь рассматривал тариф **«Классный»**: в нём есть понятные задания, обратная связь, наставник и взаимодействие с другими ребятами. Это может помочь ребёнку включаться в учёбу, но не заменяет его собственную работу и не гарантирует, что он сразу станет заниматься без напоминаний.\n\nЧтобы понять, подойдёт ли формат, можно вместе с ним попробовать гостевой доступ: посмотреть урок и выполнить несколько заданий. Так вы увидите, насколько ему понятен ход занятий и какая помощь нужна.\n\nС документами важно отдельно проверить маршрут зачисления и аттестации: материалы и занятия — это не то же самое, что официальное оформление результатов. Не отправляйте личные документы в чат; пока достаточно описать ситуацию. **В какой стране вы живёте?** Это влияет на то, какие условия оформления нужно уточнить.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "Что именно вызывает сомнения в школе или формате обучения?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить, что именно вызывает сомнения, и помочь проверить это до оформления",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как выглядит обучение и что можно проверить по документам; уточнить страну для применимости оформления",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 Качество обучения и документы, вообще не представляем, как само обучение выглядит, мне кажется наш ребёнок будет плохо учиться самостоятельно",
+     "chunks": [
+      {
+       "id": "SA006",
+       "title": "Класс и завершённые аттестации не совпадают",
+       "score": 0.5212
+      },
+      {
+       "id": "PR012",
+       "title": "Почему ребёнок будет учиться",
+       "score": 0.5206
+      },
+      {
+       "id": "PR022",
+       "title": "Нужен ли родитель рядом в начальной школе",
+       "score": 0.5166
+      },
+      {
+       "id": "SA001",
+       "title": "Первый выбор между самостоятельным обучением и сопровождением",
+       "score": 0.5122
+      },
+      {
+       "id": "PR034",
+       "title": "Без оценок на уроках не значит без аттестации",
+       "score": 0.4955
+      },
+      {
+       "id": "RX001",
+       "title": "Заочный тариф для семьи с московской регистрацией",
+       "score": 0.4954
+      },
+      {
+       "id": "SA003",
+       "title": "Родитель работает и не может постоянно контролировать",
+       "score": 0.493
+      },
+      {
+       "id": "LF008",
+       "title": "Обучение за границей и иностранные документы",
+       "score": 0.4886
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14850,
+      "history": 624,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 8899,
+     "completion_tokens": 389,
+     "tool_calls": [
+      "search_school_knowledge",
+      "search_school_knowledge",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 7.09,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14850,
+      "history": 624,
+      "tool_results": 26897,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 17230,
+     "completion_tokens": 252,
+     "tool_calls": [],
+     "elapsed_seconds": 7.12,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 16.08,
+   "tools_used": [
+    "search_school_knowledge",
+    "search_school_knowledge",
+    "update_customer_context"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 5,
+   "user": "А какие цены вообще, какие тарифы, вот у вас несколько видно тарифов",
+   "assistant": "Основные форматы отличаются уровнем организации и сопровождения:\n\n- **«Базовый»** — семья сама выбирает занятия и организует учебный ритм; EdPalm помогает с платформой и аттестацией.\n- **«Классный»** — добавляются расписание, задания, наставник и общение с классом. С учётом ваших сомнений в самостоятельности сына это наиболее подходящий вариант для сравнения с «Базовым». При этом учёба всё равно во многом самостоятельная.\n- **«Персональный»** — отдельный менеджер и индивидуальный маршрут.\n\nАктуальные цены для 8 класса сейчас не удалось подтвердить, поэтому не буду называть неподтверждённые суммы. Чтобы проверить подходящие варианты и условия оформления, важно знать, **в какой стране вы живёте**.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как выглядит обучение и что можно проверить по документам; уточнить страну для применимости оформления",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "recommendation",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Проверить актуальную стоимость выбранного тарифа для класса и рынка; страна пока неизвестна",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 А какие цены вообще, какие тарифы, вот у вас несколько видно тарифов",
+     "chunks": [
+      {
+       "id": "LF025",
+       "title": "Как и когда меняются цены",
+       "score": 0.447
+      },
+      {
+       "id": "SA015",
+       "title": "Общая стоимость кажется высокой",
+       "score": 0.4347
+      },
+      {
+       "id": "PR019",
+       "title": "Сравнение трёх основных форматов",
+       "score": 0.4264
+      },
+      {
+       "id": "SA017",
+       "title": "Самый дешёвый тариф не соответствует запросу на контроль",
+       "score": 0.4139
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.4086
+      },
+      {
+       "id": "SA019",
+       "title": "Нужно обсудить решение с семьёй",
+       "score": 0.4061
+      },
+      {
+       "id": "LF023",
+       "title": "Цена в месяц и реальная рассрочка",
+       "score": 0.4051
+      },
+      {
+       "id": "SA035",
+       "title": "После гостевого доступа нужно выбрать формат",
+       "score": 0.4042
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14667,
+      "history": 1575,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9973,
+     "completion_tokens": 129,
+     "tool_calls": [
+      "search_commercial_offers",
+      "search_school_knowledge"
+     ],
+     "elapsed_seconds": 5.52,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14667,
+      "history": 1575,
+      "tool_results": 12694,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 14555,
+     "completion_tokens": 162,
+     "tool_calls": [
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 4.26,
+     "had_tool_calls": true
+    },
+    {
+     "call": 3,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14667,
+      "history": 1575,
+      "tool_results": 13205,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 13871,
+     "completion_tokens": 231,
+     "tool_calls": [],
+     "elapsed_seconds": 5.33,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 17.19,
+   "tools_used": [
+    "search_commercial_offers",
+    "search_school_knowledge",
+    "update_customer_context"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 6,
+   "user": "Дорого, можем ли мы дешевле?",
+   "assistant": "Можно рассмотреть более самостоятельный вариант, например «Базовый», но в нём семье придётся самим организовывать учебный ритм — поэтому он может не решить вашу главную задачу с самостоятельностью сына. Точную актуальную цену для 8 класса я сейчас подтвердить не могу и не хочу называть предположительную сумму.\n\nС чем вы сравниваете стоимость — какая сумма была бы для вас приемлемой? Также для точной проверки условий нужен рынок: в какой стране вы живёте?",
+   "state_before": {
+    "stage": "recommendation",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Проверить актуальную стоимость выбранного тарифа для класса и рынка; страна пока неизвестна",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить бюджет/с чем сравнивают и страну; сравнить актуальные варианты для 8 класса, не убирать нужное сопровождение без выяснения приоритетов",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 Дорого, можем ли мы дешевле?",
+     "chunks": [
+      {
+       "id": "SA015",
+       "title": "Общая стоимость кажется высокой",
+       "score": 0.5172
+      },
+      {
+       "id": "SA017",
+       "title": "Самый дешёвый тариф не соответствует запросу на контроль",
+       "score": 0.4719
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.467
+      },
+      {
+       "id": "SA019",
+       "title": "Нужно обсудить решение с семьёй",
+       "score": 0.4456
+      },
+      {
+       "id": "SA024",
+       "title": "Семья хочет упростить оплаченный формат",
+       "score": 0.4454
+      },
+      {
+       "id": "SA034",
+       "title": "Клиент просит дополнительную скидку",
+       "score": 0.445
+      },
+      {
+       "id": "LF025",
+       "title": "Как и когда меняются цены",
+       "score": 0.4393
+      },
+      {
+       "id": "SA014",
+       "title": "Сравнение с другой онлайн-школой",
+       "score": 0.4361
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14277,
+      "history": 2240,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9884,
+     "completion_tokens": 252,
+     "tool_calls": [
+      "search_commercial_offers",
+      "update_customer_context"
+     ],
+     "elapsed_seconds": 5.66,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14277,
+      "history": 2240,
+      "tool_results": 717,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10186,
+     "completion_tokens": 138,
+     "tool_calls": [],
+     "elapsed_seconds": 4.11,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 12.64,
+   "tools_used": [
+    "search_commercial_offers",
+    "update_customer_context"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 7,
+   "user": "А вдруг он вообще не будет заниматься?",
+   "assistant": "Такое возможно: онлайн-формат сам по себе не заставит ребёнка заниматься. В «Классном» наставник помогает поддерживать учебный ритм и вместе с семьёй разбираться, если ребёнок выпадает из занятий, но автоматический контроль каждого пропуска или гарантию, что сын будет учиться регулярно, обещать нельзя.\n\nДо покупки попробуйте вместе с ним гостевой доступ: пусть посмотрит урок и выполнит небольшое задание. Обсудите, что ему было понятно и что мешало начать — так вы сможете оценить формат не на словах. С учётом вашей тревоги о самостоятельности «Классный» выглядит уместнее «Базового», но важно проверить реакцию самого ребёнка.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     }
+    ],
+    "next_step": "Уточнить бюджет/с чем сравнивают и страну; сравнить актуальные варианты для 8 класса, не убирать нужное сопровождение без выяснения приоритетов",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     },
+     {
+      "text": "Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как наставник и учебный ритм в «Классном» могут поддержать занятия, не обещая гарантии; предложить попробовать гостевой доступ и обсудить с ребёнком",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 А вдруг он вообще не будет заниматься?",
+     "chunks": [
+      {
+       "id": "PR013",
+       "title": "Если ребёнок перестал заходить и выполнять задания",
+       "score": 0.4518
+      },
+      {
+       "id": "PR027",
+       "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+       "score": 0.4455
+      },
+      {
+       "id": "SA007",
+       "title": "Совмещение с музыкой спортом и поездками",
+       "score": 0.444
+      },
+      {
+       "id": "SA011",
+       "title": "Подросток устал от обычной школы",
+       "score": 0.4207
+      },
+      {
+       "id": "PR012",
+       "title": "Почему ребёнок будет учиться",
+       "score": 0.4164
+      },
+      {
+       "id": "PR022",
+       "title": "Нужен ли родитель рядом в начальной школе",
+       "score": 0.414
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.4071
+      },
+      {
+       "id": "PR028",
+       "title": "Как сделать упор на сдаваемые предметы",
+       "score": 0.4011
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 15062,
+      "history": 2625,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9562,
+     "completion_tokens": 289,
+     "tool_calls": [
+      "search_commercial_offers",
+      "update_customer_context",
+      "search_school_knowledge"
+     ],
+     "elapsed_seconds": 6.69,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 15062,
+      "history": 2625,
+      "tool_results": 13530,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 14962,
+     "completion_tokens": 196,
+     "tool_calls": [],
+     "elapsed_seconds": 5.08,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 13.8,
+   "tools_used": [
+    "search_commercial_offers",
+    "update_customer_context",
+    "search_school_knowledge"
+   ],
+   "handoff_requested": false
+  },
+  {
+   "turn": 8,
+   "user": "Нужно подумать, обсужу с женой",
+   "assistant": "Конечно, обсудите спокойно. Можно переслать жене коротко:\n\n«Рассматриваем “Классный” для 8 класса: там есть наставник и учебный ритм, но значительная часть занятий остаётся самостоятельной. До решения можно попробовать гостевой доступ и вместе посмотреть, как ребёнку даются урок и задания. Цены и условия оформления нужно уточнить для нашей страны».\n\nКогда будете готовы продолжить, напишите сюда.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     },
+     {
+      "text": "Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как наставник и учебный ритм в «Классном» могут поддержать занятия, не обещая гарантии; предложить попробовать гостевой доступ и обсудить с ребёнком",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     },
+     {
+      "text": "Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как наставник и учебный ритм в «Классном» могут поддержать занятия, не обещая гарантии; предложить попробовать гостевой доступ и обсудить с ребёнком",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 Нужно подумать, обсужу с женой",
+     "chunks": [
+      {
+       "id": "SA019",
+       "title": "Нужно обсудить решение с семьёй",
+       "score": 0.4588
+      },
+      {
+       "id": "SA018",
+       "title": "Клиент хочет подумать",
+       "score": 0.4451
+      },
+      {
+       "id": "OP009",
+       "title": "Договориться о возвращении к обсуждению",
+       "score": 0.4081
+      },
+      {
+       "id": "SA015",
+       "title": "Общая стоимость кажется высокой",
+       "score": 0.3919
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.3632
+      },
+      {
+       "id": "PR027",
+       "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+       "score": 0.3551
+      },
+      {
+       "id": "OP003",
+       "title": "Клиент выбрал вариант и готов оформляться",
+       "score": 0.3503
+      },
+      {
+       "id": "SA012",
+       "title": "Разные тарифы для двух детей",
+       "score": 0.3474
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14116,
+      "history": 2981,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9414,
+     "completion_tokens": 124,
+     "tool_calls": [],
+     "elapsed_seconds": 3.27,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 5.02,
+   "tools_used": [],
+   "handoff_requested": false
+  },
+  {
+   "turn": 9,
+   "user": "Давайте оформлять, что делать?",
+   "assistant": "Передала ваш запрос менеджеру, чтобы помочь с дальнейшими шагами и оформлением.",
+   "state_before": {
+    "stage": "objection",
+    "request_kind": "sales",
+    "readiness": "comparing",
+    "lead_temperature": null,
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     },
+     {
+      "text": "Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Объяснить, как наставник и учебный ритм в «Классном» могут поддержать занятия, не обещая гарантии; предложить попробовать гостевой доступ и обсудить с ребёнком",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": []
+   },
+   "state_after": {
+    "stage": "handoff",
+    "request_kind": "sales",
+    "readiness": "ready_to_buy",
+    "lead_temperature": "hot",
+    "lead_urgency": null,
+    "country": null,
+    "academic_year": null,
+    "customer_type": "unknown",
+    "open_questions": [
+     "В какой стране живёт семья и какой формат документов/аттестации им нужен?"
+    ],
+    "objections": [
+     {
+      "text": "Сомневаются в школе EdPalm",
+      "status": "open"
+     },
+     {
+      "text": "Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно",
+      "status": "open"
+     },
+     {
+      "text": "Считает предложенный вариант дорогим и ищет более дешёвый",
+      "status": "open"
+     },
+     {
+      "text": "Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно",
+      "status": "open"
+     }
+    ],
+    "next_step": "Передача консультанту для проверки тарифа и оформления; уточнить страну, актуальный учебный год и выбранный тариф",
+    "qualification": {},
+    "children": [
+     {
+      "label": "мальчик",
+      "current_grade": null,
+      "target_grade": 8,
+      "completed_grade": null,
+      "attends_local_school": null,
+      "academic_year": "текущий"
+     }
+    ],
+    "service_requests": [],
+    "handoffs": [
+     {
+      "status": "notified",
+      "reason": "Клиент готов оформлять обучение и просит подсказать дальнейшие шаги."
+     }
+    ]
+   },
+   "retrieved_chunks": [
+    {
+     "query": "класс 8 Давайте оформлять, что делать?",
+     "chunks": [
+      {
+       "id": "OP003",
+       "title": "Клиент выбрал вариант и готов оформляться",
+       "score": 0.4672
+      },
+      {
+       "id": "LF006",
+       "title": "Как проходит оформление",
+       "score": 0.4246
+      },
+      {
+       "id": "PR027",
+       "title": "Можно ли готовиться заранее в восьмом или десятом классе",
+       "score": 0.4193
+      },
+      {
+       "id": "SA006",
+       "title": "Класс и завершённые аттестации не совпадают",
+       "score": 0.4166
+      },
+      {
+       "id": "SA033",
+       "title": "Ускоренное прохождение нескольких классов",
+       "score": 0.4119
+      },
+      {
+       "id": "SA019",
+       "title": "Нужно обсудить решение с семьёй",
+       "score": 0.3963
+      },
+      {
+       "id": "SA008",
+       "title": "Совмещение российской программы со школой за рубежом",
+       "score": 0.3933
+      },
+      {
+       "id": "SA001",
+       "title": "Первый выбор между самостоятельным обучением и сопровождением",
+       "score": 0.3911
+      }
+     ]
+    }
+   ],
+   "llm_calls_this_turn": [
+    {
+     "call": 1,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14908,
+      "history": 2385,
+      "tool_results": 0,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 9576,
+     "completion_tokens": 556,
+     "tool_calls": [
+      "update_customer_context",
+      "request_human_handoff"
+     ],
+     "elapsed_seconds": 10.02,
+     "had_tool_calls": true
+    },
+    {
+     "call": 2,
+     "model": "gpt-6-astra",
+     "chars": {
+      "system_prompt": 9608,
+      "state_and_rag": 14908,
+      "history": 2385,
+      "tool_results": 460,
+      "tools_schema": 4606
+     },
+     "prompt_tokens": 10288,
+     "completion_tokens": 129,
+     "tool_calls": [],
+     "elapsed_seconds": 4.11,
+     "had_tool_calls": false
+    }
+   ],
+   "rag_metrics_delta": {
+    "search_calls": 1,
+    "vector": 1,
+    "fts": 0,
+    "fts_fallback": 0,
+    "errors": 0
+   },
+   "turn_elapsed_seconds": 16.81,
+   "tools_used": [
+    "update_customer_context",
+    "request_human_handoff"
+   ],
+   "handoff_requested": true
+  }
+ ],
+ "handoff_events": [
+  {
+   "manager_chat": 555000111,
+   "card": "Клиент Telegram ID: 700000001\nКонтакт: tg://user?id=700000001\nДоступность контакта не гарантирована.\nПричина: Клиент готов оформлять обучение и просит подсказать дальнейшие шаги.\nКраткое описание:\nСитуация: семья готова перейти к оформлению; стадия handoff. Потребность: обучение для сына, целевой 8 класс; родитель сомневается, будет ли ребёнок заниматься самостоятельно. Ранее как наиболее подходящий для сравнения рекомендован «Классный» из-за наставника и учебного ритма, но клиент не подтвердил выбор тарифа. Упоминался «Базовый» как более самостоятельная альтернатива. Коммерческие условия: актуальные цены не подтверждены; валюта, период, условия и страна неизвестны. Учебный год неизвестен. Открытые вопросы: страна/рынок, учебный год, выбранный тариф и состав услуг; проверить точные условия и порядок оформления до оплаты. Следующий шаг: консультанту уточнить эти данные и согласовать маршрут оформления. Оплата и зачисление не подтверждены.\nПотребность: не указана\nДети и классы: мальчик: текущий None, поступление 8\nСрочность: не указана\nГотовность: ready_to_buy\nОткрытые возражения: Сомневаются в школе EdPalm; Сомнения в качестве обучения, документах и способности ребёнка учиться самостоятельно; Считает предложенный вариант дорогим и ищет более дешёвый; Сомнение в том, что ребёнок будет заниматься самостоятельно и регулярно\nРекомендация/следующий шаг: Передача консультанту для проверки тарифа и оформления; уточнить страну, актуальный учебный год и выбранный тариф\nТемпература: hot\nБалл: не указан\nЗаметка: нет\nПолнота: 1/4 (класс, страна, потребность, готовность к передаче)"
+  }
+ ],
+ "totals": {
+  "llm_calls": 17,
+  "input_tokens": 175772,
+  "output_tokens": 3352,
+  "rag": {
+   "search_calls": 8,
+   "vector": 8,
+   "fts": 0,
+   "fts_fallback": 0,
+   "errors": 0
+  }
+ }
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EdPalm · Retrieval Lab</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<main class="shell">
+  <header><p class="eyebrow">LOCAL / ANONYMIZED QUESTIONS</p><h1>Retrieval Lab</h1><p class="lede">Сравнение поиска по уже собранным индексам. Сервер отправляет обезличенный вопрос и контекст в API эмбеддингов для vector/hybrid, если в кеше нет вектора. FTS работает локально. Генерации ответов нет.</p><p class="privacy">Вводите только обезличенные вопросы: без имён, контактов, документов и секретов. Частые форматы контактов удаляются автоматически, но произвольные персональные данные могут не распознаться. Результаты и оценки сохраняются на этом компьютере.</p></header>
+  <section class="panel">
+    <div class="grid form-grid"><label>Вопрос<textarea id="query" maxlength="6000" placeholder="Например: как устроен учебный день?"></textarea></label><label>Контекст<textarea id="context" maxlength="12000" placeholder="Класс, рынок или дополнительные условия"></textarea></label></div>
+    <div class="grid form-grid"><fieldset><legend>Поиск 1</legend><div class="grid controls"><label>Модель<select id="model"></select></label><label>Вариант<select id="variant"></select></label><label>Метод<select id="method"></select></label><label>K<select id="k"></select></label></div></fieldset><fieldset><legend>Поиск 2</legend><div class="grid controls"><label>Модель<select id="model-2"></select></label><label>Вариант<select id="variant-2"></select></label><label>Метод<select id="method-2"></select></label><label>K<select id="k-2"></select></label></div></fieldset></div>
+    <details><summary>Структурированные фильтры</summary><div class="grid filters"><label>grade<input id="grade" maxlength="80"></label><label>market<input id="market" maxlength="80"></label><label>country<input id="country" maxlength="80"></label><label>academic_year<input id="academic_year" maxlength="80"></label><label>tariff<input id="tariff" maxlength="80"></label></div></details>
+    <div class="actions"><button id="search">Сравнить поиск</button><a class="button secondary" href="/map">Карта эмбеддингов</a><span id="status" role="status"></span></div>
+  </section>
+  <section id="results" class="comparison" aria-live="polite"></section>
+  <section id="review" class="panel" hidden><label>Заметка к оценкам (без персональных данных)<textarea id="review-note" maxlength="4000"></textarea></label><div class="actions"><button id="save-review">Сохранить оценки локально</button><button id="export-results" class="secondary">Скачать результаты JSON</button></div></section>
+</main><script src="/api/plotly.js"></script><script src="/static/app.js" defer></script>
+</body></html>

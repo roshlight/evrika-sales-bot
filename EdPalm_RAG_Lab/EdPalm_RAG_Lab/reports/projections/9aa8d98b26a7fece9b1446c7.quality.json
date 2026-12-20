@@ -1,0 +1,4662 @@
+{
+  "count": 108,
+  "dimension": 3072,
+  "method": "Cosine in original normalized embedding space",
+  "thresholds": {
+    "near_duplicate_cosine": 0.95,
+    "outlier_top5_mean_p05": 0.5142590403556824,
+    "hub_top5_occurrences_p95": 14.0
+  },
+  "caveat": "Candidates require human review. Different topic labels do not establish a defect. Broad chunks: top 5% neighbor frequency and at least 3 neighbor topics. Cross-topic: at least 3 neighbor topics and 2 neighbors with a different ID prefix. No source content or vectors were removed or changed.",
+  "exact_text_duplicates": [],
+  "near_duplicates": [],
+  "chunks": [
+    {
+      "id": "LF001",
+      "topic": "license",
+      "mean_top5_cosine": 0.6134019494056702,
+      "top5_occurrences": 6,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.6649868488311768
+        },
+        {
+          "id": "SA001",
+          "topic": "first_consultation",
+          "prefix": "SA",
+          "cosine": 0.6415049433708191
+        },
+        {
+          "id": "SA014",
+          "topic": "competitor_comparison",
+          "prefix": "SA",
+          "cosine": 0.596188485622406
+        },
+        {
+          "id": "LF005",
+          "topic": "contracts",
+          "prefix": "LF",
+          "cosine": 0.5880733132362366
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.5762559771537781
+        }
+      ]
+    },
+    {
+      "id": "LF002",
+      "topic": "license_check",
+      "mean_top5_cosine": 0.5150543451309204,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP014",
+          "topic": "personal_data",
+          "prefix": "OP",
+          "cosine": 0.5558915734291077
+        },
+        {
+          "id": "LF022",
+          "topic": "installment_public",
+          "prefix": "LF",
+          "cosine": 0.5413174629211426
+        },
+        {
+          "id": "LF005",
+          "topic": "contracts",
+          "prefix": "LF",
+          "cosine": 0.5325914025306702
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.4765952527523041
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.4688761234283447
+        }
+      ]
+    },
+    {
+      "id": "LF003",
+      "topic": "accreditation",
+      "mean_top5_cosine": 0.5382393002510071,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.5663052797317505
+        },
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.5581367015838623
+        },
+        {
+          "id": "OP004",
+          "topic": "unknown_critical_fact",
+          "prefix": "OP",
+          "cosine": 0.523735523223877
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5220693349838257
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.5209496021270752
+        }
+      ]
+    },
+    {
+      "id": "LF004",
+      "topic": "school_documents",
+      "mean_top5_cosine": 0.5740915536880493,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF009",
+          "topic": "interim_assessment",
+          "prefix": "LF",
+          "cosine": 0.5873586535453796
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.578504204750061
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5746219158172607
+        },
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.5717765092849731
+        },
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.558196485042572
+        }
+      ]
+    },
+    {
+      "id": "LF005",
+      "topic": "contracts",
+      "mean_top5_cosine": 0.5481311082839966,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.5880733132362366
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5451797842979431
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.5433873534202576
+        },
+        {
+          "id": "LF002",
+          "topic": "license_check",
+          "prefix": "LF",
+          "cosine": 0.5325914025306702
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.5314235091209412
+        }
+      ]
+    },
+    {
+      "id": "LF006",
+      "topic": "enrollment",
+      "mean_top5_cosine": 0.6008076071739197,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.6111883521080017
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.6003281474113464
+        },
+        {
+          "id": "SA020",
+          "topic": "future_academic_year",
+          "prefix": "SA",
+          "cosine": 0.5997747182846069
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.597583532333374
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5951633453369141
+        }
+      ]
+    },
+    {
+      "id": "LF007",
+      "topic": "enrollment_documents",
+      "mean_top5_cosine": 0.5377577543258667,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.5677369832992554
+        },
+        {
+          "id": "OP014",
+          "topic": "personal_data",
+          "prefix": "OP",
+          "cosine": 0.5579962730407715
+        },
+        {
+          "id": "LF006",
+          "topic": "enrollment",
+          "prefix": "LF",
+          "cosine": 0.5399830937385559
+        },
+        {
+          "id": "OP008",
+          "topic": "contact_refusal",
+          "prefix": "OP",
+          "cosine": 0.5173848271369934
+        },
+        {
+          "id": "OP004",
+          "topic": "unknown_critical_fact",
+          "prefix": "OP",
+          "cosine": 0.5056875944137573
+        }
+      ]
+    },
+    {
+      "id": "LF008",
+      "topic": "foreign_enrollment",
+      "mean_top5_cosine": 0.6203299760818481,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.7167300581932068
+        },
+        {
+          "id": "LF011",
+          "topic": "foreign_exam_centres",
+          "prefix": "LF",
+          "cosine": 0.6027593016624451
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5982432961463928
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.594639241695404
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5892778635025024
+        }
+      ]
+    },
+    {
+      "id": "LF009",
+      "topic": "interim_assessment",
+      "mean_top5_cosine": 0.5699928998947144,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR034",
+          "topic": "feedback_and_formal_marks",
+          "prefix": "PR",
+          "cosine": 0.5875197649002075
+        },
+        {
+          "id": "LF004",
+          "topic": "school_documents",
+          "prefix": "LF",
+          "cosine": 0.5873586535453796
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5777607560157776
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5522031784057617
+        },
+        {
+          "id": "RX002",
+          "topic": "attestation_attempts",
+          "prefix": "RX",
+          "cosine": 0.5451223254203796
+        }
+      ]
+    },
+    {
+      "id": "LF010",
+      "topic": "remote_gia",
+      "mean_top5_cosine": 0.6231482028961182,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.6764941215515137
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6197957992553711
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6113516688346863
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6104435920715332
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5976558327674866
+        }
+      ]
+    },
+    {
+      "id": "LF011",
+      "topic": "foreign_exam_centres",
+      "mean_top5_cosine": 0.5689935684204102,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.6027593016624451
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5761935114860535
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5577018857002258
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.55721116065979
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.551101803779602
+        }
+      ]
+    },
+    {
+      "id": "LF012",
+      "topic": "foreign_entities",
+      "mean_top5_cosine": 0.4700240194797516,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.48977357149124146
+        },
+        {
+          "id": "LF011",
+          "topic": "foreign_exam_centres",
+          "prefix": "LF",
+          "cosine": 0.48579156398773193
+        },
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.4613429307937622
+        },
+        {
+          "id": "PR031",
+          "topic": "gym_and_courses",
+          "prefix": "PR",
+          "cosine": 0.45857906341552734
+        },
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.45463308691978455
+        }
+      ]
+    },
+    {
+      "id": "LF013",
+      "topic": "gia_exceptions",
+      "mean_top5_cosine": 0.615329384803772,
+      "top5_occurrences": 8,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.7167300581932068
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6022285223007202
+        },
+        {
+          "id": "OP004",
+          "topic": "unknown_critical_fact",
+          "prefix": "OP",
+          "cosine": 0.5998802781105042
+        },
+        {
+          "id": "LF010",
+          "topic": "remote_gia",
+          "prefix": "LF",
+          "cosine": 0.5793037414550781
+        },
+        {
+          "id": "LF004",
+          "topic": "school_documents",
+          "prefix": "LF",
+          "cosine": 0.578504204750061
+        }
+      ]
+    },
+    {
+      "id": "LF014",
+      "topic": "graduation_deadlines",
+      "mean_top5_cosine": 0.6078494787216187,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.637532651424408
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.612299919128418
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.6041079163551331
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5971644520759583
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.5881427526473999
+        }
+      ]
+    },
+    {
+      "id": "LF015",
+      "topic": "maternity_capital",
+      "mean_top5_cosine": 0.6260051727294922,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.7067624926567078
+        },
+        {
+          "id": "LF021",
+          "topic": "maternity_and_tax",
+          "prefix": "LF",
+          "cosine": 0.6914538145065308
+        },
+        {
+          "id": "LF023",
+          "topic": "monthly_equivalent",
+          "prefix": "LF",
+          "cosine": 0.5794759392738342
+        },
+        {
+          "id": "LF019",
+          "topic": "tax_deduction",
+          "prefix": "LF",
+          "cosine": 0.5787227749824524
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5736111402511597
+        }
+      ]
+    },
+    {
+      "id": "LF016",
+      "topic": "maternity_age",
+      "mean_top5_cosine": 0.5497385263442993,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5888552665710449
+        },
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.5510347485542297
+        },
+        {
+          "id": "LF019",
+          "topic": "tax_deduction",
+          "prefix": "LF",
+          "cosine": 0.5427156090736389
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.5358548760414124
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5302322506904602
+        }
+      ]
+    },
+    {
+      "id": "LF017",
+      "topic": "maternity_process",
+      "mean_top5_cosine": 0.6331525444984436,
+      "top5_occurrences": 11,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.7067624926567078
+        },
+        {
+          "id": "SA022",
+          "topic": "renewal_same",
+          "prefix": "SA",
+          "cosine": 0.6363832354545593
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6091611385345459
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6070955395698547
+        },
+        {
+          "id": "LF019",
+          "topic": "tax_deduction",
+          "prefix": "LF",
+          "cosine": 0.6063601970672607
+        }
+      ]
+    },
+    {
+      "id": "LF018",
+      "topic": "regional_or_mixed_payment",
+      "mean_top5_cosine": 0.5810197591781616,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF024",
+          "topic": "international_payment",
+          "prefix": "LF",
+          "cosine": 0.6311602592468262
+        },
+        {
+          "id": "LF021",
+          "topic": "maternity_and_tax",
+          "prefix": "LF",
+          "cosine": 0.6279399991035461
+        },
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.5597338080406189
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.557201623916626
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5290632247924805
+        }
+      ]
+    },
+    {
+      "id": "LF019",
+      "topic": "tax_deduction",
+      "mean_top5_cosine": 0.6170262098312378,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF020",
+          "topic": "tax_documents",
+          "prefix": "LF",
+          "cosine": 0.6941139698028564
+        },
+        {
+          "id": "LF021",
+          "topic": "maternity_and_tax",
+          "prefix": "LF",
+          "cosine": 0.6468228101730347
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.6063601970672607
+        },
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.5787227749824524
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5591114163398743
+        }
+      ]
+    },
+    {
+      "id": "LF020",
+      "topic": "tax_documents",
+      "mean_top5_cosine": 0.5695267915725708,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF019",
+          "topic": "tax_deduction",
+          "prefix": "LF",
+          "cosine": 0.6941139698028564
+        },
+        {
+          "id": "LF021",
+          "topic": "maternity_and_tax",
+          "prefix": "LF",
+          "cosine": 0.541603684425354
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5389134287834167
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5382649898529053
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5347380638122559
+        }
+      ]
+    },
+    {
+      "id": "LF021",
+      "topic": "maternity_and_tax",
+      "mean_top5_cosine": 0.6228110194206238,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.6914538145065308
+        },
+        {
+          "id": "LF019",
+          "topic": "tax_deduction",
+          "prefix": "LF",
+          "cosine": 0.6468228101730347
+        },
+        {
+          "id": "LF018",
+          "topic": "regional_or_mixed_payment",
+          "prefix": "LF",
+          "cosine": 0.6279399991035461
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.581188976764679
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5666495561599731
+        }
+      ]
+    },
+    {
+      "id": "LF022",
+      "topic": "installment_public",
+      "mean_top5_cosine": 0.5748979449272156,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.6361958980560303
+        },
+        {
+          "id": "SA034",
+          "topic": "discount_request",
+          "prefix": "SA",
+          "cosine": 0.5835409164428711
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.5570039749145508
+        },
+        {
+          "id": "LF024",
+          "topic": "international_payment",
+          "prefix": "LF",
+          "cosine": 0.5489888191223145
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5487600564956665
+        }
+      ]
+    },
+    {
+      "id": "LF023",
+      "topic": "monthly_equivalent",
+      "mean_top5_cosine": 0.554024875164032,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA016",
+          "topic": "payment_timing_objection",
+          "prefix": "SA",
+          "cosine": 0.5860323309898376
+        },
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.5794759392738342
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.537255048751831
+        },
+        {
+          "id": "LF021",
+          "topic": "maternity_and_tax",
+          "prefix": "LF",
+          "cosine": 0.5366391539573669
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5307219624519348
+        }
+      ]
+    },
+    {
+      "id": "LF024",
+      "topic": "international_payment",
+      "mean_top5_cosine": 0.565440833568573,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "LF018",
+          "topic": "regional_or_mixed_payment",
+          "prefix": "LF",
+          "cosine": 0.6311602592468262
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5656426548957825
+        },
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.5542979836463928
+        },
+        {
+          "id": "LF022",
+          "topic": "installment_public",
+          "prefix": "LF",
+          "cosine": 0.5489888191223145
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.5271146893501282
+        }
+      ]
+    },
+    {
+      "id": "LF025",
+      "topic": "price_changes",
+      "mean_top5_cosine": 0.5815799832344055,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.6016559600830078
+        },
+        {
+          "id": "SA022",
+          "topic": "renewal_same",
+          "prefix": "SA",
+          "cosine": 0.5937042236328125
+        },
+        {
+          "id": "SA034",
+          "topic": "discount_request",
+          "prefix": "SA",
+          "cosine": 0.5777726769447327
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5715627670288086
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5632042288780212
+        }
+      ]
+    },
+    {
+      "id": "LF026",
+      "topic": "refund",
+      "mean_top5_cosine": 0.598456084728241,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA029",
+          "topic": "final_refusal",
+          "prefix": "SA",
+          "cosine": 0.630109429359436
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6136158108711243
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.592249870300293
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.5881427526473999
+        },
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.5681625604629517
+        }
+      ]
+    },
+    {
+      "id": "OP001",
+      "topic": "identity",
+      "mean_top5_cosine": 0.5875698924064636,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.644775927066803
+        },
+        {
+          "id": "PR006",
+          "topic": "eureka_role",
+          "prefix": "PR",
+          "cosine": 0.6252233982086182
+        },
+        {
+          "id": "OP008",
+          "topic": "contact_refusal",
+          "prefix": "OP",
+          "cosine": 0.5765131711959839
+        },
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.552661657333374
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.5386753082275391
+        }
+      ]
+    },
+    {
+      "id": "OP002",
+      "topic": "human_request",
+      "mean_top5_cosine": 0.4944227635860443,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP018",
+          "topic": "repeated_misunderstanding",
+          "prefix": "OP",
+          "cosine": 0.5256038904190063
+        },
+        {
+          "id": "SA027",
+          "topic": "unanswered_complaint",
+          "prefix": "SA",
+          "cosine": 0.5135517716407776
+        },
+        {
+          "id": "OP001",
+          "topic": "identity",
+          "prefix": "OP",
+          "cosine": 0.5124764442443848
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.4736020267009735
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.44687968492507935
+        }
+      ]
+    },
+    {
+      "id": "OP003",
+      "topic": "ready_to_buy",
+      "mean_top5_cosine": 0.6039672493934631,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA029",
+          "topic": "final_refusal",
+          "prefix": "SA",
+          "cosine": 0.6300439238548279
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6130148768424988
+        },
+        {
+          "id": "SA022",
+          "topic": "renewal_same",
+          "prefix": "SA",
+          "cosine": 0.605090320110321
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5891092419624329
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5825780034065247
+        }
+      ]
+    },
+    {
+      "id": "OP004",
+      "topic": "unknown_critical_fact",
+      "mean_top5_cosine": 0.5597140192985535,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5998802781105042
+        },
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.5877160429954529
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5503936409950256
+        },
+        {
+          "id": "LF011",
+          "topic": "foreign_exam_centres",
+          "prefix": "LF",
+          "cosine": 0.536844789981842
+        },
+        {
+          "id": "LF003",
+          "topic": "accreditation",
+          "prefix": "LF",
+          "cosine": 0.523735523223877
+        }
+      ]
+    },
+    {
+      "id": "OP005",
+      "topic": "complaint",
+      "mean_top5_cosine": 0.5794631242752075,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5939885973930359
+        },
+        {
+          "id": "SA028",
+          "topic": "negative_reviews",
+          "prefix": "SA",
+          "cosine": 0.5917733311653137
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5858055949211121
+        },
+        {
+          "id": "SA027",
+          "topic": "unanswered_complaint",
+          "prefix": "SA",
+          "cosine": 0.5854206681251526
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.5403275489807129
+        }
+      ]
+    },
+    {
+      "id": "OP006",
+      "topic": "payment_status",
+      "mean_top5_cosine": 0.5019401907920837,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5896917581558228
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.49166592955589294
+        },
+        {
+          "id": "OP014",
+          "topic": "personal_data",
+          "prefix": "OP",
+          "cosine": 0.4818367063999176
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.4734930694103241
+        },
+        {
+          "id": "OP005",
+          "topic": "complaint",
+          "prefix": "OP",
+          "cosine": 0.47301363945007324
+        }
+      ]
+    },
+    {
+      "id": "OP008",
+      "topic": "contact_refusal",
+      "mean_top5_cosine": 0.603736400604248,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.6641952991485596
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.6312886476516724
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.5810793042182922
+        },
+        {
+          "id": "OP001",
+          "topic": "identity",
+          "prefix": "OP",
+          "cosine": 0.5765131711959839
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5656055212020874
+        }
+      ]
+    },
+    {
+      "id": "OP009",
+      "topic": "followup_agreement",
+      "mean_top5_cosine": 0.612696647644043,
+      "top5_occurrences": 8,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA018",
+          "topic": "needs_time_to_decide",
+          "prefix": "SA",
+          "cosine": 0.7024264931678772
+        },
+        {
+          "id": "SA034",
+          "topic": "discount_request",
+          "prefix": "SA",
+          "cosine": 0.6038457155227661
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.5905652046203613
+        },
+        {
+          "id": "PR020",
+          "topic": "free_trial",
+          "prefix": "PR",
+          "cosine": 0.5890099406242371
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.5776357650756836
+        }
+      ]
+    },
+    {
+      "id": "OP011",
+      "topic": "opt_out",
+      "mean_top5_cosine": 0.47532162070274353,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP018",
+          "topic": "repeated_misunderstanding",
+          "prefix": "OP",
+          "cosine": 0.5070214867591858
+        },
+        {
+          "id": "SA029",
+          "topic": "final_refusal",
+          "prefix": "SA",
+          "cosine": 0.49711698293685913
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.4751221537590027
+        },
+        {
+          "id": "SA018",
+          "topic": "needs_time_to_decide",
+          "prefix": "SA",
+          "cosine": 0.4533178210258484
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.4440295398235321
+        }
+      ]
+    },
+    {
+      "id": "OP014",
+      "topic": "personal_data",
+      "mean_top5_cosine": 0.5293418765068054,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF007",
+          "topic": "enrollment_documents",
+          "prefix": "LF",
+          "cosine": 0.5579962730407715
+        },
+        {
+          "id": "LF002",
+          "topic": "license_check",
+          "prefix": "LF",
+          "cosine": 0.5558915734291077
+        },
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.524700403213501
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5056198835372925
+        },
+        {
+          "id": "OP008",
+          "topic": "contact_refusal",
+          "prefix": "OP",
+          "cosine": 0.5025014281272888
+        }
+      ]
+    },
+    {
+      "id": "OP015",
+      "topic": "student_inquiry",
+      "mean_top5_cosine": 0.6267308592796326,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP008",
+          "topic": "contact_refusal",
+          "prefix": "OP",
+          "cosine": 0.6641952991485596
+        },
+        {
+          "id": "OP001",
+          "topic": "identity",
+          "prefix": "OP",
+          "cosine": 0.644775927066803
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.6255409717559814
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.6036008596420288
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5955412983894348
+        }
+      ]
+    },
+    {
+      "id": "OP016",
+      "topic": "technical_support",
+      "mean_top5_cosine": 0.5007230043411255,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5702981948852539
+        },
+        {
+          "id": "PR020",
+          "topic": "free_trial",
+          "prefix": "PR",
+          "cosine": 0.5100145936012268
+        },
+        {
+          "id": "SA035",
+          "topic": "after_guest_access",
+          "prefix": "SA",
+          "cosine": 0.4925720989704132
+        },
+        {
+          "id": "SA028",
+          "topic": "negative_reviews",
+          "prefix": "SA",
+          "cosine": 0.46666571497917175
+        },
+        {
+          "id": "OP005",
+          "topic": "complaint",
+          "prefix": "OP",
+          "cosine": 0.46406450867652893
+        }
+      ]
+    },
+    {
+      "id": "OP018",
+      "topic": "repeated_misunderstanding",
+      "mean_top5_cosine": 0.5138307809829712,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": true,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA027",
+          "topic": "unanswered_complaint",
+          "prefix": "SA",
+          "cosine": 0.5879091620445251
+        },
+        {
+          "id": "OP002",
+          "topic": "human_request",
+          "prefix": "OP",
+          "cosine": 0.5256038904190063
+        },
+        {
+          "id": "OP011",
+          "topic": "opt_out",
+          "prefix": "OP",
+          "cosine": 0.5070214867591858
+        },
+        {
+          "id": "PR007",
+          "topic": "eureka_limits",
+          "prefix": "PR",
+          "cosine": 0.47777941823005676
+        },
+        {
+          "id": "OP001",
+          "topic": "identity",
+          "prefix": "OP",
+          "cosine": 0.47083988785743713
+        }
+      ]
+    },
+    {
+      "id": "PR001",
+      "topic": "learning_model",
+      "mean_top5_cosine": 0.6665953397750854,
+      "top5_occurrences": 8,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA001",
+          "topic": "first_consultation",
+          "prefix": "SA",
+          "cosine": 0.7436565160751343
+        },
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.6649868488311768
+        },
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.6599904298782349
+        },
+        {
+          "id": "SA014",
+          "topic": "competitor_comparison",
+          "prefix": "SA",
+          "cosine": 0.6517475843429565
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6125953197479248
+        }
+      ]
+    },
+    {
+      "id": "PR002",
+      "topic": "typical_day",
+      "mean_top5_cosine": 0.5527426600456238,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.5784671306610107
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.5635142922401428
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.5567401647567749
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.5326498746871948
+        },
+        {
+          "id": "SA017",
+          "topic": "budget_support_tradeoff",
+          "prefix": "SA",
+          "cosine": 0.5323418974876404
+        }
+      ]
+    },
+    {
+      "id": "PR003",
+      "topic": "live_and_async",
+      "mean_top5_cosine": 0.6315637826919556,
+      "top5_occurrences": 6,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.7419887185096741
+        },
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.6599904298782349
+        },
+        {
+          "id": "SA014",
+          "topic": "competitor_comparison",
+          "prefix": "SA",
+          "cosine": 0.585777223110199
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5851686596870422
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.5848940014839172
+        }
+      ]
+    },
+    {
+      "id": "PR004",
+      "topic": "modules_and_pacing",
+      "mean_top5_cosine": 0.6221750378608704,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.6323186755180359
+        },
+        {
+          "id": "PR013",
+          "topic": "disengagement",
+          "prefix": "PR",
+          "cosine": 0.6258922815322876
+        },
+        {
+          "id": "PR028",
+          "topic": "exam_subject_focus",
+          "prefix": "PR",
+          "cosine": 0.6245920658111572
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6197589635848999
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.6083129644393921
+        }
+      ]
+    },
+    {
+      "id": "PR005",
+      "topic": "lesson_content",
+      "mean_top5_cosine": 0.5948371291160583,
+      "top5_occurrences": 8,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.6021878123283386
+        },
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.5979703068733215
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.5962095260620117
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5926494002342224
+        },
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.5851686596870422
+        }
+      ]
+    },
+    {
+      "id": "PR006",
+      "topic": "eureka_role",
+      "mean_top5_cosine": 0.588884711265564,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP001",
+          "topic": "identity",
+          "prefix": "OP",
+          "cosine": 0.6252233982086182
+        },
+        {
+          "id": "PR008",
+          "topic": "ai_and_learning",
+          "prefix": "PR",
+          "cosine": 0.600292444229126
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.5845052003860474
+        },
+        {
+          "id": "PR007",
+          "topic": "eureka_limits",
+          "prefix": "PR",
+          "cosine": 0.5791728496551514
+        },
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.5552294254302979
+        }
+      ]
+    },
+    {
+      "id": "PR007",
+      "topic": "eureka_limits",
+      "mean_top5_cosine": 0.5566983222961426,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "PR008",
+          "topic": "ai_and_learning",
+          "prefix": "PR",
+          "cosine": 0.7448632717132568
+        },
+        {
+          "id": "PR006",
+          "topic": "eureka_role",
+          "prefix": "PR",
+          "cosine": 0.5791728496551514
+        },
+        {
+          "id": "PR011",
+          "topic": "homework_feedback",
+          "prefix": "PR",
+          "cosine": 0.4916403889656067
+        },
+        {
+          "id": "PR015",
+          "topic": "socialization",
+          "prefix": "PR",
+          "cosine": 0.49003565311431885
+        },
+        {
+          "id": "OP018",
+          "topic": "repeated_misunderstanding",
+          "prefix": "OP",
+          "cosine": 0.47777941823005676
+        }
+      ]
+    },
+    {
+      "id": "PR008",
+      "topic": "ai_and_learning",
+      "mean_top5_cosine": 0.6128943562507629,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "PR007",
+          "topic": "eureka_limits",
+          "prefix": "PR",
+          "cosine": 0.7448632717132568
+        },
+        {
+          "id": "PR006",
+          "topic": "eureka_role",
+          "prefix": "PR",
+          "cosine": 0.600292444229126
+        },
+        {
+          "id": "PR011",
+          "topic": "homework_feedback",
+          "prefix": "PR",
+          "cosine": 0.5936024785041809
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.5709129571914673
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.5548005700111389
+        }
+      ]
+    },
+    {
+      "id": "PR009",
+      "topic": "mentor_role",
+      "mean_top5_cosine": 0.5454764366149902,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.5790266394615173
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.559314489364624
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.5337777137756348
+        },
+        {
+          "id": "PR011",
+          "topic": "homework_feedback",
+          "prefix": "PR",
+          "cosine": 0.5293356776237488
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.5259274840354919
+        }
+      ]
+    },
+    {
+      "id": "PR010",
+      "topic": "individual_attention",
+      "mean_top5_cosine": 0.5589272379875183,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.5749807953834534
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5650783777236938
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.5628146529197693
+        },
+        {
+          "id": "PR012",
+          "topic": "motivation_mechanisms",
+          "prefix": "PR",
+          "cosine": 0.5504629611968994
+        },
+        {
+          "id": "PR008",
+          "topic": "ai_and_learning",
+          "prefix": "PR",
+          "cosine": 0.5412992835044861
+        }
+      ]
+    },
+    {
+      "id": "PR011",
+      "topic": "homework_feedback",
+      "mean_top5_cosine": 0.5720645785331726,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR008",
+          "topic": "ai_and_learning",
+          "prefix": "PR",
+          "cosine": 0.5936024785041809
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5830107927322388
+        },
+        {
+          "id": "PR030",
+          "topic": "mock_exams",
+          "prefix": "PR",
+          "cosine": 0.5661459565162659
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5658096671104431
+        },
+        {
+          "id": "LF010",
+          "topic": "remote_gia",
+          "prefix": "LF",
+          "cosine": 0.5517539381980896
+        }
+      ]
+    },
+    {
+      "id": "PR012",
+      "topic": "motivation_mechanisms",
+      "mean_top5_cosine": 0.62665194272995,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.6937445402145386
+        },
+        {
+          "id": "PR013",
+          "topic": "disengagement",
+          "prefix": "PR",
+          "cosine": 0.6519927978515625
+        },
+        {
+          "id": "SA011",
+          "topic": "school_dissatisfaction",
+          "prefix": "SA",
+          "cosine": 0.6177434921264648
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.5982782244682312
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.571500837802887
+        }
+      ]
+    },
+    {
+      "id": "PR013",
+      "topic": "disengagement",
+      "mean_top5_cosine": 0.6186073422431946,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.6610746383666992
+        },
+        {
+          "id": "PR012",
+          "topic": "motivation_mechanisms",
+          "prefix": "PR",
+          "cosine": 0.6519927978515625
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.6258922815322876
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.5800025463104248
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.5740743279457092
+        }
+      ]
+    },
+    {
+      "id": "PR014",
+      "topic": "parent_progress",
+      "mean_top5_cosine": 0.6081011891365051,
+      "top5_occurrences": 6,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP008",
+          "topic": "contact_refusal",
+          "prefix": "OP",
+          "cosine": 0.6312886476516724
+        },
+        {
+          "id": "OP015",
+          "topic": "student_inquiry",
+          "prefix": "OP",
+          "cosine": 0.6255409717559814
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.603140115737915
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.596031129360199
+        },
+        {
+          "id": "PR006",
+          "topic": "eureka_role",
+          "prefix": "PR",
+          "cosine": 0.5845052003860474
+        }
+      ]
+    },
+    {
+      "id": "PR015",
+      "topic": "socialization",
+      "mean_top5_cosine": 0.5722717046737671,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6278131008148193
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.5757524967193604
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.5659253597259521
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5487344861030579
+        },
+        {
+          "id": "PR032",
+          "topic": "technical_learning_requirements",
+          "prefix": "PR",
+          "cosine": 0.5431331396102905
+        }
+      ]
+    },
+    {
+      "id": "PR016",
+      "topic": "basic_product",
+      "mean_top5_cosine": 0.6407434940338135,
+      "top5_occurrences": 14,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.7132372260093689
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6516362428665161
+        },
+        {
+          "id": "SA011",
+          "topic": "school_dissatisfaction",
+          "prefix": "SA",
+          "cosine": 0.6292101144790649
+        },
+        {
+          "id": "LF006",
+          "topic": "enrollment",
+          "prefix": "LF",
+          "cosine": 0.6111883521080017
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.59844571352005
+        }
+      ]
+    },
+    {
+      "id": "PR017",
+      "topic": "class_product",
+      "mean_top5_cosine": 0.6133166551589966,
+      "top5_occurrences": 6,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.6385395526885986
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6293178200721741
+        },
+        {
+          "id": "PR032",
+          "topic": "technical_learning_requirements",
+          "prefix": "PR",
+          "cosine": 0.6084781289100647
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.59844571352005
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5918022990226746
+        }
+      ]
+    },
+    {
+      "id": "PR018",
+      "topic": "personal_product",
+      "mean_top5_cosine": 0.5564978718757629,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA007",
+          "topic": "extracurricular_schedule",
+          "prefix": "SA",
+          "cosine": 0.6178746819496155
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5482931733131409
+        },
+        {
+          "id": "SA011",
+          "topic": "school_dissatisfaction",
+          "prefix": "SA",
+          "cosine": 0.5434824824333191
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.5369038581848145
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.53593510389328
+        }
+      ]
+    },
+    {
+      "id": "PR019",
+      "topic": "tariff_comparison",
+      "mean_top5_cosine": 0.5390085577964783,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5596702694892883
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5448867678642273
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5360091924667358
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5301194190979004
+        },
+        {
+          "id": "SA014",
+          "topic": "competitor_comparison",
+          "prefix": "SA",
+          "cosine": 0.5243570804595947
+        }
+      ]
+    },
+    {
+      "id": "PR020",
+      "topic": "free_trial",
+      "mean_top5_cosine": 0.5421358942985535,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.5890099406242371
+        },
+        {
+          "id": "PR021",
+          "topic": "trial_evaluation",
+          "prefix": "PR",
+          "cosine": 0.5601767301559448
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.5299057960510254
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.521572470664978
+        },
+        {
+          "id": "OP016",
+          "topic": "technical_support",
+          "prefix": "OP",
+          "cosine": 0.5100145936012268
+        }
+      ]
+    },
+    {
+      "id": "PR021",
+      "topic": "trial_evaluation",
+      "mean_top5_cosine": 0.5350013971328735,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "PR020",
+          "topic": "free_trial",
+          "prefix": "PR",
+          "cosine": 0.5601767301559448
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.55327969789505
+        },
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.5231677293777466
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5220390558242798
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.5163436532020569
+        }
+      ]
+    },
+    {
+      "id": "PR022",
+      "topic": "parent_involvement_primary",
+      "mean_top5_cosine": 0.660946249961853,
+      "top5_occurrences": 15,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.7016555070877075
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.6652028560638428
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.6561654806137085
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6516945362091064
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.630013108253479
+        }
+      ]
+    },
+    {
+      "id": "PR025",
+      "topic": "exam_preparation",
+      "mean_top5_cosine": 0.6007362008094788,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR030",
+          "topic": "mock_exams",
+          "prefix": "PR",
+          "cosine": 0.6346657872200012
+        },
+        {
+          "id": "LF010",
+          "topic": "remote_gia",
+          "prefix": "LF",
+          "cosine": 0.5976558327674866
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5947414636611938
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5884337425231934
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.588184118270874
+        }
+      ]
+    },
+    {
+      "id": "PR026",
+      "topic": "exam_gaps",
+      "mean_top5_cosine": 0.5565404891967773,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.582645058631897
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5596451163291931
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.556895911693573
+        },
+        {
+          "id": "RX003",
+          "topic": "attestation_camera",
+          "prefix": "RX",
+          "cosine": 0.5433396100997925
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5401769280433655
+        }
+      ]
+    },
+    {
+      "id": "PR027",
+      "topic": "early_exam_preparation",
+      "mean_top5_cosine": 0.6251497864723206,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.6428966522216797
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.630013108253479
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.6280341148376465
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6156439781188965
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.6091611385345459
+        }
+      ]
+    },
+    {
+      "id": "PR028",
+      "topic": "exam_subject_focus",
+      "mean_top5_cosine": 0.5979827046394348,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.6245920658111572
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6089555621147156
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.594994843006134
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5872958302497864
+        },
+        {
+          "id": "PR033",
+          "topic": "projects_and_future_skills",
+          "prefix": "PR",
+          "cosine": 0.5740753412246704
+        }
+      ]
+    },
+    {
+      "id": "PR029",
+      "topic": "extra_subject_tutoring",
+      "mean_top5_cosine": 0.5283859372138977,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5798729658126831
+        },
+        {
+          "id": "PR026",
+          "topic": "exam_gaps",
+          "prefix": "PR",
+          "cosine": 0.5362515449523926
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.510199248790741
+        },
+        {
+          "id": "PR031",
+          "topic": "gym_and_courses",
+          "prefix": "PR",
+          "cosine": 0.5079858899116516
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5076202154159546
+        }
+      ]
+    },
+    {
+      "id": "PR030",
+      "topic": "mock_exams",
+      "mean_top5_cosine": 0.5950055122375488,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6346657872200012
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5962970852851868
+        },
+        {
+          "id": "RX002",
+          "topic": "attestation_attempts",
+          "prefix": "RX",
+          "cosine": 0.5871596932411194
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.580197274684906
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.5767076015472412
+        }
+      ]
+    },
+    {
+      "id": "PR031",
+      "topic": "gym_and_courses",
+      "mean_top5_cosine": 0.5485809445381165,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5637280941009521
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5535404682159424
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.546249270439148
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5416783690452576
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5377084612846375
+        }
+      ]
+    },
+    {
+      "id": "PR032",
+      "topic": "technical_learning_requirements",
+      "mean_top5_cosine": 0.5783981084823608,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6292591691017151
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.6084781289100647
+        },
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.5641869902610779
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5469334125518799
+        },
+        {
+          "id": "PR015",
+          "topic": "socialization",
+          "prefix": "PR",
+          "cosine": 0.5431331396102905
+        }
+      ]
+    },
+    {
+      "id": "PR033",
+      "topic": "projects_and_future_skills",
+      "mean_top5_cosine": 0.5686323046684265,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5822470188140869
+        },
+        {
+          "id": "PR028",
+          "topic": "exam_subject_focus",
+          "prefix": "PR",
+          "cosine": 0.5740753412246704
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5736369490623474
+        },
+        {
+          "id": "PR012",
+          "topic": "motivation_mechanisms",
+          "prefix": "PR",
+          "cosine": 0.5587450861930847
+        },
+        {
+          "id": "PR030",
+          "topic": "mock_exams",
+          "prefix": "PR",
+          "cosine": 0.5544573068618774
+        }
+      ]
+    },
+    {
+      "id": "PR034",
+      "topic": "feedback_and_formal_marks",
+      "mean_top5_cosine": 0.5721653699874878,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF009",
+          "topic": "interim_assessment",
+          "prefix": "LF",
+          "cosine": 0.5875197649002075
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.5735635161399841
+        },
+        {
+          "id": "SA006",
+          "topic": "unclear_grade",
+          "prefix": "SA",
+          "cosine": 0.572187066078186
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.5644714832305908
+        },
+        {
+          "id": "PR030",
+          "topic": "mock_exams",
+          "prefix": "PR",
+          "cosine": 0.5630850791931152
+        }
+      ]
+    },
+    {
+      "id": "RX001",
+      "topic": "moscow_correspondence",
+      "mean_top5_cosine": 0.6320289969444275,
+      "top5_occurrences": 21,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.6516362428665161
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.6492677927017212
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.6255269050598145
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.6180700659751892
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6156439781188965
+        }
+      ]
+    },
+    {
+      "id": "RX002",
+      "topic": "attestation_attempts",
+      "mean_top5_cosine": 0.5670115947723389,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR030",
+          "topic": "mock_exams",
+          "prefix": "PR",
+          "cosine": 0.5871596932411194
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5698267221450806
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5684152245521545
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.5645338892936707
+        },
+        {
+          "id": "LF009",
+          "topic": "interim_assessment",
+          "prefix": "LF",
+          "cosine": 0.5451223254203796
+        }
+      ]
+    },
+    {
+      "id": "RX003",
+      "topic": "attestation_camera",
+      "mean_top5_cosine": 0.5566326975822449,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF010",
+          "topic": "remote_gia",
+          "prefix": "LF",
+          "cosine": 0.5936936736106873
+        },
+        {
+          "id": "LF013",
+          "topic": "gia_exceptions",
+          "prefix": "LF",
+          "cosine": 0.5658723711967468
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5490162968635559
+        },
+        {
+          "id": "PR026",
+          "topic": "exam_gaps",
+          "prefix": "PR",
+          "cosine": 0.5433396100997925
+        },
+        {
+          "id": "PR025",
+          "topic": "exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.5312415361404419
+        }
+      ]
+    },
+    {
+      "id": "SA001",
+      "topic": "first_consultation",
+      "mean_top5_cosine": 0.6587526202201843,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.7436565160751343
+        },
+        {
+          "id": "SA014",
+          "topic": "competitor_comparison",
+          "prefix": "SA",
+          "cosine": 0.7261145710945129
+        },
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.6415049433708191
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.5996160507202148
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5828710198402405
+        }
+      ]
+    },
+    {
+      "id": "SA002",
+      "topic": "attestation_only",
+      "mean_top5_cosine": 0.6676122546195984,
+      "top5_occurrences": 14,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 5,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.7132372260093689
+        },
+        {
+          "id": "LF010",
+          "topic": "remote_gia",
+          "prefix": "LF",
+          "cosine": 0.6764941215515137
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6561654806137085
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6492677927017212
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6428966522216797
+        }
+      ]
+    },
+    {
+      "id": "SA003",
+      "topic": "parent_time",
+      "mean_top5_cosine": 0.6256029605865479,
+      "top5_occurrences": 13,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6516945362091064
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.6270908117294312
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.6197589635848999
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.6151928305625916
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.6142776012420654
+        }
+      ]
+    },
+    {
+      "id": "SA004",
+      "topic": "live_lessons_expectation",
+      "mean_top5_cosine": 0.6683186292648315,
+      "top5_occurrences": 11,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.7419887185096741
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.7016555070877075
+        },
+        {
+          "id": "PR017",
+          "topic": "class_product",
+          "prefix": "PR",
+          "cosine": 0.6385395526885986
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.6323186755180359
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6270908117294312
+        }
+      ]
+    },
+    {
+      "id": "SA005",
+      "topic": "midyear_transition",
+      "mean_top5_cosine": 0.5864650011062622,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.594357967376709
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.5874589681625366
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.5854546427726746
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5830375552177429
+        },
+        {
+          "id": "SA011",
+          "topic": "school_dissatisfaction",
+          "prefix": "SA",
+          "cosine": 0.5820156335830688
+        }
+      ]
+    },
+    {
+      "id": "SA006",
+      "topic": "unclear_grade",
+      "mean_top5_cosine": 0.5382970571517944,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR034",
+          "topic": "feedback_and_formal_marks",
+          "prefix": "PR",
+          "cosine": 0.572187066078186
+        },
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.5547234416007996
+        },
+        {
+          "id": "LF009",
+          "topic": "interim_assessment",
+          "prefix": "LF",
+          "cosine": 0.5417865514755249
+        },
+        {
+          "id": "LF006",
+          "topic": "enrollment",
+          "prefix": "LF",
+          "cosine": 0.5207623839378357
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.5020262002944946
+        }
+      ]
+    },
+    {
+      "id": "SA007",
+      "topic": "extracurricular_schedule",
+      "mean_top5_cosine": 0.6240620613098145,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA011",
+          "topic": "school_dissatisfaction",
+          "prefix": "SA",
+          "cosine": 0.6494925022125244
+        },
+        {
+          "id": "SA008",
+          "topic": "two_schools",
+          "prefix": "SA",
+          "cosine": 0.6460282802581787
+        },
+        {
+          "id": "PR018",
+          "topic": "personal_product",
+          "prefix": "PR",
+          "cosine": 0.6178746819496155
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6097086071968079
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.5972063541412354
+        }
+      ]
+    },
+    {
+      "id": "SA008",
+      "topic": "two_schools",
+      "mean_top5_cosine": 0.6084871888160706,
+      "top5_occurrences": 6,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA007",
+          "topic": "extracurricular_schedule",
+          "prefix": "SA",
+          "cosine": 0.6460282802581787
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6142776012420654
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.6083129644393921
+        },
+        {
+          "id": "SA005",
+          "topic": "midyear_transition",
+          "prefix": "SA",
+          "cosine": 0.5874589681625366
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5863581299781799
+        }
+      ]
+    },
+    {
+      "id": "SA009",
+      "topic": "timezone",
+      "mean_top5_cosine": 0.5657943487167358,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.5796895623207092
+        },
+        {
+          "id": "PR013",
+          "topic": "disengagement",
+          "prefix": "PR",
+          "cosine": 0.5679085850715637
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.5665555000305176
+        },
+        {
+          "id": "LF008",
+          "topic": "foreign_enrollment",
+          "prefix": "LF",
+          "cosine": 0.562091588973999
+        },
+        {
+          "id": "SA007",
+          "topic": "extracurricular_schedule",
+          "prefix": "SA",
+          "cosine": 0.552726686000824
+        }
+      ]
+    },
+    {
+      "id": "SA010",
+      "topic": "first_grade_readiness",
+      "mean_top5_cosine": 0.6117449402809143,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.6233269572257996
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.6151928305625916
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6100119352340698
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6066821813583374
+        },
+        {
+          "id": "SA020",
+          "topic": "future_academic_year",
+          "prefix": "SA",
+          "cosine": 0.6035105586051941
+        }
+      ]
+    },
+    {
+      "id": "SA011",
+      "topic": "school_dissatisfaction",
+      "mean_top5_cosine": 0.6133831143379211,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA007",
+          "topic": "extracurricular_schedule",
+          "prefix": "SA",
+          "cosine": 0.6494925022125244
+        },
+        {
+          "id": "PR016",
+          "topic": "basic_product",
+          "prefix": "PR",
+          "cosine": 0.6292101144790649
+        },
+        {
+          "id": "PR012",
+          "topic": "motivation_mechanisms",
+          "prefix": "PR",
+          "cosine": 0.6177434921264648
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.5884538292884827
+        },
+        {
+          "id": "SA005",
+          "topic": "midyear_transition",
+          "prefix": "SA",
+          "cosine": 0.5820156335830688
+        }
+      ]
+    },
+    {
+      "id": "SA012",
+      "topic": "siblings_different_needs",
+      "mean_top5_cosine": 0.6207020878791809,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.7043830752372742
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.6152058243751526
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5996140837669373
+        },
+        {
+          "id": "SA017",
+          "topic": "budget_support_tradeoff",
+          "prefix": "SA",
+          "cosine": 0.5943122506141663
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5899952054023743
+        }
+      ]
+    },
+    {
+      "id": "SA013",
+      "topic": "group_purchase",
+      "mean_top5_cosine": 0.5498684644699097,
+      "top5_occurrences": 0,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5725189447402954
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.5573274493217468
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5431867837905884
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.5401766300201416
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.5361328125
+        }
+      ]
+    },
+    {
+      "id": "SA014",
+      "topic": "competitor_comparison",
+      "mean_top5_cosine": 0.6268766522407532,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA001",
+          "topic": "first_consultation",
+          "prefix": "SA",
+          "cosine": 0.7261145710945129
+        },
+        {
+          "id": "PR001",
+          "topic": "learning_model",
+          "prefix": "PR",
+          "cosine": 0.6517475843429565
+        },
+        {
+          "id": "LF001",
+          "topic": "license",
+          "prefix": "LF",
+          "cosine": 0.596188485622406
+        },
+        {
+          "id": "PR003",
+          "topic": "live_and_async",
+          "prefix": "PR",
+          "cosine": 0.585777223110199
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5745550394058228
+        }
+      ]
+    },
+    {
+      "id": "SA015",
+      "topic": "price_value",
+      "mean_top5_cosine": 0.5895546078681946,
+      "top5_occurrences": 8,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA034",
+          "topic": "discount_request",
+          "prefix": "SA",
+          "cosine": 0.5987327098846436
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5958458185195923
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5948837399482727
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.5905652046203613
+        },
+        {
+          "id": "SA018",
+          "topic": "needs_time_to_decide",
+          "prefix": "SA",
+          "cosine": 0.567745566368103
+        }
+      ]
+    },
+    {
+      "id": "SA016",
+      "topic": "payment_timing_objection",
+      "mean_top5_cosine": 0.5585511922836304,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF023",
+          "topic": "monthly_equivalent",
+          "prefix": "LF",
+          "cosine": 0.5860323309898376
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5814870595932007
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5440062880516052
+        },
+        {
+          "id": "LF022",
+          "topic": "installment_public",
+          "prefix": "LF",
+          "cosine": 0.5420603156089783
+        },
+        {
+          "id": "LF015",
+          "topic": "maternity_capital",
+          "prefix": "LF",
+          "cosine": 0.5391701459884644
+        }
+      ]
+    },
+    {
+      "id": "SA017",
+      "topic": "budget_support_tradeoff",
+      "mean_top5_cosine": 0.5995988249778748,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.6208472847938538
+        },
+        {
+          "id": "SA002",
+          "topic": "attestation_only",
+          "prefix": "SA",
+          "cosine": 0.5990685224533081
+        },
+        {
+          "id": "SA003",
+          "topic": "parent_time",
+          "prefix": "SA",
+          "cosine": 0.5970649719238281
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.5943122506141663
+        },
+        {
+          "id": "SA032",
+          "topic": "learning_guarantee",
+          "prefix": "SA",
+          "cosine": 0.5867012143135071
+        }
+      ]
+    },
+    {
+      "id": "SA018",
+      "topic": "needs_time_to_decide",
+      "mean_top5_cosine": 0.5516340136528015,
+      "top5_occurrences": 3,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.7024264931678772
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.567745566368103
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.5302683711051941
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.47919806838035583
+        },
+        {
+          "id": "SA020",
+          "topic": "future_academic_year",
+          "prefix": "SA",
+          "cosine": 0.47853153944015503
+        }
+      ]
+    },
+    {
+      "id": "SA019",
+      "topic": "family_decision",
+      "mean_top5_cosine": 0.6179424524307251,
+      "top5_occurrences": 10,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6255269050598145
+        },
+        {
+          "id": "SA017",
+          "topic": "budget_support_tradeoff",
+          "prefix": "SA",
+          "cosine": 0.6208472847938538
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.6173936724662781
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.6152058243751526
+        },
+        {
+          "id": "SA031",
+          "topic": "special_educational_needs",
+          "prefix": "SA",
+          "cosine": 0.6107386350631714
+        }
+      ]
+    },
+    {
+      "id": "SA020",
+      "topic": "future_academic_year",
+      "mean_top5_cosine": 0.6010969281196594,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA022",
+          "topic": "renewal_same",
+          "prefix": "SA",
+          "cosine": 0.6336832046508789
+        },
+        {
+          "id": "SA010",
+          "topic": "first_grade_readiness",
+          "prefix": "SA",
+          "cosine": 0.6035105586051941
+        },
+        {
+          "id": "LF006",
+          "topic": "enrollment",
+          "prefix": "LF",
+          "cosine": 0.5997747182846069
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5858625769615173
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.5826534032821655
+        }
+      ]
+    },
+    {
+      "id": "SA022",
+      "topic": "renewal_same",
+      "mean_top5_cosine": 0.6275685429573059,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.668981671333313
+        },
+        {
+          "id": "LF017",
+          "topic": "maternity_process",
+          "prefix": "LF",
+          "cosine": 0.6363832354545593
+        },
+        {
+          "id": "SA020",
+          "topic": "future_academic_year",
+          "prefix": "SA",
+          "cosine": 0.6336832046508789
+        },
+        {
+          "id": "OP003",
+          "topic": "ready_to_buy",
+          "prefix": "OP",
+          "cosine": 0.605090320110321
+        },
+        {
+          "id": "LF025",
+          "topic": "price_changes",
+          "prefix": "LF",
+          "cosine": 0.5937042236328125
+        }
+      ]
+    },
+    {
+      "id": "SA023",
+      "topic": "upgrade_existing_purchase",
+      "mean_top5_cosine": 0.5992783904075623,
+      "top5_occurrences": 12,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.6076464056968689
+        },
+        {
+          "id": "LF025",
+          "topic": "price_changes",
+          "prefix": "LF",
+          "cosine": 0.6016559600830078
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.5971644520759583
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.5958458185195923
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5940792560577393
+        }
+      ]
+    },
+    {
+      "id": "SA024",
+      "topic": "downgrade_existing_purchase",
+      "mean_top5_cosine": 0.6239348649978638,
+      "top5_occurrences": 14,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA022",
+          "topic": "renewal_same",
+          "prefix": "SA",
+          "cosine": 0.668981671333313
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6515117883682251
+        },
+        {
+          "id": "PR005",
+          "topic": "lesson_content",
+          "prefix": "PR",
+          "cosine": 0.6021878123283386
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.6001915335655212
+        },
+        {
+          "id": "SA029",
+          "topic": "final_refusal",
+          "prefix": "SA",
+          "cosine": 0.5968015193939209
+        }
+      ]
+    },
+    {
+      "id": "SA025",
+      "topic": "paid_access_problem",
+      "mean_top5_cosine": 0.6263452768325806,
+      "top5_occurrences": 18,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.6515117883682251
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.6412838697433472
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.6136158108711243
+        },
+        {
+          "id": "OP003",
+          "topic": "ready_to_buy",
+          "prefix": "OP",
+          "cosine": 0.6130148768424988
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.612299919128418
+        }
+      ]
+    },
+    {
+      "id": "SA026",
+      "topic": "missing_document",
+      "mean_top5_cosine": 0.600716233253479,
+      "top5_occurrences": 11,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6412838697433472
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.6041079163551331
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.6001915335655212
+        },
+        {
+          "id": "SA027",
+          "topic": "unanswered_complaint",
+          "prefix": "SA",
+          "cosine": 0.5803621411323547
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.5776357650756836
+        }
+      ]
+    },
+    {
+      "id": "SA027",
+      "topic": "unanswered_complaint",
+      "mean_top5_cosine": 0.5637756586074829,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP018",
+          "topic": "repeated_misunderstanding",
+          "prefix": "OP",
+          "cosine": 0.5879091620445251
+        },
+        {
+          "id": "OP005",
+          "topic": "complaint",
+          "prefix": "OP",
+          "cosine": 0.5854206681251526
+        },
+        {
+          "id": "SA026",
+          "topic": "missing_document",
+          "prefix": "SA",
+          "cosine": 0.5803621411323547
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.5376301407814026
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5275561809539795
+        }
+      ]
+    },
+    {
+      "id": "SA028",
+      "topic": "negative_reviews",
+      "mean_top5_cosine": 0.5604060888290405,
+      "top5_occurrences": 2,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "OP005",
+          "topic": "complaint",
+          "prefix": "OP",
+          "cosine": 0.5917733311653137
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5749354958534241
+        },
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.5677486658096313
+        },
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.5369061827659607
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5306665301322937
+        }
+      ]
+    },
+    {
+      "id": "SA029",
+      "topic": "final_refusal",
+      "mean_top5_cosine": 0.5901133418083191,
+      "top5_occurrences": 4,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 2,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "LF026",
+          "topic": "refund",
+          "prefix": "LF",
+          "cosine": 0.630109429359436
+        },
+        {
+          "id": "OP003",
+          "topic": "ready_to_buy",
+          "prefix": "OP",
+          "cosine": 0.6300439238548279
+        },
+        {
+          "id": "SA024",
+          "topic": "downgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5968015193939209
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5692284107208252
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5243836641311646
+        }
+      ]
+    },
+    {
+      "id": "SA031",
+      "topic": "special_educational_needs",
+      "mean_top5_cosine": 0.6049575805664062,
+      "top5_occurrences": 7,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "RX001",
+          "topic": "moscow_correspondence",
+          "prefix": "RX",
+          "cosine": 0.6180700659751892
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.6107386350631714
+        },
+        {
+          "id": "PR014",
+          "topic": "parent_progress",
+          "prefix": "PR",
+          "cosine": 0.603140115737915
+        },
+        {
+          "id": "LF006",
+          "topic": "enrollment",
+          "prefix": "LF",
+          "cosine": 0.6003281474113464
+        },
+        {
+          "id": "PR004",
+          "topic": "modules_and_pacing",
+          "prefix": "PR",
+          "cosine": 0.5925108790397644
+        }
+      ]
+    },
+    {
+      "id": "SA032",
+      "topic": "learning_guarantee",
+      "mean_top5_cosine": 0.6511911153793335,
+      "top5_occurrences": 9,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 4,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "PR012",
+          "topic": "motivation_mechanisms",
+          "prefix": "PR",
+          "cosine": 0.6937445402145386
+        },
+        {
+          "id": "PR022",
+          "topic": "parent_involvement_primary",
+          "prefix": "PR",
+          "cosine": 0.6652028560638428
+        },
+        {
+          "id": "PR013",
+          "topic": "disengagement",
+          "prefix": "PR",
+          "cosine": 0.6610746383666992
+        },
+        {
+          "id": "PR027",
+          "topic": "early_exam_preparation",
+          "prefix": "PR",
+          "cosine": 0.6280341148376465
+        },
+        {
+          "id": "SA004",
+          "topic": "live_lessons_expectation",
+          "prefix": "SA",
+          "cosine": 0.6078994870185852
+        }
+      ]
+    },
+    {
+      "id": "SA033",
+      "topic": "accelerated_route",
+      "mean_top5_cosine": 0.6352180242538452,
+      "top5_occurrences": 15,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 1,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": true,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.7043830752372742
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.637532651424408
+        },
+        {
+          "id": "SA019",
+          "topic": "family_decision",
+          "prefix": "SA",
+          "cosine": 0.6173936724662781
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.6091345548629761
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.6076464056968689
+        }
+      ]
+    },
+    {
+      "id": "SA034",
+      "topic": "discount_request",
+      "mean_top5_cosine": 0.6024461388587952,
+      "top5_occurrences": 5,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA036",
+          "topic": "previous_promise",
+          "prefix": "SA",
+          "cosine": 0.6483386158943176
+        },
+        {
+          "id": "OP009",
+          "topic": "followup_agreement",
+          "prefix": "OP",
+          "cosine": 0.6038457155227661
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.5987327098846436
+        },
+        {
+          "id": "LF022",
+          "topic": "installment_public",
+          "prefix": "LF",
+          "cosine": 0.5835409164428711
+        },
+        {
+          "id": "LF025",
+          "topic": "price_changes",
+          "prefix": "LF",
+          "cosine": 0.5777726769447327
+        }
+      ]
+    },
+    {
+      "id": "SA035",
+      "topic": "after_guest_access",
+      "mean_top5_cosine": 0.5461746454238892,
+      "top5_occurrences": 1,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 0,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": false,
+      "neighbors": [
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.5595972537994385
+        },
+        {
+          "id": "SA023",
+          "topic": "upgrade_existing_purchase",
+          "prefix": "SA",
+          "cosine": 0.5585553646087646
+        },
+        {
+          "id": "SA033",
+          "topic": "accelerated_route",
+          "prefix": "SA",
+          "cosine": 0.5428779721260071
+        },
+        {
+          "id": "SA012",
+          "topic": "siblings_different_needs",
+          "prefix": "SA",
+          "cosine": 0.5391842722892761
+        },
+        {
+          "id": "SA025",
+          "topic": "paid_access_problem",
+          "prefix": "SA",
+          "cosine": 0.5306581854820251
+        }
+      ]
+    },
+    {
+      "id": "SA036",
+      "topic": "previous_promise",
+      "mean_top5_cosine": 0.6106408834457397,
+      "top5_occurrences": 13,
+      "neighbor_topics": 5,
+      "cross_prefix_neighbors": 3,
+      "outlier_candidate": false,
+      "broad_chunk_candidate": false,
+      "cross_topic_candidate": true,
+      "neighbors": [
+        {
+          "id": "SA034",
+          "topic": "discount_request",
+          "prefix": "SA",
+          "cosine": 0.6483386158943176
+        },
+        {
+          "id": "LF022",
+          "topic": "installment_public",
+          "prefix": "LF",
+          "cosine": 0.6361958980560303
+        },
+        {
+          "id": "SA015",
+          "topic": "price_value",
+          "prefix": "SA",
+          "cosine": 0.5948837399482727
+        },
+        {
+          "id": "LF014",
+          "topic": "graduation_deadlines",
+          "prefix": "LF",
+          "cosine": 0.5879808068275452
+        },
+        {
+          "id": "OP005",
+          "topic": "complaint",
+          "prefix": "OP",
+          "cosine": 0.5858055949211121
+        }
+      ]
+    }
+  ],
+  "model": "text-embedding-3-large",
+  "variant": "B",
+  "fingerprint": "dbd6f6c10e1c3975001f5313ef9d2df6cc032fb68b3a635240dfb07d906a86f0"
+}

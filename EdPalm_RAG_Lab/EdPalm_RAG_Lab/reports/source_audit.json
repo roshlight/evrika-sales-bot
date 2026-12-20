@@ -1,0 +1,749 @@
+{
+  "files": [
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/answer_review.jsonl",
+      "bytes": 101882,
+      "sha256": "7c99b106310b33f934fae04bb83a0dc04822d831a104453b5a2aaf8c51f8c690",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/answers_to_original_questions.md",
+      "bytes": 36915,
+      "sha256": "16a286049966f9d175c6ab4c002f071b7db245cd87b753628e408ac07833b42a",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/final_corpus_review.md",
+      "bytes": 24570,
+      "sha256": "7f8f4226317f3d3766c4d969071dfc7014e5adce21b192c8fff5e8fd2aa46648",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/legal_cross_review.md",
+      "bytes": 15068,
+      "sha256": "0d6920d27375ea317b64ecf1ec705aaa50a222a9459c776ee93c42c7ce12be85",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/legal_source_audit.md",
+      "bytes": 14066,
+      "sha256": "475657b0d2cc58233fc68b335cdcce96b7374f6b6b748ad72bfde5ab90386bf9",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/product_independent_review.md",
+      "bytes": 19971,
+      "sha256": "c29f8780a80acb343c564ccd30e8425ec4bfcb9f1c83a93c276a476ac3d48976",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/product_source_audit.md",
+      "bytes": 35261,
+      "sha256": "1c243b3889175efa5b0b6b23e122c77be341dd5e07a962c70808298ab3498fc2",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/sales_source_audit.md",
+      "bytes": 11074,
+      "sha256": "a9c9e274f58882cc2d2befce0cde118e59e31a19cfd89287a2924298f239ee5e",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/audit/workflow_independent_review.md",
+      "bytes": 13315,
+      "sha256": "247e84c64974d495608fa1c62acccb05d0fcd3527ae3c2c4bcc88d54d607c333",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/build_stats.json",
+      "bytes": 423,
+      "sha256": "882a99ec9923b88e29c3894d72fb9b2f7b758369115cdc4017f71d9b689ed5e1",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/chunk_aliases.json",
+      "bytes": 1205,
+      "sha256": "42bd494e14415d3decdc92c19b578e33a0138e6821faf05a394691d21afa7c14",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/commercial.md",
+      "bytes": 44659,
+      "sha256": "da11e3dbd9b8c24ff1154d598d5faa8e5ed776a54b418344a00e482f0b9c9b93",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/commercial_data.json",
+      "bytes": 92925,
+      "sha256": "a152d500c4519f5d95a080582d119ffcee16618eca08d24f81a7dbed70edf33b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/dialogue_policy.json",
+      "bytes": 5773,
+      "sha256": "be16dbc71e7648839fdba19dde0dcf39e89eab587b0b4ae005348feef8a00a09",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/dialogue_state.example.json",
+      "bytes": 2116,
+      "sha256": "035426110b08154202ae802b0d585617d9c0f97b024ff452e42bff1b9d29645c",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/evaluation_cases.jsonl",
+      "bytes": 57469,
+      "sha256": "718082c5180ed3cd4bbefc3f6b5eff661512f22d53823cf085c2001b98bd5849",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/evaluation_criteria.md",
+      "bytes": 21540,
+      "sha256": "75b81fa0fb8aa5844425fc9e55f3fc79b5954314d59769fba0ba037a47fbfe69",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/followup_rules.md",
+      "bytes": 3950,
+      "sha256": "d310650d4a9596eaed4280bfb9dbb980c0d4f72a97bf33f5487d2b7ed90552e2",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/handoff_rules.md",
+      "bytes": 6922,
+      "sha256": "5463bc3627f12aee20f9871af8ec65cbb3cd1be15a3b3c027946cf8bee701571",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/input_manifest.json",
+      "bytes": 4345,
+      "sha256": "85bb1725d5800a8d441171243e31576135b4b5ede2b3c1272963c0910f7954d4",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/open_questions.json",
+      "bytes": 59593,
+      "sha256": "12530775e00bc82211a95ef4b0d8d5a2c9714f50e4bd0b43b6aac6819e488fe0",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/open_questions.md",
+      "bytes": 58013,
+      "sha256": "620805b66bbcf335edbf7b4db7c2ab58b203594002799198b5d39104dffdd87f",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/qa_report.md",
+      "bytes": 9203,
+      "sha256": "d51034cf553e789bab9bc99d8b33ebc7ddb66bd94f0e1c54d74811d3363d2adc",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/qa_results.json",
+      "bytes": 1281,
+      "sha256": "4e19e803c972647a91f1f5feb933991326eb4f1e257b79c1f3ad26cf9fa193c8",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/rag_chunks.jsonl",
+      "bytes": 685850,
+      "sha256": "4314cd641045a8ca20e8e2dc4d53a66c9af25f01a8c3dbc8566730e6aeffcd2b",
+      "retrieval_source": true
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/rag_readable.md",
+      "bytes": 196353,
+      "sha256": "a336d5c852214227f01ac991c211e315f10cdb05d7e5b79351f3245ca5bb35af",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/README.md",
+      "bytes": 17958,
+      "sha256": "3c724d2e0230081dd6afbfa2eb21d9005aa6be5c84e4907c8c50a0462653f46d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/source_audit.md",
+      "bytes": 18958,
+      "sha256": "732e353e9e9e93bec249c8e3db07dc68ce232380e4893a0bbcbb79d5707ee418",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/sources.json",
+      "bytes": 40481,
+      "sha256": "492c7923b797153a5d78fb8f985994183e23c165b7aa8d7127246c84cab19705",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_rag_v1/edpalm_rag_v1/system_prompt.md",
+      "bytes": 20313,
+      "sha256": "6397ed11778cfde548fde99b8929f1eeada51534a4fbeb3767b9d3c5b278d728",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/analysis.json",
+      "bytes": 1426,
+      "sha256": "6c165ae80d05e5884d551154acd05c3ae9b5ba40fb40b5878fbd8d49259515bf",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/catalog.json",
+      "bytes": 17726,
+      "sha256": "1b34d1e5d2de63de3804ce0e9dbdb26d1cc0ffda7bd770db66d1ccc08e2d202e",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_01.json",
+      "bytes": 34521,
+      "sha256": "63dc87a5da2edab837cc7cd17833b6c8d22335f2f7165d87cdecfb56651e3110",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_02.json",
+      "bytes": 6629,
+      "sha256": "0a0efd14d9a94874fdd6dd55fbea0b4e66d014bcd83149c5be1cf12e2a23562a",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_03.json",
+      "bytes": 5809,
+      "sha256": "e63415bb913c6928d19d1fb0f9afed0cbf1c42f6fc426268f51b8cb79f8e4f8b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_04.json",
+      "bytes": 5774,
+      "sha256": "af4c17de5359f396384c7150f81ec44e936687440afa76d6157cc7662b273b1d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_05.json",
+      "bytes": 5274,
+      "sha256": "fc486cc12a9250ce448794a077022ab3f74d40193e0c830f0973bb8d86b140d9",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_06.json",
+      "bytes": 4760,
+      "sha256": "3d9030534b3ba3a806f5792825604ec7fab2084c004abfadeeebcf517a9a63bc",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_07.json",
+      "bytes": 4899,
+      "sha256": "8d89e4955724fe372c2ff05127c7db132989e061c654720f8e4593203282841c",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_08.json",
+      "bytes": 6757,
+      "sha256": "5866a0b9b2da8cbe6ec164f652861e7f3b4c1f876a437908adf96bc319073dc5",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_09.json",
+      "bytes": 3484,
+      "sha256": "bb858432c62ec43b4b373b5d35bdf42d427c107d897c00a552ed55264e481308",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_10.json",
+      "bytes": 3287,
+      "sha256": "20a5e9e563b56497224afd99542b96ebb00cd66d1c33276b6a4e2e0b1bc758cd",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/classes/grade_11.json",
+      "bytes": 3490,
+      "sha256": "9bf1ce56306c62fdd40e0bf2c74e3f411b5c10cba3377ea3fbd0ae81e76460d8",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/discovery.json",
+      "bytes": 441,
+      "sha256": "508b7564ffa349d9a5b00bfe834e34098321247fb73d048bc3cfdd1e631c5f4f",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/exams/exams.json",
+      "bytes": 126,
+      "sha256": "5c3fbceb288fec0f13a646509092927a8949d92fb6b7966c872ecac906330328",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/features/features.json",
+      "bytes": 6431,
+      "sha256": "0201ad70fdc658b083c09e496ca419be424096167dc04385d3fd4d056edecf65",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/modules/catalog.json",
+      "bytes": 6415,
+      "sha256": "a72e9a7e54a17badd0d523f4e00e9f590f20a939fac01e1b615a19d977d91519",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/followup_grade_03_04.json",
+      "bytes": 6063,
+      "sha256": "56ccc586670d9b6b43ba8253e753807b79aaafef7292b294f8e447cbf0fbd1b7",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/followup_grade_05_06.json",
+      "bytes": 10611,
+      "sha256": "0c0307b2b5fe4cc0bd4c38049b09444256e6731362651c607d38ec9a65f45cdc",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/followup_grade_07_08.json",
+      "bytes": 6952,
+      "sha256": "9e91333b5199a4505f6566e31d408de8e1749b00e11efa52e3e366eaebff847c",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_02_followup_visible_ui.json",
+      "bytes": 1695,
+      "sha256": "ad3aae22fe964854960681c5bd5efd02afb2d810aa6cb054f8a58747375e7779",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_02_math_course_outline.json",
+      "bytes": 2352,
+      "sha256": "baf5fd347f1b9fa44057ae1feed52c5d8d174cd8f3ab2135cf9fb7434e402650",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_02_vision_opencode.json",
+      "bytes": 3338,
+      "sha256": "9e4bf52fd4338271e054e59f1b301a3b6994de52be898932b408ef5f7557452b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_03_08_followup_audit.json",
+      "bytes": 3475,
+      "sha256": "3169dfbc421a38514bb336f0855918ba7143f496f84f495ab049885544b8ca03",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_03_vision_01.json",
+      "bytes": 2146,
+      "sha256": "7d685e1b5313683a5d916de6f894dee2d0a035aaf0061bf59adc4a2cb1d910ce",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_03_vision_01_attestations.json",
+      "bytes": 2489,
+      "sha256": "799e6e249f09a4a6da16e364f7f0f4cb82faef2c00d03d010fbd9f862408d75d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_03_vision_01_page.json",
+      "bytes": 3664,
+      "sha256": "eced6979ef9c544d95d2b2827dad669636b11fb56449351b303bd9938d8158cc",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_03_vision_01_subjects.json",
+      "bytes": 3003,
+      "sha256": "a99f9ef68fa0cb0308d3a46c45dfa8db71bdbaa9918ae7be7b9dd8e8f23bef53",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_04_vision_02.json",
+      "bytes": 2146,
+      "sha256": "d47310018a7b784758f8aa90846ac5234e6cae561ea94db3db8a565a7909941e",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_04_vision_02_attestations.json",
+      "bytes": 2725,
+      "sha256": "9780c39a3d6258e965e281b5930fc81b1aec1d0bb378d2a506301c8a8365ba75",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_04_vision_02_page.json",
+      "bytes": 3564,
+      "sha256": "de23694aad39ad7edd40429a4b19b4b81bddb7a004e751d8ed4e97d2cc581aba",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_04_vision_02_subjects.json",
+      "bytes": 3003,
+      "sha256": "28ff7c8d26b236f4b272703b01661dfd459ca333eb35fdd828dc52e04cd8e39d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_05_vision_04.json",
+      "bytes": 2139,
+      "sha256": "6549d5f8458af65a81cc48120cc501bae3314e65d96577fd369395df761b20e2",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_05_vision_04_attestations.json",
+      "bytes": 2803,
+      "sha256": "f47fe3630c473b58099bb1d7b3409d49d493ee85d29217c9d46ce931bf32ad61",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_05_vision_04_page.json",
+      "bytes": 3550,
+      "sha256": "9896f2be0407565d91ef5a597e42922e0a8168697e7a4be1fee81f959a042b4b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_05_vision_04_subjects.json",
+      "bytes": 3159,
+      "sha256": "ed7f1422b1108b776d64086cb28cf2937c2734116d427b23f6b5d1e2f47dc7c5",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_06_vision_05.json",
+      "bytes": 2141,
+      "sha256": "634ad2ed214be510ee46b60ebd808441f0fe1125f7baba5254a212a6f3d8ac3b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_06_vision_05_attestations.json",
+      "bytes": 2661,
+      "sha256": "2f2b94ace6d8edd1ea6d8c020fb3aa60b5784a3be8cffd23a5ab14b865d80924",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_06_vision_05_page.json",
+      "bytes": 3554,
+      "sha256": "ff84b64fd5f181672ce7e8ebeb01acbf41f9e3f530456a705981f4e9d373417d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_06_vision_05_subjects.json",
+      "bytes": 3159,
+      "sha256": "cd61a23acc011824ffbef0be8b753299db0d553ad54393da3c4a1ad601ff2d28",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_07_vision_06.json",
+      "bytes": 2141,
+      "sha256": "883c3d02e068eb7a8d2db038d0dc1411b7da9676165a4c3f42be8925659a83fd",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_07_vision_06_attestations.json",
+      "bytes": 3169,
+      "sha256": "bc45446ba59e69ceb8b24995c2eec4be90738d1e74bb61998b950ce79d8c296b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_07_vision_06_page.json",
+      "bytes": 3554,
+      "sha256": "6ab3ba77a60a4af57858566cb2729781bff0dc865a33ccfba6efdd9b84c24afa",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_07_vision_06_subjects.json",
+      "bytes": 3583,
+      "sha256": "aee7f6435ffa0d3e4dbb3e21a00fe8df42994cb7d2666023b9e4526ee89b1cd8",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_08_vision_07.json",
+      "bytes": 2139,
+      "sha256": "73f10d37f3af6b9e5fbcbde59b6d36a35bc11017cad1c8dc71a07a641b5f2cc5",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_08_vision_07_attestations.json",
+      "bytes": 3360,
+      "sha256": "47094982da21c4ac424bc3a38cea93e1b062d2fe10c2aada378d0ea2184ac384",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_08_vision_07_page.json",
+      "bytes": 3550,
+      "sha256": "eebd99dc0646309ce132f48e27e6ec3a791cec600a1810d8adaaeca3dee7c8f6",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grade_08_vision_07_subjects.json",
+      "bytes": 3619,
+      "sha256": "d8d40756d01364c57686f14f2782073c7b1d978ed2782edbb2a2b49f3c9548f0",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/cdp_visible/grades_09_11_class_pages.json",
+      "bytes": 3533,
+      "sha256": "a3e06ad898d0095fb91203d906b80b97d9a035c0155f6adef7709cd1f8c85814",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations/vision_profile_status.json",
+      "bytes": 19774,
+      "sha256": "c30f59bcce3fd8f3c5e4a85a061e138f5859ae65408ac445f86cec42c8e76728",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/observations.example.json",
+      "bytes": 267,
+      "sha256": "24bfd199eb7a84c96d542035ecebc2a57d970c47699f86978105f1d3c4b7c884",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/source_register.json",
+      "bytes": 4887,
+      "sha256": "eb0347ba49970e225ef3499f144625abb289e8ef5b20b4e051ef500aaeb678f0",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/data/subjects/catalog.json",
+      "bytes": 24100,
+      "sha256": "197fb3c76d9e2dd08a11f589f9257070b78ac0746f7244b0c29d7a1dbd1692fb",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/README.md",
+      "bytes": 5343,
+      "sha256": "d9687e9940382e19c4b1f21995c5ba48d71a2652741bfd52ae97dbdd318934f9",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/access_limitations.md",
+      "bytes": 4278,
+      "sha256": "a1b6cfa86b7029ee08bb962ae31d6b092046a27beeb598f11c36700b3376cf9c",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/ai_eureka.md",
+      "bytes": 3180,
+      "sha256": "35c664a648259b53728a7c498f3621101ea503ee4a26f9d7d8091caadec5683d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/architecture.md",
+      "bytes": 5569,
+      "sha256": "078aaab02c0b5234866072506c49fc3a5ab37ea721d5416fd79d064e891fd86d",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/checkpoint.md",
+      "bytes": 7329,
+      "sha256": "e75791eebd33196757d396a853f00753d339160b419521389346440db220ec51",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/coverage_audit.md",
+      "bytes": 10279,
+      "sha256": "b06fad7d8ee8d2661087380f8b8382a2e0daea0ab874d2747ec8d158fd0c874b",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/curriculum.md",
+      "bytes": 15405,
+      "sha256": "2dead654752a09ec85f0e350aaed81e1ac1b9ff6f3fc44cf51edcd6e911beb3c",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/eureka_verified.md",
+      "bytes": 2023,
+      "sha256": "499fdae46e4da976bfe0ff99d7501a52ac0a80339db07d7b667864263cdbb7b1",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/exam_preparation.md",
+      "bytes": 3172,
+      "sha256": "0b94e5f98cf1ccb3d8348543cb1f7d91f0a83f907ba047d785d6d4dd2e198d02",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/exams.md",
+      "bytes": 2652,
+      "sha256": "8f47c0422dab184eff369da42f695294466bb1fff546586787d191f70913a332",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/final_research_summary.md",
+      "bytes": 8374,
+      "sha256": "7712929dbfe7e0652555fabe97e4a8f8a4dbd1f6d46f694e75ed4bb95a39a872",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/gamification.md",
+      "bytes": 1846,
+      "sha256": "a593f82c164cd35752b94d8daedfcd064d06f196734e0439e32a1637424fb6b2",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/grade_comparison.md",
+      "bytes": 4493,
+      "sha256": "3ab860dcbebaa6f0177b7e57b32e302367919febdd947b7f0a1835785216e622",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/guest_access.md",
+      "bytes": 2388,
+      "sha256": "01967dd8aaf07843b6b5dec140beaef190b9d8ba09535574cbc4e67b29985047",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/knowledge_base.json",
+      "bytes": 14375,
+      "sha256": "f86527cf72ff3f7fc51bf1083c643bf851e68a6bd22d3b9ebfd65561172f4a48",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/knowledge_gaps.md",
+      "bytes": 6453,
+      "sha256": "9655a5f94d28d13e76b33ebd0d820fa4c71f1eb37950ceddf4f3829f313667bd",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/limitations.md",
+      "bytes": 4317,
+      "sha256": "edefa19df72ece8eec30ae1cdad6cedea4c23ada99099aa383e7a488bc8b1568",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/platform_features.md",
+      "bytes": 6471,
+      "sha256": "adf89c01a68dc497a5385680b6931aa8794572dec4c6b254c0460f256710afe8",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/platform_overview.md",
+      "bytes": 2205,
+      "sha256": "e365ded33bdd6a8415013ea34cd53da0c793ecc61ec8c8817102263094d72619",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/product_faq.md",
+      "bytes": 3112,
+      "sha256": "c52b987e3b8a3d06a0e5a95da33c9c43fb3dfebf44b6ac720f7e2727cc2a79c9",
+      "retrieval_source": false
+    },
+    {
+      "path": "edpalm_research/reports/rag_relevant_facts.json",
+      "bytes": 14356,
+      "sha256": "cda4eb895f7104072c59838cd0bfb4bb226de45e902401813ee6c75e8e64283e",
+      "retrieval_source": false
+    }
+  ],
+  "total_chunks": 109,
+  "semantic_chunks": 108,
+  "excluded_ids": [
+    "OP010"
+  ],
+  "unique_ids": 109,
+  "exact_duplicate_texts": 0,
+  "characters": {
+    "min": 493,
+    "median": 913,
+    "max": 1032
+  },
+  "evidence_status": {
+    "verified": 9,
+    "conditional": 36,
+    "source_statement": 23,
+    "workflow": 41
+  },
+  "broken_source_links": [],
+  "source_records": 43,
+  "scoped_grades": {
+    "LF004": [
+      9,
+      11
+    ],
+    "LF010": [
+      9,
+      11
+    ],
+    "LF011": [
+      9,
+      11
+    ],
+    "LF013": [
+      9,
+      11
+    ],
+    "LF014": [
+      9,
+      11
+    ],
+    "PR022": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "PR025": [
+      9,
+      11
+    ],
+    "PR026": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "PR027": [
+      8,
+      10
+    ],
+    "PR028": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "PR030": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "RX001": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "scoped_markets": {
+    "LF015": [
+      "RU"
+    ],
+    "LF016": [
+      "RU"
+    ],
+    "LF017": [
+      "RU"
+    ],
+    "LF018": [
+      "RU"
+    ],
+    "LF019": [
+      "RU"
+    ],
+    "LF020": [
+      "RU"
+    ],
+    "LF021": [
+      "RU"
+    ],
+    "LF022": [
+      "RU"
+    ],
+    "RX001": [
+      "RU"
+    ],
+    "RX002": [
+      "RU"
+    ],
+    "RX003": [
+      "RU"
+    ]
+  },
+  "active_price_offers": 0,
+  "disallowed_price_observations": 8
+}

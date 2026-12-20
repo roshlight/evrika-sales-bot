@@ -1,0 +1,178 @@
+[
+  {
+    "filename": "edpalm_research(3).zip",
+    "bytes": 1939295,
+    "sha256": "0bd10e89a4732f5d832a0b0f625fb4f86558b7c05277d654a0e3f5440e7d479d",
+    "read_success": true,
+    "member_count": 104,
+    "types": {
+      ".json": 55,
+      ".log": 1,
+      ".md": 19,
+      ".png": 1,
+      ".py": 14,
+      ".pyc": 14
+    },
+    "source_id": "A04"
+  },
+  {
+    "filename": "knowledge(2).zip",
+    "bytes": 255571,
+    "sha256": "e9c4c6f085c9e90c80eb034513bfe9554cb8b04a75be90a4ff98752540fc20b2",
+    "read_success": true,
+    "member_count": 42,
+    "types": {
+      ".jsonl": 1,
+      ".json": 40,
+      ".md": 1
+    },
+    "source_id": "A05"
+  },
+  {
+    "filename": "Вставленный Markdown(8).md",
+    "bytes": 49857,
+    "sha256": "cd0f364ff6bbdfed694af9640099b7d04d2ae9c5e890273ce37e5170812d2174",
+    "read_success": true,
+    "characters": 30850,
+    "lines": 841,
+    "source_id": "A01"
+  },
+  {
+    "filename": "Копия ИИ-бот — итоги встречи и план работ(2).docx",
+    "bytes": 12201,
+    "sha256": "c37ffe0ca22e76e681ee53f1540d2f55c210f3efba056c889ce20bc3bd103ebf",
+    "read_success": true,
+    "nonempty_paragraphs": 98,
+    "source_id": "A06"
+  },
+  {
+    "filename": "ПОДРОБНЫЙ РАЗБОР. Звонки и тексты Полины (1)(2).xlsx",
+    "bytes": 3287805,
+    "sha256": "5bbfe52292f4733fbebf81cf74663b4f2ce10ce138ce13c37564eec0a9c12926",
+    "read_success": true,
+    "sheets": [
+      {
+        "sheet": "Начните здесь",
+        "rows": 39,
+        "nonempty_rows": 39
+      },
+      {
+        "sheet": "Общий разбор",
+        "rows": 70,
+        "nonempty_rows": 65
+      },
+      {
+        "sheet": "Звонки",
+        "rows": 400,
+        "nonempty_rows": 400
+      },
+      {
+        "sheet": "Ход разговоров",
+        "rows": 1412,
+        "nonempty_rows": 1412
+      },
+      {
+        "sheet": "Вопросы",
+        "rows": 1695,
+        "nonempty_rows": 1695
+      },
+      {
+        "sheet": "Возражения",
+        "rows": 154,
+        "nonempty_rows": 154
+      },
+      {
+        "sheet": "Претензии и негатив",
+        "rows": 140,
+        "nonempty_rows": 140
+      },
+      {
+        "sheet": "Полные разборы",
+        "rows": 400,
+        "nonempty_rows": 400
+      },
+      {
+        "sheet": "Расшифровки",
+        "rows": 402,
+        "nonempty_rows": 402
+      },
+      {
+        "sheet": "Документы",
+        "rows": 21,
+        "nonempty_rows": 21
+      },
+      {
+        "sheet": "Охват и ограничения",
+        "rows": 17,
+        "nonempty_rows": 17
+      },
+      {
+        "sheet": "Подсчеты",
+        "rows": 40,
+        "nonempty_rows": 40
+      },
+      {
+        "sheet": "Типы обращений",
+        "rows": 28,
+        "nonempty_rows": 28
+      },
+      {
+        "sheet": "Сценарии для бота",
+        "rows": 28,
+        "nonempty_rows": 28
+      },
+      {
+        "sheet": "Метод для бота",
+        "rows": 21,
+        "nonempty_rows": 21
+      },
+      {
+        "sheet": "Границы ответов бота",
+        "rows": 13,
+        "nonempty_rows": 13
+      },
+      {
+        "sheet": "Примеры для обучения",
+        "rows": 34,
+        "nonempty_rows": 34
+      },
+      {
+        "sheet": "Подробные сценарии",
+        "rows": 406,
+        "nonempty_rows": 406
+      },
+      {
+        "sheet": "Контекст разговоров",
+        "rows": 331,
+        "nonempty_rows": 331
+      },
+      {
+        "sheet": "Правила сценариев",
+        "rows": 18,
+        "nonempty_rows": 18
+      },
+      {
+        "sheet": "Задача 2. Типы и диалоги",
+        "rows": 114,
+        "nonempty_rows": 114
+      },
+      {
+        "sheet": "Плохие и спорные диалоги",
+        "rows": 12,
+        "nonempty_rows": 12
+      }
+    ],
+    "source_id": "A02"
+  },
+  {
+    "filename": "Танскрибированные вебинары(3).zip",
+    "bytes": 848168,
+    "sha256": "2fa89652a520404194713338f16e4f5d347911bf61548d0c9be5d66829ffc8c9",
+    "read_success": true,
+    "member_count": 31,
+    "types": {
+      ".txt": 31
+    },
+    "source_id": "A03"
+  }
+]

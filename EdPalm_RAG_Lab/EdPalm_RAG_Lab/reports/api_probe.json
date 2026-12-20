@@ -1,0 +1,78 @@
+[
+  {
+    "model": "text-embedding-3-large",
+    "checked_at": "2026-11-29T14:17:10.595402+00:00",
+    "base_url": "https://api.a6api.vip/v1",
+    "status": "passed",
+    "dimension": 3072,
+    "batch_size": 2,
+    "finite": true,
+    "repeat_cosine": 1.0000001192092896,
+    "batch_cosine": 1.0000001192092896,
+    "max_repeat_delta": 0.0,
+    "calls": [
+      {
+        "api_ms": 1325.9387999987666,
+        "cache_hit": false,
+        "tokens": 20,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      },
+      {
+        "api_ms": 1570.8408999998937,
+        "cache_hit": false,
+        "tokens": 34,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      },
+      {
+        "api_ms": 1104.2522999996436,
+        "cache_hit": false,
+        "tokens": 20,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      }
+    ]
+  },
+  {
+    "model": "text-embedding-3-small",
+    "checked_at": "2026-11-29T14:17:14.685538+00:00",
+    "base_url": "https://api.a6api.vip/v1",
+    "status": "passed",
+    "dimension": 1536,
+    "batch_size": 2,
+    "finite": true,
+    "repeat_cosine": 1.0,
+    "batch_cosine": 1.0,
+    "max_repeat_delta": 0.0,
+    "calls": [
+      {
+        "api_ms": 1925.9047999985341,
+        "cache_hit": false,
+        "tokens": 20,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      },
+      {
+        "api_ms": 1742.7714000004926,
+        "cache_hit": false,
+        "tokens": 34,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      },
+      {
+        "api_ms": 1927.0137999992585,
+        "cache_hit": false,
+        "tokens": 20,
+        "requests": 1,
+        "errors": 0,
+        "redacted": false
+      }
+    ]
+  }
+]

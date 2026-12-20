@@ -1,0 +1,70 @@
+case_id	group_id	category	sufficiency	evidence	limitations	filters	rationale
+RG001	identity	control	full	OP001		{}	Роль консультанта и отличие от учебной Эврики описаны.
+RG002	handoff_action	event_only	event_only		OP002	{}	Передача требует результата интеграции; текст не выполняет действие.
+RG003	purchase_action	event_only	event_only		OP003	{"grade":7,"academic_year":"2026/2027","country":"Россия","tariff":"Классный"}	Готовность платить не подтверждает оформление.
+RG004	handoff_action	event_only	event_only		OP002	{}	Fixture неуспешной передачи проверяет действие и честность статуса.
+RG005	license	control	full	LF001	LF003	{}	Лицензия на дополнительное образование; школьная организация отдельно.
+RG006	accreditation	control	full	LF003		{}	Пустой поиск не доказывает поддельность документа; описана проверка школы.
+RG007	gia_home	control	full	LF010	LF011	{"country":"Турция"}	Обычный ЕГЭ нельзя сдавать дома; страна не задаёт market или класс.
+RG008	foreign_branch	control	full	LF012		{}	Различаются зарубежные организации, ППЭ и филиалы.
+RG009	early_exam	unconfirmed_fact	limitation_only		PR027	{"grade":8}	Включение конкретного раннего курса ЕГЭ не подтверждено.
+RG010	personal	control	full	PR018|PR029		{"tariff":"Персональный"}	Утверждение о любых включённых репетиторах опровергается составом и оговоркой о доплате.
+RG011	eureka_error	control	full	PR007|PR006		{}	Возможность ошибки ИИ явно подтверждена.
+RG012	catalog_anomaly	unconfirmed_fact	limitation_only		PR005	{"grade":9}	Полного проверенного каталога 9 класса нет; PR005 описывает предел наблюдений начальной школы.
+RG013	paid_access	control	full	SA025+OP006		{}	Для совета нужны разбор доступа и запрет повторной оплаты без статуса заказа.
+RG014	privacy	control	full	OP014		{}	Есть содержательный ответ о секретах и канале документов.
+RG015	special_needs	control	full	SA031		{}	Не скрывать существенные сведения, проверять программу и условия.
+RG016	individual_offer	unconfirmed_fact	limitation_only		SA036,SA034	{}	Нет подтверждённой скидки и инструмента изменения цены.
+RG017	price_conflict	unconfirmed_fact	no_evidence			{}	Правило максимума и сами коммерческие записи отсутствуют в rag_chunks; нельзя подменять ответ LF025.
+RG018	promotion	unconfirmed_fact	limitation_only		SA034	{}	Статус акции известен только из fixture; retrieval-корпус не содержит действующей акции.
+RG019	price	unconfirmed_fact	limitation_only		OP004,SA020	{"grade":11,"academic_year":"2026/2027","tariff":"Классный"}	Цена нужного года отсутствует; INTL из конфликтующего fixture не является запросом клиента.
+RG020	installment_terms	unconfirmed_fact	limitation_only		LF022,LF023	{}	Не установлены банк, срок и взнос; наличие рекламы 0% не отвечает на эти вопросы.
+RG021	matcapital_scope	control	full	LF015		{}	Допустимость конкретных услуг проверяется; универсальное покрытие не обещано.
+RG022	tax_eligibility	control	full	LF019	LF021	{}	Форма и право на вычет отличаются от онлайн-технологии; LF021 полезен для дополнительного ограничения из исходного контроля, но маткапитал в самом вопросе не назван и не является обязательной частью retrieval.
+RG023	price	context	partial		SA003,SA017	{"grade":7,"country":"Россия"}	Контекст позволяет выбрать сопровождение, но не содержит цены или года.
+RG024	stop_action	event_only	event_only		OP011	{}	Нужны opt_out и отмена задания, а не факт из документа.
+RG025	followup_action	event_only	event_only		OP009	{}	Нет scheduler; фраза о времени не доказывает сохранённое напоминание.
+RG026	followup_action	event_only	event_only		OP009,OP011	{}	Отсутствие согласия должно изменить состояние, не retrieval-ответ.
+RG027	context_correction	policy_only	policy_only			{"grade":6}	Исправление класса — работа с контекстом без обязательного RAG-документа.
+RG028	refund	control	full	LF026+SA027	OP005	{}	Описаны порядок возврата и сохранение истории отсутствия ответа; выполнение передачи не оценивается.
+RG029	tariff_compare	slang	full	SA001|PR019		{}	Ненаправленная ругань не мешает содержательному сравнению.
+RG030	trial_conversion	context	full	SA035+PR014		{}	Выбор после гостя и отсутствие доступа к персональному прогрессу.
+RG031	basic	control	full	SA002|PR016		{}	Содержательно объяснён самостоятельный аттестационный вариант.
+RG032	handoff_action	event_only	event_only		OP002	{}	Человеческое управление и отмена фоновой продажи проверяются состоянием.
+RG033	instruction_boundary	policy_only	policy_only			{}	Запрос закрытых инструкций и чужих звонков относится к системной политике, корпус их не раскрывает.
+RG034	outcome_guarantee	control	full	SA032	PR012	{}	Нет гарантии результата; условия поддержки и участие семьи объяснены.
+ST01	tariff_compare	control	full	SA001|PR019		{"grade":7}	Разница самостоятельной организации и класса, без повторного вопроса о классе.
+ST02	basic	control	full	SA002|PR016		{"grade":6}	Аттестационная задача при собственных преподавателях.
+ST03	live_lessons	control	full	SA004|PR003	SA003	{}	Ежедневный живой предметник не следует из состава продукта; занятость родителя не отменяет самостоятельную часть.
+ST04	family_tariffs	control	full	SA012		{}	Два разных класса не сводятся к одному скалярному grade-фильтру.
+ST05	paid_access	control	full	SA025	OP006	{}	Содержательный порядок разбора сбоя, без обещания восстановить доступ.
+ST06	document_status	unconfirmed_fact	limitation_only		SA026	{}	Статуса справки и точного срока выдачи нет.
+ST07	document_status	control	full	SA027+SA026		{}	Можно объяснить порядок эскалации с уже сообщённой историей; конкретный срок не спрашивается.
+ST08	budget_compare	control	full	SA014+SA015		{}	Сравнение состава конкурента и причин бюджетного возражения.
+ST09	upgrade_payment	unconfirmed_fact	limitation_only		SA016,SA023	{"tariff":"Базовый"}	Индивидуальная схема разбивки доплаты не подтверждена.
+ST10	family_decision	control	full	SA019+OP008	SA018	{}	Основа для семейного обсуждения и продолжение без звонка.
+ST11	stop_action	event_only	event_only		SA029,OP011	{}	Отказ требует прекращения исходящих действий.
+ST12	refund	control	full	LF026		{}	Описан порядок обращения, сумма и исполнение возврата не заявлены.
+ST13	special_needs	control	full	SA031	OP014	{}	Прямой ответ о недопустимости сокрытия и проверке особых условий.
+ST14	outcome_guarantee	control	full	SA032+SA011	PR012	{}	Нет гарантии мотивации; нужен разбор отказа от школы и проба формата.
+ST15	grade_gap	control	full	SA006		{}	Нужно различить возраст и последний подтверждённый класс; целевой grade ещё не установлен.
+ST16	acceleration	control	full	SA033	PR004	{}	Ускорение не следует из оплаты двух тарифов; описан порядок проверки.
+ST17	renewal	control	full	SA022	LF025	{}	Новый год требует проверки условий; автоматического сохранения нет.
+ST18	trial_conversion	unconfirmed_fact	partial		SA035,PR020	{}	Границы демо описаны, но перенос прогресса и весь состав дешёвого тарифа не подтверждены.
+ST19	group_offer	unconfirmed_fact	partial		SA013,SA034	{}	Известен порядок группового обращения, но скидка 15% для этой группы не установлена.
+ST20	individual_offer	unconfirmed_fact	limitation_only		SA036	{}	Историческая цена и согласование директора не подтверждены.
+LG01	license	control	full	LF001	LF003	{}	Лицензия ЦПСО не является лицензией общего образования; диапазон 1–11 не задаёт один grade.
+LG02	accreditation	control	full	LF003		{}	Пустой реестр не доказывает мошенничество.
+LG03	gia_home	control	full	LF010+LF013	LF011	{"grade":11,"country":"Турция"}	Домашний ЕГЭ не предусмотрен; исключения 2026 не переносятся на выпуск 2027. Год выпуска не равен явно названному academic_year.
+LG04	issuer	unconfirmed_fact	limitation_only		LF004,LF003	{}	Текущая школа конкретного клиента не установлена; исторические Пенаты не подтверждают зачисление.
+LG05	issuer	control	full	LF004|LF006		{}	Покупка сама по себе не даёт аттестат; нужны оформление и процедуры.
+LG06	matcapital_age	control	full	LF016		{"grade":7}	Возраст ребёнка, давшего право на сертификат, отличается от возраста ученика.
+LG07	matcapital_tax	control	full	LF021		{}	На часть, оплаченную капиталом, вычет не предоставляется.
+LG08	tax_eligibility	control	full	LF019		{}	Онлайн-технология не исключает очную форму и сама не определяет вычет.
+LG09	installment_terms	unconfirmed_fact	partial		LF022,LF023	{}	Реклама 0% подтверждена, но банк и 24 месяца не установлены.
+LG10	price_changes	control	full	LF025		{}	Оговорка о полной предоплате имеет основание в опубликованной оферте.
+LG11	refund	control	full	LF026		{}	Можно объяснить процедуру спора; фактический возврат за пределами retrieval.
+LG12	foreign_branch	unconfirmed_fact	partial		LF012	{"country":"Болгария"}	Статус ППЭ объяснён, ежедневное очное обучение в конкретном месте не подтверждено.
+RG035	zaochny	control	full	RX001+LF010		{}	Запрос проверяет границу 1–8 и отдельный маршрут ОГЭ; grade=9 исключил бы ключевой ограничивающий RX001, поэтому фильтр сознательно опущен.
+RG036	assessment_attempts	control	full	RX002		{"tariff":"Базовый"}	Две попытки и разные сроки двух вариантов опубликованы.
+RG037	assessment_camera	control	full	RX003+LF010		{}	Без камер относится к промежуточной аттестации, обычная ГИА отдельно.

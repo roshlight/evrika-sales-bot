@@ -1,0 +1,20 @@
+{
+  "stable": true,
+  "comparisons_at_k8": 2700,
+  "api_requests": 0,
+  "failures": [],
+  "max_score_delta": 0.0,
+  "current_code_hashes": {
+    "raglab/search.py": "6f1febcda9b1327306f80a1284df0cd7ae09c8eec3f3d92b4caf9dbaea508ae5",
+    "raglab/metrics.py": "897d4f0e77b4fd15044c5f217c3f0d324b840bf074b6b7de3b18e5dbc3167612",
+    "raglab/core.py": "d83f8f149e1c2b3bcf7cf352a807d43aa3fe3d18ef89e07d767553694f97cf1c",
+    "scripts/benchmark_retrieval.py": "906393b44c76b68aff26d994eb7537fb31fbeec79ee7108a420fb2c8c4364df1"
+  },
+  "original_code_hashes": {
+    "raglab/search.py": "2d67bd56e33fdee14630b404b994a63609a90c575fa57b1caee716313288f6c5",
+    "raglab/metrics.py": "897d4f0e77b4fd15044c5f217c3f0d324b840bf074b6b7de3b18e5dbc3167612",
+    "raglab/core.py": "d83f8f149e1c2b3bcf7cf352a807d43aa3fe3d18ef89e07d767553694f97cf1c",
+    "scripts/benchmark_retrieval.py": "906393b44c76b68aff26d994eb7537fb31fbeec79ee7108a420fb2c8c4364df1"
+  },
+  "note": "Fresh process, persistent cache only. Thresholds and selected configuration remain unchanged. Code identity guards can change without changing ranking."
+}

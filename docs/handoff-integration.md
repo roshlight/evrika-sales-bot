@@ -1,0 +1,9 @@
+# Existing Telegram handoff integration
+
+Recipient authorized for this integration: Telegram user 939470249, @roshlight. Configuration is separate from source defaults; `.env` was not read or edited by the implementation agent. No live API checks or messages were sent and the running process was not restarted.
+
+Changes reuse existing runtime staging/commit, handoffs table, pause mechanism and transport. Numeric ID normalization and optional username resolution with exact ID verification precede plain-text notification. The summary contract covers stage, needs per child, agreed variant, public price qualifiers, unknowns and next action. Transport supplies the actual customer contact. Consent must be boolean True; reason and summary are nonempty and bounded. Stale checks remain in place. One committed transfer sends one manager notice, confirms to the client and pauses. Multiple staged requests in the same turn stop after the first success.
+
+No schema migration. `failed` means a definite pre-send failure. `uncertain` is persisted before notification and survives interruption; no automatic retry, including later turns for that customer. Operators must investigate before manually reconciling uncertain delivery. No CRM, payment verification, manager-read receipt, guaranteed contact reachability or response-time commitment exists. Resume remains the existing operator API. Summary accuracy and contextual consent interpretation rely on the LLM; fake tests verify tool/runtime boundaries, not live model quality.
+
+Verification: `python -m pytest -q` could not run because system Python lacks pytest. Project command `.venv\Scripts\python.exe -m pytest -q` passed 202 tests before the final multiple-tool-call guard; final verification is recorded in the delivery report. No secrets or customer data were introduced into tests.

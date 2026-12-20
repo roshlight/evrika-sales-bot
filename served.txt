@@ -1,0 +1,4 @@
+﻿request='claude-haiku-5-5'
+  response meta: {"id": "msg_011ChTFSg1pgiTRrGy4XT1FD", "created": 1795774144, "model": "claude-haiku-5-5", "object": "chat.completion", "metadata": null, "moderation": null, "service_tier": null, "system_fingerprint": null, "usage": {"completion_tokens": 13, "prompt_tokens": 10, "total_tokens": 23, "completion_toke
+request='gpt-6-sol'
+  response meta: {"id": "resp_0f513792d5b18586016b0956c0edb087d2b1e2863ba3af1968", "created": 1795774153, "model": "gpt-6-sol", "object": "chat.completion", "metadata": null, "moderation": null, "service_tier": "default", "system_fingerprint": null, "usage": {"completion_tokens": 10, "prompt_tokens": 4388, "total_to

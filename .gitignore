@@ -1,33 +1,55 @@
-# Credentials and local configuration
+.venv/
+__pycache__/
+*.pyc
+
 .env
 .env.*
 !.env.example
-# Conversation data
-data/*
-!data/.gitkeep
-*.session
-*.session-*
-*.session-journal
-*.sqlite*
+
+*.session*
+tdata/
+
 *.db
-*.token
+*.sqlite*
 *.log
-log.txt
-# Runtime and Telegram Desktop
+
+ORIGINAL_UPLOADS/
+*.zip
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.session*
 tdata/
-tupdates/
-modules/
-*.exe
-*.dll
-.DS_Store
+*.db
+*.db-*
+*.sqlite*
+*.log
+/data/
+/logs/
+SOURCE_MATERIALS/
+ORIGINAL_UPLOADS/
+PRIVATE_SOURCES/
 *.zip
-messages.html
-*osint*
-*Sherlock*
-web/node_modules/
-web/dist/
+# Internal knowledge/requirements: publish only with school approval
+# Derived guidance is included for the authorized private delivery; raw sources stay excluded.
+!knowledge/consultation_playbook.jsonl
+# Public website tariff snapshot authorized for project delivery
+!knowledge/product_catalog.json
+*.transport.lock
+/dist/
+# Local exports of client chat state; never commit
+db_full.txt
+live-dialogue-eval*.json
+/knowledge/commercial/commercial_catalog_history/
+/reports/commercial/captures/
+/reports/commercial/publication_history/
+# Static RAG knowledge indices (not customer databases)
+!knowledge/edpalm_rag_v1/fts.sqlite3
+!knowledge/edpalm_rag_v1/large__C.sqlite3

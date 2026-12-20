@@ -1,0 +1,128 @@
+[
+  {
+    "model": "text-embedding-3-large",
+    "variant": "A",
+    "dimension": 3072,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "78fa87f0dbd60aa35292cff47339f43ab994cbcea0c337fd3cfc6e00a2e90839",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 26731.414399999267,
+    "api_ms": 26146.164199995837,
+    "cache_hit": false,
+    "tokens": 41087,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-large"
+    ],
+    "usage_supported": true
+  },
+  {
+    "model": "text-embedding-3-large",
+    "variant": "B",
+    "dimension": 3072,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "124eac5a2ca7f69ed5937a2ef63655146de8e0d491667bc1572624ef7f66c007",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 24077.952699999514,
+    "api_ms": 23493.036800000482,
+    "cache_hit": false,
+    "tokens": 8422,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-large"
+    ],
+    "usage_supported": true
+  },
+  {
+    "model": "text-embedding-3-large",
+    "variant": "C",
+    "dimension": 3072,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "f44d2d98d8ac29e1074c38f2a1a4c40dc52df19d694dee330b21c9030f31589a",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 28992.97320000005,
+    "api_ms": 28243.704099999377,
+    "cache_hit": false,
+    "tokens": 45974,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-large"
+    ],
+    "usage_supported": true
+  },
+  {
+    "model": "text-embedding-3-small",
+    "variant": "A",
+    "dimension": 1536,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "a4ecf88fb7a204d168c05cc8cb64926c099ee3745692bd12f93e9f6c4a426094",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 25397.408599999835,
+    "api_ms": 24676.290999999765,
+    "cache_hit": false,
+    "tokens": 41087,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-small"
+    ],
+    "usage_supported": true
+  },
+  {
+    "model": "text-embedding-3-small",
+    "variant": "B",
+    "dimension": 1536,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "93822df2b7d82de1ba1a02b3a955a32c19c0389f1682ee264c3f7a9577038f0f",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 22353.822299999592,
+    "api_ms": 21831.13450000201,
+    "cache_hit": false,
+    "tokens": 8422,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-small"
+    ],
+    "usage_supported": true
+  },
+  {
+    "model": "text-embedding-3-small",
+    "variant": "C",
+    "dimension": 1536,
+    "corpus_hash": "12ff7d88069c26c88f15e26537d1699f89cddd7957d208fc7677f49be15dca00",
+    "rows_hash": "160d5ec1461ab304064df323667f66099c5c271687e2bdbe4c26d73242448260",
+    "count": 108,
+    "recomputed": 108,
+    "reused": 0,
+    "elapsed_ms": 27370.80539999988,
+    "api_ms": 26962.659300001178,
+    "cache_hit": false,
+    "tokens": 45974,
+    "requests": 7,
+    "errors": 0,
+    "redacted": false,
+    "response_models": [
+      "text-embedding-3-small"
+    ],
+    "usage_supported": true
+  }
+]

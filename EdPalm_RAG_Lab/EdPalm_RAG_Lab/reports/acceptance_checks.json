@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "indexes": [
+    {
+      "model": "text-embedding-3-large",
+      "variant": "A",
+      "shape": [
+        108,
+        3072
+      ],
+      "projection_current": true
+    },
+    {
+      "model": "text-embedding-3-large",
+      "variant": "B",
+      "shape": [
+        108,
+        3072
+      ],
+      "projection_current": true
+    },
+    {
+      "model": "text-embedding-3-large",
+      "variant": "C",
+      "shape": [
+        108,
+        3072
+      ],
+      "projection_current": true
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "A",
+      "shape": [
+        108,
+        1536
+      ],
+      "projection_current": true
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "B",
+      "shape": [
+        108,
+        1536
+      ],
+      "projection_current": true
+    },
+    {
+      "model": "text-embedding-3-small",
+      "variant": "C",
+      "shape": [
+        108,
+        1536
+      ],
+      "projection_current": true
+    }
+  ],
+  "summaries": 120,
+  "required_artifacts": [
+    "README.md",
+    "requirements.txt",
+    ".env.example",
+    "scripts/build_index.py",
+    "scripts/benchmark_retrieval.py",
+    "scripts/visualize_embeddings.py",
+    "evals/retrieval_queries.jsonl",
+    "reports/benchmark_results.json",
+    "reports/benchmark_results.csv",
+    "reports/retrieval_report.md",
+    "reports/chunk_quality_report.md",
+    "reports/embedding_maps/index.html",
+    "reports/reproducibility.json"
+  ],
+  "secret_leaks": 0,
+  "fresh_process_reproducibility": true
+}

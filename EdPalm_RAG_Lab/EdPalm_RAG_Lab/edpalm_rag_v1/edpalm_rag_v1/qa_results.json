@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "checks": [
+    "All JSON and JSONL files parse",
+    "Chunk IDs, exact text ordering, sizes and source links are consistent",
+    "No exact duplicate texts or answers",
+    "No guest ID or common token markers in client text",
+    "No product price amounts in stable RAG; legal tax expense limit is explicitly exempt",
+    "Aliases, answer reviews and all unexecuted evaluation-case links resolve",
+    "Open questions cover all original gaps and refer to active chunks",
+    "All research price observations remain excluded from customer quotes",
+    "MVP flags preserve Telegram scope, no nurture and configured-event-only follow-up"
+  ],
+  "errors": [],
+  "limitations": [
+    "No real model, retrieval, Telegram delivery or business conversion has been tested.",
+    "Source claims are dated; this validator does not recheck websites.",
+    "Current price offers, discounts and payment plans still need approved scoped records."
+  ],
+  "counts": {
+    "chunks": 109,
+    "semantic_chunks": 108,
+    "explicit_event_chunks": 1,
+    "reviewed_answers": 109,
+    "evaluation_cases_not_run": 69,
+    "open_questions": 29,
+    "covered_original_gaps": 34,
+    "source_registry_records": 43,
+    "price_observations": 8,
+    "active_price_offers": 0
+  }
+}

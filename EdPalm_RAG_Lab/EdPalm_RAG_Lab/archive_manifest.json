@@ -1,0 +1,646 @@
+{
+  "name": "EdPalm_RAG_Lab",
+  "files": [
+    {
+      "path": "EdPalm_RAG_Lab/.env.example",
+      "size": 169,
+      "sha256": "cbf33a6c8473c78191078d9f951c84531e3b98c0875385dbe49be80fcae3ec13"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/ARCHITECTURE.md",
+      "size": 4573,
+      "sha256": "cc83f2c0406b3bcf63671a128b4fa7a41052aa127394bce5667bfb11502a1e5e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/answer_review.jsonl",
+      "size": 101882,
+      "sha256": "7c99b106310b33f934fae04bb83a0dc04822d831a104453b5a2aaf8c51f8c690"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/answers_to_original_questions.md",
+      "size": 36915,
+      "sha256": "16a286049966f9d175c6ab4c002f071b7db245cd87b753628e408ac07833b42a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/final_corpus_review.md",
+      "size": 24570,
+      "sha256": "7f8f4226317f3d3766c4d969071dfc7014e5adce21b192c8fff5e8fd2aa46648"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/legal_cross_review.md",
+      "size": 15068,
+      "sha256": "0d6920d27375ea317b64ecf1ec705aaa50a222a9459c776ee93c42c7ce12be85"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/legal_source_audit.md",
+      "size": 14066,
+      "sha256": "475657b0d2cc58233fc68b335cdcce96b7374f6b6b748ad72bfde5ab90386bf9"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/product_independent_review.md",
+      "size": 19971,
+      "sha256": "c29f8780a80acb343c564ccd30e8425ec4bfcb9f1c83a93c276a476ac3d48976"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/product_source_audit.md",
+      "size": 35261,
+      "sha256": "1c243b3889175efa5b0b6b23e122c77be341dd5e07a962c70808298ab3498fc2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/sales_source_audit.md",
+      "size": 11074,
+      "sha256": "a9c9e274f58882cc2d2befce0cde118e59e31a19cfd89287a2924298f239ee5e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/audit/workflow_independent_review.md",
+      "size": 13315,
+      "sha256": "247e84c64974d495608fa1c62acccb05d0fcd3527ae3c2c4bcc88d54d607c333"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/build_stats.json",
+      "size": 423,
+      "sha256": "882a99ec9923b88e29c3894d72fb9b2f7b758369115cdc4017f71d9b689ed5e1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/chunk_aliases.json",
+      "size": 1205,
+      "sha256": "42bd494e14415d3decdc92c19b578e33a0138e6821faf05a394691d21afa7c14"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/commercial.md",
+      "size": 44659,
+      "sha256": "da11e3dbd9b8c24ff1154d598d5faa8e5ed776a54b418344a00e482f0b9c9b93"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/commercial_data.json",
+      "size": 92925,
+      "sha256": "a152d500c4519f5d95a080582d119ffcee16618eca08d24f81a7dbed70edf33b"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/dialogue_policy.json",
+      "size": 5773,
+      "sha256": "be16dbc71e7648839fdba19dde0dcf39e89eab587b0b4ae005348feef8a00a09"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/dialogue_state.example.json",
+      "size": 2116,
+      "sha256": "035426110b08154202ae802b0d585617d9c0f97b024ff452e42bff1b9d29645c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/evaluation_cases.jsonl",
+      "size": 57469,
+      "sha256": "718082c5180ed3cd4bbefc3f6b5eff661512f22d53823cf085c2001b98bd5849"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/evaluation_criteria.md",
+      "size": 21540,
+      "sha256": "75b81fa0fb8aa5844425fc9e55f3fc79b5954314d59769fba0ba037a47fbfe69"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/followup_rules.md",
+      "size": 3950,
+      "sha256": "d310650d4a9596eaed4280bfb9dbb980c0d4f72a97bf33f5487d2b7ed90552e2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/handoff_rules.md",
+      "size": 6922,
+      "sha256": "5463bc3627f12aee20f9871af8ec65cbb3cd1be15a3b3c027946cf8bee701571"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/input_manifest.json",
+      "size": 4345,
+      "sha256": "85bb1725d5800a8d441171243e31576135b4b5ede2b3c1272963c0910f7954d4"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/open_questions.json",
+      "size": 59593,
+      "sha256": "12530775e00bc82211a95ef4b0d8d5a2c9714f50e4bd0b43b6aac6819e488fe0"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/open_questions.md",
+      "size": 58013,
+      "sha256": "620805b66bbcf335edbf7b4db7c2ab58b203594002799198b5d39104dffdd87f"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/qa_report.md",
+      "size": 9203,
+      "sha256": "d51034cf553e789bab9bc99d8b33ebc7ddb66bd94f0e1c54d74811d3363d2adc"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/qa_results.json",
+      "size": 1281,
+      "sha256": "4e19e803c972647a91f1f5feb933991326eb4f1e257b79c1f3ad26cf9fa193c8"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/rag_chunks.jsonl",
+      "size": 685850,
+      "sha256": "4314cd641045a8ca20e8e2dc4d53a66c9af25f01a8c3dbc8566730e6aeffcd2b"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/rag_readable.md",
+      "size": 196353,
+      "sha256": "a336d5c852214227f01ac991c211e315f10cdb05d7e5b79351f3245ca5bb35af"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/README.md",
+      "size": 17958,
+      "sha256": "3c724d2e0230081dd6afbfa2eb21d9005aa6be5c84e4907c8c50a0462653f46d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/source_audit.md",
+      "size": 18958,
+      "sha256": "732e353e9e9e93bec249c8e3db07dc68ce232380e4893a0bbcbb79d5707ee418"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/sources.json",
+      "size": 40481,
+      "sha256": "492c7923b797153a5d78fb8f985994183e23c165b7aa8d7127246c84cab19705"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/system_prompt.md",
+      "size": 20313,
+      "sha256": "6397ed11778cfde548fde99b8929f1eeada51534a4fbeb3767b9d3c5b278d728"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/edpalm_rag_v1/edpalm_rag_v1/validate_package.py",
+      "size": 9316,
+      "sha256": "798f81ffcbe753654ae2c23ab7e779ccb81293c6148d5cd7f0a44d5ab8a9c043"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/authored.tsv",
+      "size": 37175,
+      "sha256": "c2d7b165aeeebe1bf950e0aba84902e7bb923ad03dca329b8b6c6f0192983b7b"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/controls.tsv",
+      "size": 13338,
+      "sha256": "7ee9c2455ac6c230b1d99843b6c92212166653f698eafb50022d7887d8cd961c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/exclusions.jsonl",
+      "size": 4228,
+      "sha256": "c286cbaa463fd302a7c67c864b81373c2f1e54e21222dabdd469d68ad58b83aa"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/INTEGRATION.md",
+      "size": 3619,
+      "sha256": "8d94bd4e98be02a7dd046e9f7543eb1248b9d57884875c5d9f3c2a2656e7afc4"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/manifest.json",
+      "size": 3171,
+      "sha256": "0393b03001d587b32d32e2acbc13949aff7ee5d921ff79c9974edf09c25f05d2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/README.md",
+      "size": 17691,
+      "sha256": "2c5680af7d92354c7ec54e1ff6e6de42ab182272c3390c32adb70760cf12c914"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/retrieval_queries.jsonl",
+      "size": 148791,
+      "sha256": "efbe5bf3f716498dbf275d7c7e27ba4e9c2c1e6c44dd9a00bcf2e4c8882af9ef"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/evals/validation.json",
+      "size": 1341,
+      "sha256": "93a4643bed81e1145fd01e97c4d171364425d2c2c8e93b759a26dea40b867dbf"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/fts.sqlite3",
+      "size": 700416,
+      "sha256": "044d78b101f63947c8b0fe6598ecfa69ea399de2574e07e1556eea41500ca108"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-large__A.sqlite3",
+      "size": 2138112,
+      "sha256": "a58d46b0165e1ffc8127ccf22c2cbc1763d8d97e4b38c5f2337543ea39b6cab9"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-large__B.sqlite3",
+      "size": 2138112,
+      "sha256": "0bd38b92ea6632986c56d79796e2b7f9a9186019e31da6b7f6358016004832ba"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-large__C.sqlite3",
+      "size": 2138112,
+      "sha256": "917a70dc6a4ae10958b301db7c127fb0651092c89e84d849e1a251374ff5911e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-small__A.sqlite3",
+      "size": 1478656,
+      "sha256": "c074d3d33fd59bf2ab78227b01699063a7b4e249b5b8a7cfaf42acc3fccc597a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-small__B.sqlite3",
+      "size": 1478656,
+      "sha256": "2c93e0d4abc3cfa52e0b24e57d4d8bb31f6bbb2532aa590aacfa6dd5177cb152"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/indexes/text-embedding-3-small__C.sqlite3",
+      "size": 1478656,
+      "sha256": "eb1f522174c329b8082cc0dbb8765cfbdb4e18b3b1bc56f24afa6df681dead4f"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/__init__.py",
+      "size": 47,
+      "sha256": "5c4f997d693a4b3fa2508f135f3144b5e6fa463c6971528354343de7f4428c81"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/app.py",
+      "size": 10137,
+      "sha256": "5d2d830672e9a1f0dc1f1e22e5324dd8ee133c4865134053b90b07cea3898deb"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/core.py",
+      "size": 21769,
+      "sha256": "d83f8f149e1c2b3bcf7cf352a807d43aa3fe3d18ef89e07d767553694f97cf1c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/metrics.py",
+      "size": 5618,
+      "sha256": "897d4f0e77b4fd15044c5f217c3f0d324b840bf074b6b7de3b18e5dbc3167612"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/search.py",
+      "size": 11583,
+      "sha256": "6f1febcda9b1327306f80a1284df0cd7ae09c8eec3f3d92b4caf9dbaea508ae5"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/raglab/visualization.py",
+      "size": 8318,
+      "sha256": "0e5bb91aad13a85af068dff1ef0d2bbd079e7e1a22b8ec850c8e5cde9fca473e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/README.md",
+      "size": 7906,
+      "sha256": "e9ad8abeeaf6b63e53766d1d348d491be884b22cb05cb40438e6685a48f1f2ab"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/acceptance_checks.json",
+      "size": 1628,
+      "sha256": "b150e43efc8de7c46f1cf82dd0d3d84d768bbb4848afc813f2f4e48116c606ce"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/api_probe.json",
+      "size": 1827,
+      "sha256": "0bbbe775d88527dfd984a72a61f674dbc90c06ac608893951700f983d9644a01"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/api_usage.jsonl",
+      "size": 126471,
+      "sha256": "fc7d3618e5f08d3e5324d8f366ca9c57005ae8ae1ef4aee4d96bb149333954b2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/benchmark_results.csv",
+      "size": 55460,
+      "sha256": "03a3dab8b65e9072b02f4a7dd854d4dca1d8af71a5b736e08731e977673e0529"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/benchmark_results.json",
+      "size": 23461083,
+      "sha256": "659e45847a570f9ad8eb138fc3f8e2a57c3bbe6cfaa4738678a1eed90165cac3"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/chunk_quality_report.md",
+      "size": 70027,
+      "sha256": "b948d1079d1991d9d5f050fc5ed8304e845b43f67c51bab8a3a39f55211960ee"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/cost_summary.json",
+      "size": 122,
+      "sha256": "d945ad4a8c1957d7d56beb3abd73f02b8ad6c59e8fbf8df530fcaeccd822c549"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/embedding_maps/index.html",
+      "size": 10419802,
+      "sha256": "938f6d57df10f1b82ba3efac817ee4c4d49e9c150afbd2b604677d85946afa03"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/embedding_maps.html",
+      "size": 10416037,
+      "sha256": "3f450d2ef8a15cc8bf79e281833dc82274a98f7b8422b5458ea5ef74a4626071"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/embedding_quality.json",
+      "size": 855057,
+      "sha256": "bd6424c6ad7fd411804116de7c1dbc4a337f34bcfbc55c4a47ecba9b5d553f6a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/embedding_quality.md",
+      "size": 70027,
+      "sha256": "b948d1079d1991d9d5f050fc5ed8304e845b43f67c51bab8a3a39f55211960ee"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/frozen_config.json",
+      "size": 22720,
+      "sha256": "b952e0246f1bb0e5b2feaa6fea2980c13e35db43b05e4d6413856f2af92d9c1d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/index_build.json",
+      "size": 3652,
+      "sha256": "1123ee5e088aee6d53ac97e73e4686c043df06a070bb05cf6556f56458f9a9ed"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/index_rebuild.json",
+      "size": 2801,
+      "sha256": "e2a9254e8735fdb5a7ada159685b980242a26420ca0320873deb7f35716386be"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/per_query_errors.json",
+      "size": 6674817,
+      "sha256": "98d00b8aec1a2f05edba6f01bc1d0183b6c3bf280e7a5bfd93618f0f71acd792"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/per_query_errors.jsonl",
+      "size": 4767010,
+      "sha256": "2c0d462a7a8502353783c057dc9edaf51dc1f1ddde21f14643b828dbd1e46f90"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/84c323c30c36760fa0460abe.json",
+      "size": 925031,
+      "sha256": "ec8fb8e497ae224357be99b9012fb78d85cd6650c1318158c130b8780b081ae3"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/84c323c30c36760fa0460abe.pca.npz",
+      "size": 17546,
+      "sha256": "131c1eaf8474e8f2fb98fdc01d9fa959739b1c5dddaa55a499ec3cf51bc468e1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/84c323c30c36760fa0460abe.quality.json",
+      "size": 123880,
+      "sha256": "0faab771168051b576905d03194ffb7fcd95fcbd0f7942086c0e02a5cc2fc201"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/84c323c30c36760fa0460abe.umap.pkl",
+      "size": 689727,
+      "sha256": "e4f0a93217ec0cdae40f9033756e6a58d24a2f6a13f00ca97308432f36521a7c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/9aa8d98b26a7fece9b1446c7.json",
+      "size": 926437,
+      "sha256": "031e8e235b3ecb953513f8ca2149c37346d6a1ff6a42f29afcf00ec9a4badd4d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/9aa8d98b26a7fece9b1446c7.pca.npz",
+      "size": 34667,
+      "sha256": "3b3d5ae7abeaefaab270fdd2356456d4188135a77ec6d11ee6496c38ff8638dd"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/9aa8d98b26a7fece9b1446c7.quality.json",
+      "size": 124216,
+      "sha256": "c09f64df885df3c11270f4ed8952fac423810eae33b8d086c4d7c558a7197d53"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/9aa8d98b26a7fece9b1446c7.umap.pkl",
+      "size": 1353807,
+      "sha256": "ef4aedaa4a0e36759a6401bdd8b77f1481aaeae104cb96b961021df878be295d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/a5bbffcaa0733a54ae27e1a1.json",
+      "size": 927174,
+      "sha256": "f12d86c8d7ab8d9feaf91ac488880ec6dcb311b98ced0e29144b154de3a30a09"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/a5bbffcaa0733a54ae27e1a1.pca.npz",
+      "size": 17546,
+      "sha256": "af307832a0a1249acfe0ff82161375aba80e4337592ed195b7a3503bb66de142"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/a5bbffcaa0733a54ae27e1a1.quality.json",
+      "size": 123881,
+      "sha256": "239ac46e8db88a21311d28d02ebbc51e67a768d9fc4b890c6963af778591e8f2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/a5bbffcaa0733a54ae27e1a1.umap.pkl",
+      "size": 689407,
+      "sha256": "206656653ff633e7074a662be3e9d1eb4ea10084de49d874908ab7997b717c3a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/bd57369a919d9ab586754979.json",
+      "size": 924797,
+      "sha256": "f5fd838fbedb1808196dc042eaef9301d66bd5f847761697dc9007f0ae84c046"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/bd57369a919d9ab586754979.pca.npz",
+      "size": 34627,
+      "sha256": "1024763af54625c15915f4584dfe38959d90db5c8fb1ddb169bf3a10f3dcabe0"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/bd57369a919d9ab586754979.quality.json",
+      "size": 123607,
+      "sha256": "7a815b1ca20939d091a952ea53d48b677d7b7b6fac9c1faf9ea1021359a46258"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/bd57369a919d9ab586754979.umap.pkl",
+      "size": 1354207,
+      "sha256": "144745c2980c79a40d68c8927f379b1a8b3295f952b5df1d9218cb08cbdeb17d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/d9f8ee9aa50d4f5d6c01786e.json",
+      "size": 924527,
+      "sha256": "1e1822679c7a6ec82007a2469802ec86ac0a89905ac14c509ec094eacb9e328c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/d9f8ee9aa50d4f5d6c01786e.pca.npz",
+      "size": 17526,
+      "sha256": "3952084cd82b634486721d50daabf58967e2a2613dc35a5b3823e6ff7eaaa03c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/d9f8ee9aa50d4f5d6c01786e.quality.json",
+      "size": 123707,
+      "sha256": "6ef5693c4bb730f6cce855ed5f9a4409af9277aff69f6ae2b1b51fd04024b88a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/d9f8ee9aa50d4f5d6c01786e.umap.pkl",
+      "size": 689615,
+      "sha256": "399c0a4939f4191068867229b2b3306c7ba6b33289dc06eb71c54f65f947d2cb"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/ff6bccbd80d3eb1e01e878bf.json",
+      "size": 924033,
+      "sha256": "bf5107276b472479543f185e97efd8a67e6ebb305db27c0f0d93ee4d273495b1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/ff6bccbd80d3eb1e01e878bf.pca.npz",
+      "size": 34665,
+      "sha256": "577a382efac8abb68259b03e330684fe433e18d614be2c6e5d5030e246bb706d"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/ff6bccbd80d3eb1e01e878bf.quality.json",
+      "size": 123818,
+      "sha256": "91fd750a94e4432909101695ca79659043febc8ad5cac9c41eb42e1868cde925"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/projections/ff6bccbd80d3eb1e01e878bf.umap.pkl",
+      "size": 1354287,
+      "sha256": "550ec0eecfce69de95548f8921141605dc8b6aaf177d8c1634a4375d7065bcc2"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/provider_access_review.md",
+      "size": 5745,
+      "sha256": "ae5cd6e553de3a5b81e3e06f0c2ff0d0bd34a4edf75f0e091d5a13ff9c59493c"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/reproducibility.json",
+      "size": 1123,
+      "sha256": "5c82485933cc6ca407e84fad6d8a0a6c7526ad332ff5fa0b285fee442d559adf"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/retrieval_report.md",
+      "size": 16161,
+      "sha256": "e09e3f32ec60e8d7e1c85d800a7113661aed371759b275ea2734ef304e5cb221"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/source_audit.json",
+      "size": 25323,
+      "sha256": "c213dd1ec87344a96eb9eedb6f7b300016e687f67ac2e5556877f0ba356d2485"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/source_review.md",
+      "size": 5153,
+      "sha256": "53d2810c82df8956379559905bd02a5c7ced1079e2cef6e8136a83af92a6f35a"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/reports/vector_integrity.json",
+      "size": 2586,
+      "sha256": "5975ec46b67aab536a2297c24374c6d22becef554cb78b433d8633d7b91458b8"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/requirements-lock.txt",
+      "size": 383,
+      "sha256": "4e3e81bfb457239b93a779f1d1ce001613e17ed3e0f43bfde5b29d5d41c0b648"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/requirements.txt",
+      "size": 171,
+      "sha256": "4924b77a7b7bc08b101e36372a611c56d3ff6e505dccdcd248c63dfc59fc2270"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/__init__.py",
+      "size": 39,
+      "sha256": "6a0699ff761d9ea9309535fbacaf466b7d767f7df21999ddf4b8fb02ad138dbd"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/audit_source.py",
+      "size": 2476,
+      "sha256": "e1b2c3aa5fb3406be2133609a26e69ccd31edcfd607b857c75251538c56a2c04"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/benchmark_retrieval.py",
+      "size": 19512,
+      "sha256": "906393b44c76b68aff26d994eb7537fb31fbeec79ee7108a420fb2c8c4364df1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/build_index.py",
+      "size": 1336,
+      "sha256": "0daeed2c7d0b12e5884594b3b73ae6a9b79a434ba87c7bc1f8f3545349aeb553"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/check_reproducibility.py",
+      "size": 2457,
+      "sha256": "bde24b63057a11f66799a053e6ac664fbb7c02c1bcfa905b0c8266814f6eaa54"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/package_lab.py",
+      "size": 2527,
+      "sha256": "24c67e283dfc156008608fb9cf9dbb0a2b290c1b182fa1bcb0c1b0c47564ee7b"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/prepare_evals.py",
+      "size": 14858,
+      "sha256": "d247afe204cd763411e56c2f5987f9a861ba43f7d837c935296849230be4e6e1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/probe_api.py",
+      "size": 1826,
+      "sha256": "4612fa1a19d56f81037830b47eaa942624c7bc0c5da732d87d38d72361a2eed7"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/verify_artifacts.py",
+      "size": 2909,
+      "sha256": "4ca50bbbda67385ea236660d9d29b007754726a93586fac3afcf82045e08d708"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/verify_index_integrity.py",
+      "size": 2681,
+      "sha256": "0151a2f8c7989a438a00e1b56ebb64acebd51afe3b07004f9aeec54ab178e644"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/visualize_embeddings.py",
+      "size": 3479,
+      "sha256": "8f848cf45bef2b4ab54c671e0868d8ac901673e3fb381bd84f86b3ac688620ea"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/scripts/write_report.py",
+      "size": 13093,
+      "sha256": "bb1c4e85789ced205ff074b85fe58dd5d0584da33860c3dedec28cc6e8d4af2f"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/static/app.js",
+      "size": 8589,
+      "sha256": "0aebe99ebb6b5ed0de8d4a9892e7367300a8e437869cee957e11ed7f18a8577e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/static/index.html",
+      "size": 3418,
+      "sha256": "495236ebe6883260d05edb03d8bf7dab61d43c9327744d3d4287bd7e231df7b4"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/static/map.html",
+      "size": 1989,
+      "sha256": "8858713d089903df7ca8a268f3a9d6c01ff854f6adf3606eee271416359a81a1"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/static/map.js",
+      "size": 7231,
+      "sha256": "85b5f1257d02e4e3a94097ee528c51711ca3ffc173f4185cd6ebe49b03c4605b"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/static/style.css",
+      "size": 3457,
+      "sha256": "f22c398edda89b965e5aa54802ce01f575cbeeaaf59bed2339448236622a5429"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/tests/test_app.py",
+      "size": 5386,
+      "sha256": "c37044aceceb569babb76b056c031f7ed2047d757fa8982788e1e87ec39f73c6"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/tests/test_core.py",
+      "size": 12661,
+      "sha256": "cef9b3302f118ebbab1c9cbc58f1622758e470bd2b827842af279936cef24152"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/tests/test_evals.py",
+      "size": 2909,
+      "sha256": "d8d6a1dbb9532f684cfcf055ad2453a2a0c5eb3f7cbf67899a2a4cc816213f86"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/tests/test_search.py",
+      "size": 12978,
+      "sha256": "8d3beb62697715653af043dbadb6e44ef1ce8079dd1611d651139ab9b8672e2e"
+    },
+    {
+      "path": "EdPalm_RAG_Lab/tests/test_source.py",
+      "size": 1070,
+      "sha256": "77b66e074d0e19a965c4e2d71b1f3e6ee5604afce4e192d28e72995997b0918b"
+    }
+  ],
+  "excluded": [
+    ".env",
+    "indexes/embedding_cache.sqlite3",
+    "reports/ui_reviews.sqlite3",
+    ".venv",
+    "__pycache__"
+  ],
+  "embedding_indexes": [
+    "text-embedding-3-large__A.sqlite3",
+    "text-embedding-3-large__B.sqlite3",
+    "text-embedding-3-large__C.sqlite3",
+    "text-embedding-3-small__A.sqlite3",
+    "text-embedding-3-small__B.sqlite3",
+    "text-embedding-3-small__C.sqlite3"
+  ],
+  "total_files": 125
+}

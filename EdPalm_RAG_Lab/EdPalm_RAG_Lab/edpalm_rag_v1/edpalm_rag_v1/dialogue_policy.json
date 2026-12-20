@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "prepared_at": "2026-11-29",
+  "channel": "telegram",
+  "deployment_status": "specification_not_deployed",
+  "capabilities": {
+    "site_tracking": false,
+    "learning_platform_state": false,
+    "payment_status_check": false,
+    "crm_handoff": "must_be_configured",
+    "followup_scheduler": "must_be_configured"
+  },
+  "sales": {
+    "max_primary_recommendations": 1,
+    "max_alternatives": 1,
+    "soft_max_questions_per_message": 1,
+    "ready_to_buy_action": "handoff",
+    "autopurchase": false,
+    "nurture": false,
+    "reactivation_series": false,
+    "auto_renewal": false
+  },
+  "classification": {
+    "temperatures": [
+      "UNKNOWN",
+      "HOT",
+      "WARM",
+      "INFORMATIONAL",
+      "NON_TARGET"
+    ],
+    "request_kinds": [
+      "sales",
+      "support",
+      "information",
+      "complaint",
+      "mixed"
+    ],
+    "readiness": [
+      "unknown",
+      "exploring",
+      "comparing",
+      "selected",
+      "ready_to_buy",
+      "declined"
+    ],
+    "rules": [
+      {
+        "when": "explicit_ready_to_pay_or_enroll",
+        "temperature": "HOT",
+        "readiness": "ready_to_buy",
+        "action": "handoff"
+      },
+      {
+        "when": "explicit_manager_request",
+        "temperature": "HOT if sales else UNKNOWN",
+        "readiness": "unchanged",
+        "action": "handoff"
+      },
+      {
+        "when": "specific_purchase_time_named",
+        "temperature": "HOT",
+        "readiness": "unchanged",
+        "action": "check_relevant_terms_and_agree_next_step"
+      },
+      {
+        "when": "specific_program_selected_for_purchase",
+        "temperature": "HOT",
+        "readiness": "selected",
+        "action": "verify_offer_and_next_step"
+      },
+      {
+        "when": "discount_or_promo_question",
+        "temperature": "HOT",
+        "readiness": "unchanged",
+        "action": "answer_with_commercial_source",
+        "note": "HOT сохраняет правило §8 ТЗ, но не означает согласие на покупку или обязательную передачу."
+      },
+      {
+        "when": "urgent_enrollment_or_attestation",
+        "temperature": "HOT",
+        "readiness": "unchanged",
+        "action": "check_deadline_and_applicability"
+      },
+      {
+        "when": "comparing_thinking_family_decision",
+        "temperature": "WARM",
+        "readiness": "comparing",
+        "action": "answer_objection_and_agree_next_step"
+      },
+      {
+        "when": "general_information_no_purchase_plan",
+        "temperature": "INFORMATIONAL",
+        "readiness": "exploring",
+        "action": "answer_without_forced_contact"
+      },
+      {
+        "when": "confirmed_product_mismatch",
+        "temperature": "NON_TARGET",
+        "readiness": "unchanged",
+        "action": "state_limit_and_close_or_refer_to_human"
+      },
+      {
+        "when": "insufficient_information",
+        "temperature": "UNKNOWN",
+        "readiness": "unknown",
+        "action": "answer_known_part_then_one_question"
+      }
+    ],
+    "do_not_infer": [
+      "silence_is_refusal",
+      "discount_is_purchase_consent",
+      "support_request_is_sales_intent",
+      "disability_is_product_mismatch",
+      "country_is_exam_eligibility"
+    ],
+    "context_priority": "Определить request_kind прежде sales-temperature; чистая поддержка и жалоба не считаются продажей по просьбе менеджера."
+  },
+  "followup": {
+    "enabled_by_user": true,
+    "implementation_connected": false,
+    "max_messages_per_episode": 1,
+    "silence_timer_enabled": false,
+    "silence_delay_minutes": null,
+    "scheduled_by_client_time": true,
+    "requires_contact_permission": true,
+    "quiet_hours": "configure_for_client_timezone",
+    "stop_events": [
+      "new_inbound",
+      "opt_out",
+      "handoff_requested",
+      "handoff_sent",
+      "handoff_accepted",
+      "payment_reported",
+      "payment_verified",
+      "resolved",
+      "explicit_refusal"
+    ]
+  },
+  "handoff": {
+    "requires_consent": true,
+    "explicit_request_counts_as_consent": true,
+    "required_contact_mode": "configured_route_only",
+    "require_phone_for_general_faq": false,
+    "states": [
+      "not_needed",
+      "offered",
+      "requested",
+      "pending",
+      "sent",
+      "accepted",
+      "failed",
+      "cancelled"
+    ],
+    "promise_sla_without_config": false,
+    "retry_policy": "idempotent_application_retry_not_llm_loop"
+  },
+  "source_priority": [
+    "current_project_policy",
+    "applicable_verified_official_document",
+    "current_official_product_page",
+    "observed_platform_with_scope",
+    "user_direct_observation",
+    "historical_webinar_or_call",
+    "old_derived_base"
+  ],
+  "commercial": {
+    "stable_rag_contains_prices": false,
+    "refresh_target": "daily",
+    "refresh_implemented": false,
+    "quote_requires": "current_and_scoped_record",
+    "conflict_rule": "max_only_for_identical_offer",
+    "expiry_handling": "automatic_exclusion",
+    "stale_record_action": "confirm_with_specialist",
+    "monthly_equivalent_for_basic": false
+  },
+  "proposed_owner_settings": [
+    "human_routes",
+    "human_sla",
+    "privacy_process",
+    "followup_delay_if_enabled",
+    "quiet_hours",
+    "approved_current_commercial_feed",
+    "supported_attachment_channel"
+  ],
+  "state_storage_note": "Состояние хранится приложением между сообщениями; RAG не является базой состояния диалога.",
+  "dialogue_stages": [
+    "entry",
+    "qualification",
+    "needs",
+    "recommendation",
+    "objection",
+    "decision",
+    "handoff",
+    "service",
+    "closed_won",
+    "closed_lost"
+  ]
+}

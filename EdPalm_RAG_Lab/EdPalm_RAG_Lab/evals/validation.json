@@ -1,0 +1,73 @@
+{
+  "by_split": {
+    "heldout": {
+      "answerable": 41,
+      "sufficiency": {
+        "event_only": 7,
+        "full": 41,
+        "limitation_only": 10,
+        "no_evidence": 2,
+        "partial": 3
+      }
+    },
+    "tune": {
+      "answerable": 95,
+      "sufficiency": {
+        "event_only": 6,
+        "full": 95,
+        "limitation_only": 10,
+        "no_evidence": 2,
+        "partial": 2,
+        "policy_only": 2
+      }
+    }
+  },
+  "categories": {
+    "context": 24,
+    "control": 41,
+    "event_only": 13,
+    "misspelling": 10,
+    "multipart": 7,
+    "out_of_domain": 3,
+    "plain": 48,
+    "policy_only": 2,
+    "slang": 7,
+    "unconfirmed_fact": 25
+  },
+  "explicit_only_excluded_ids": [
+    "OP010"
+  ],
+  "group_leakage": false,
+  "groups": 107,
+  "label_status": "provisional_human_review",
+  "relevance_coverage": 108,
+  "semantic_chunks": 108,
+  "splits": {
+    "heldout": 63,
+    "tune": 117
+  },
+  "substantive_evidence_coverage": 96,
+  "sufficiency": {
+    "event_only": 13,
+    "full": 136,
+    "limitation_only": 20,
+    "no_evidence": 4,
+    "partial": 5,
+    "policy_only": 2
+  },
+  "supporting_only_coverage_ids": [
+    "LF018",
+    "OP002",
+    "OP003",
+    "OP009",
+    "OP011",
+    "PR027",
+    "PR030",
+    "PR032",
+    "SA023",
+    "SA029",
+    "SA034",
+    "SA036"
+  ],
+  "total_queries": 180
+}

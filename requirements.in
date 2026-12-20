@@ -1,0 +1,7 @@
+# Direct versions verified in the existing Python 3.12 environment.
+# This is not a complete transitive dependency lockfile.
+telethon==1.46.0
+openai==3.57.0
+python-dotenv==1.2.4
+numpy==2.2.6
+requests==2.34.2

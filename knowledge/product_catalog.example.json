@@ -1,0 +1,8 @@
+{
+  "status": "template_only_not_verified",
+  "source_policy": "Only current school-approved facts; do not populate from historical calls",
+  "required_fields": ["product_id", "academic_year", "grades", "services", "price", "currency", "constraints", "checkout_url", "source", "verified_at", "approval_status"],
+  "products": [],
+  "policies": [],
+  "support_channels": []
+}

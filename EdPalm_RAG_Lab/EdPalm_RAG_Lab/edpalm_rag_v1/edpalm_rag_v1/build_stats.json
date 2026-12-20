@@ -1,0 +1,26 @@
+{
+  "chunks_total": 109,
+  "semantic_chunks": 108,
+  "explicit_event_chunks": 1,
+  "by_prefix": {
+    "PR": 32,
+    "SA": 34,
+    "LF": 26,
+    "RX": 3,
+    "OP": 14
+  },
+  "characters": {
+    "min": 493,
+    "median": 913,
+    "max": 1032
+  },
+  "words": {
+    "min": 75,
+    "median": 122,
+    "max": 142
+  },
+  "between_750_and_1100_characters": 101,
+  "test_cases": 69,
+  "input_files": 6,
+  "registered_sources": 43
+}
